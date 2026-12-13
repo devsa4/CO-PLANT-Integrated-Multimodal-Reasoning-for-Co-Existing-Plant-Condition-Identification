@@ -1,0 +1,40 @@
+﻿# ─── Core RAG dependencies ───────────────────────────────────────────────────
+
+# Embeddings — local; model weights (~90 MB) are downloaded on first run if not cached.
+sentence-transformers>=2.7.0
+
+# Vector store — local persistent store
+chromadb==1.5.9
+
+# ─── PDF parsing ──────────────────────────────────────────────────────────────
+# Primary: accurate text + position extraction
+pdfplumber>=0.11.0
+
+# Fallback / faster alternative (comment out one if you prefer)
+PyMuPDF>=1.24.0          # pip name is PyMuPDF, import as `fitz`
+pypdf>=7.3,<8            # page-aware extraction for full-PDF indexing
+
+# ─── LLM provider ────────────────────────────────────────────────────────────
+# Groq cloud uses the OpenAI-compatible HTTP API; configure GROQ_API_KEY.
+# No local LLM package or model download is needed.
+
+# Local development web UI
+Flask>=3.0,<4
+waitress>=3.0,<4
+
+# Image handling and OCR bridge. OCR also requires the Tesseract app installed.
+Pillow>=10.0.0
+pytesseract>=0.3.10
+
+# ─── Optional document types ──────────────────────────────────────────────────
+
+# .docx support
+python-docx>=1.1.0
+
+# .html support (graceful fallback to regex if not installed)
+beautifulsoup4>=4.12.0
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+numpy>=1.26.0
+pydantic>=2.7,<3
+

@@ -1,0 +1,69 @@
+{
+  "report_id": "r_001",
+  "date": "2026-12-13",
+  "crop": "tomato",
+  "status": "needs_attention",
+  "diagnosis": {
+    "disease": "Early Blight",
+    "confidence": 0.91,
+    "interpretation": "suspected"
+  },
+  "assessment": {
+    "disease": "Suspected Early Blight (model confidence 0.91). Irregular leaf spots appear as V-shaped lesions with yellow margins on tomato leaves, typically developing before flowering.",
+    "soil_limitations": [
+      "nitrogen: low",
+      "zinc: low",
+      "pH: alkaline"
+    ],
+    "coexistence": "The reported soil results and leaf assessment are included together. These results do not establish that soil conditions caused the disease."
+  },
+  "concerns": [
+    {
+      "title": "Suspected Early Blight",
+      "note": "The model returned confidence 0.91."
+    },
+    {
+      "title": "nitrogen marked low",
+      "note": "The soil model reported 180 kg/ha"
+    },
+    {
+      "title": "zinc marked low",
+      "note": "The soil model reported 0.4 mg/kg"
+    },
+    {
+      "title": "pH marked alkaline",
+      "note": "The soil model reported 8.1"
+    }
+  ],
+  "actions": {
+    "disease_management": [
+      "Remove lower leaves and infected crop debris.",
+      "Minimize relative humidity in the plant canopy.",
+      "Collect healthy seeds only from disease-free fruits.",
+      "Summer ploughing helps desiccate the pathogen and infected plant parts."
+    ],
+    "soil_nutrient_management": []
+  },
+  "follow_up": "Monitor leaves for changes related to Early Blight. Record the date, affected plant area, and new photos in the plant journal.",
+  "sources": [
+    {
+      "document": "Integrated Pest Management Schedule for Vegetables (Technical Bulletin No. 6)",
+      "organisation": "National Horticulture Mission, Department of Agriculture & Cooperation, Government of India",
+      "year": 2012,
+      "page": 23,
+      "passage": "Irregular leaf spots mostly appear from marginal portions of leaves. In many tomato cultivars, symptoms are V-shaped and progress towards the midrib. These lesions have prominent yellowing on their outer margin. The disease mostly appears during the vegetative phase before flowering, and symptoms can appear on all above-ground parts of the plant."
+    },
+    {
+      "document": "Integrated Pest Management Schedule for Vegetables (Technical Bulletin No. 6)",
+      "organisation": "National Horticulture Mission, Department of Agriculture & Cooperation, Government of India",
+      "year": 2012,
+      "page": 23,
+      "passage": "Crop rotation with a non-solanaceous host can reduce inoculum. Collect healthy seeds only from disease-free fruits. Field sanitation includes removing lower leaves and infected crop debris. Summer ploughing helps desiccate the pathogen and infected plant parts. Minimize relative humidity in the plant canopy to help prevent infection."
+    }
+  ],
+  "missing_guidance": [
+    "soil guidance: nitrogen low",
+    "soil guidance: zinc low",
+    "soil guidance: pH alkaline"
+  ]
+}

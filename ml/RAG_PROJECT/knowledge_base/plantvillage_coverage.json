@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "dataset": "PlantVillage standard 38-class label set",
+  "status": "partial",
+  "summary": "12 healthy labels are handled by deterministic code. 19 disease labels have at least one reviewed source passage; 7 disease labels have no curated source passage yet. Coverage includes symptoms, management, and limited epidemiology; epidemiology-only sources do not provide management advice.",
+  "labels": [
+    {
+      "class_label": "Apple___Apple_scab",
+      "crop": "apple",
+      "disease": "apple_scab",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_apple_ipm",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "class_label": "Apple___Black_rot",
+      "crop": "apple",
+      "disease": "black_rot",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_apple_ipm",
+          "page": 33
+        }
+      ]
+    },
+    {
+      "class_label": "Apple___Cedar_apple_rust",
+      "crop": "apple",
+      "disease": "cedar_apple_rust",
+      "status": "missing",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Apple___healthy",
+      "crop": "apple",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Blueberry___healthy",
+      "crop": "blueberry",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Cherry_(including_sour)___Powdery_mildew",
+      "crop": "cherry",
+      "disease": "powdery_mildew",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_cherry_ipm",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "class_label": "Cherry_(including_sour)___healthy",
+      "crop": "cherry",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "crop": "maize",
+      "disease": "cercospora_gray_leaf_spot",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_maize_ipm",
+          "page": 1
+        },
+        {
+          "document_id": "niphm_maize_ipm",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "class_label": "Corn_(maize)___Common_rust_",
+      "crop": "maize",
+      "disease": "common_rust",
+      "status": "management_only",
+      "topics": [
+        "disease_management"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_maize_ipm",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "class_label": "Corn_(maize)___healthy",
+      "crop": "maize",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Corn_(maize)___Northern_Leaf_Blight",
+      "crop": "maize",
+      "disease": "northern_leaf_blight",
+      "status": "management_only",
+      "topics": [
+        "disease_management"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_maize_ipm",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "class_label": "Grape___Black_rot",
+      "crop": "grape",
+      "disease": "black_rot",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_grape_ipm",
+          "page": 60
+        }
+      ]
+    },
+    {
+      "class_label": "Grape___Esca_(Black_Measles)",
+      "crop": "grape",
+      "disease": "esca_black_measles",
+      "status": "missing",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Grape___healthy",
+      "crop": "grape",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "crop": "grape",
+      "disease": "isariopsis_leaf_blight",
+      "status": "missing",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Orange___Haunglongbing_(Citrus_greening)",
+      "crop": "orange",
+      "disease": "citrus_greening",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "icar_indian_horticulture_pummelo_citrus_greening_2026",
+          "page": 20
+        },
+        {
+          "document_id": "icar_indian_horticulture_pummelo_citrus_greening_2026",
+          "page": 20
+        },
+        {
+          "document_id": "icar_kharif_advisory_citrus_greening_2025",
+          "page": 160
+        }
+      ]
+    },
+    {
+      "class_label": "Peach___Bacterial_spot",
+      "crop": "peach",
+      "disease": "bacterial_spot",
+      "status": "missing",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Peach___healthy",
+      "crop": "peach",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Pepper,_bell___Bacterial_spot",
+      "crop": "bell_pepper",
+      "disease": "bacterial_spot",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_chillies_capsicum_ipm",
+          "page": 34
+        },
+        {
+          "document_id": "niphm_chillies_capsicum_ipm",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "class_label": "Pepper,_bell___healthy",
+      "crop": "bell_pepper",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Potato___Early_blight",
+      "crop": "potato",
+      "disease": "early_blight",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_potato_ipm",
+          "page": 42
+        }
+      ]
+    },
+    {
+      "class_label": "Potato___healthy",
+      "crop": "potato",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Potato___Late_blight",
+      "crop": "potato",
+      "disease": "late_blight",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_potato_ipm",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "class_label": "Raspberry___healthy",
+      "crop": "raspberry",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Soybean___healthy",
+      "crop": "soybean",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Squash___Powdery_mildew",
+      "crop": "squash",
+      "disease": "powdery_mildew",
+      "status": "epidemiology_only",
+      "topics": [
+        "epidemiology"
+      ],
+      "sources": [
+        {
+          "document_id": "icar_summer_squash_powdery_mildew_2021",
+          "page": 77
+        }
+      ]
+    },
+    {
+      "class_label": "Strawberry___healthy",
+      "crop": "strawberry",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Strawberry___Leaf_scorch",
+      "crop": "strawberry",
+      "disease": "leaf_scorch",
+      "status": "missing",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Tomato___Bacterial_spot",
+      "crop": "tomato",
+      "disease": "bacterial_spot",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "tnau_vegetable_ipm_2012",
+          "page": 26
+        },
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "class_label": "Tomato___Early_blight",
+      "crop": "tomato",
+      "disease": "early_blight",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "tnau_vegetable_ipm_2012",
+          "page": 23
+        },
+        {
+          "document_id": "tnau_vegetable_ipm_2012",
+          "page": 23
+        },
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 38
+        }
+      ]
+    },
+    {
+      "class_label": "Tomato___healthy",
+      "crop": "tomato",
+      "disease": "healthy",
+      "status": "code_handled",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Tomato___Late_blight",
+      "crop": "tomato",
+      "disease": "late_blight",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "tnau_vegetable_ipm_2012",
+          "page": 23
+        },
+        {
+          "document_id": "tnau_vegetable_ipm_2012",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "class_label": "Tomato___Leaf_Mold",
+      "crop": "tomato",
+      "disease": "leaf_mold",
+      "status": "missing",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Tomato___Septoria_leaf_spot",
+      "crop": "tomato",
+      "disease": "septoria_leaf_spot",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 37
+        }
+      ]
+    },
+    {
+      "class_label": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "crop": "tomato",
+      "disease": "spider_mites",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "class_label": "Tomato___Target_Spot",
+      "crop": "tomato",
+      "disease": "target_spot",
+      "status": "missing",
+      "topics": [],
+      "sources": []
+    },
+    {
+      "class_label": "Tomato___Tomato_mosaic_virus",
+      "crop": "tomato",
+      "disease": "tomato_mosaic_virus",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 40
+        },
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "class_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "crop": "tomato",
+      "disease": "yellow_leaf_curl_virus",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 40
+        },
+        {
+          "document_id": "niphm_tomato_ipm",
+          "page": 19
+        }
+      ]
+    }
+  ]
+}

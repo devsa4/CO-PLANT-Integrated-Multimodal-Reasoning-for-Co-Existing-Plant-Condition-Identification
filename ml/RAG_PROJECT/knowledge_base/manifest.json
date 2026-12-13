@@ -1,0 +1,912 @@
+{
+  "schema_version": 2,
+  "description": "Reviewed, dose-free disease and soil-health passages. Only cited passages listed below are indexed; no full PDFs are embedded wholesale.",
+  "knowledge_scope": "PlantVillage disease guidance plus future crop guidance and soil-health guidance",
+  "documents": [
+    {
+      "id": "tnau_vegetable_ipm_2012",
+      "document": "Integrated Pest Management Schedule for Vegetables (Technical Bulletin No. 6)",
+      "organisation": "National Horticulture Mission, Department of Agriculture & Cooperation, Government of India",
+      "year": 2012,
+      "url": "https://agritech.tnau.ac.in/horticulture/pdf/tech_bulletin/national/IPM-Schedule-for-vegetables.pdf",
+      "local_file": "tomato/tnau_ipm_schedule_vegetables.pdf",
+      "crop": "tomato",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management"
+      ],
+      "passages": [
+        {
+          "id": "tomato_early_blight_symptoms_p23",
+          "topic": "symptoms",
+          "page": 23,
+          "disease_override": "early_blight",
+          "text": "Irregular leaf spots mostly appear from marginal portions of leaves. In many tomato cultivars, symptoms are V-shaped and progress towards the midrib. These lesions have prominent yellowing on their outer margin. The disease mostly appears during the vegetative phase before flowering, and symptoms can appear on all above-ground parts of the plant."
+        },
+        {
+          "id": "tomato_early_blight_management_p23",
+          "topic": "disease_management",
+          "page": 23,
+          "disease_override": "early_blight",
+          "text": "Crop rotation with a non-solanaceous host can reduce inoculum. Collect healthy seeds only from disease-free fruits. Field sanitation includes removing lower leaves and infected crop debris. Summer ploughing helps desiccate the pathogen and infected plant parts. Minimize relative humidity in the plant canopy to help prevent infection."
+        },
+        {
+          "id": "tomato_late_blight_symptoms_p23",
+          "topic": "symptoms",
+          "page": 23,
+          "disease_override": "late_blight",
+          "text": "Late blight can appear as pale-green, water-soaked dead areas on foliage. Lesions enlarge rapidly; moist, cloudy weather may produce downy white growth near lesion margins on leaf undersides. Affected green or ripe fruit can show greenish-brown symptoms."
+        },
+        {
+          "id": "tomato_late_blight_management_p24",
+          "topic": "disease_management",
+          "page": 24,
+          "disease_override": "late_blight",
+          "text": "For tomato late blight, the bulletin advises using healthy, certified seed from disease-free areas, collecting and removing infected crop debris and fruit from the field, and staking plants. Chemical control details have been excluded."
+        },
+        {
+          "id": "tomato_bacterial_spot_symptoms_p26",
+          "topic": "symptoms",
+          "page": 26,
+          "disease_override": "bacterial_spot",
+          "text": "Tomato bacterial spot can produce small, dark spots on leaflets and stems, with spots merging and causing severe leaf damage. A yellow halo may surround the spots. Fruit symptoms can include small, water-soaked, slightly raised and corky spots. The bulletin notes rainy-season and warm, humid conditions as favourable."
+        }
+      ]
+    },
+    {
+      "id": "niphm_tomato_ipm",
+      "document": "AESA Based IPM Package for Tomato",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Tomato-R.pdf",
+      "local_file": "tomato/niphm_ipm_tomato.pdf",
+      "crop": "tomato",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "tomato_septoria_symptoms_p37",
+          "topic": "symptoms",
+          "page": 37,
+          "disease_override": "septoria_leaf_spot",
+          "text": "Septoria leaf spot is described as small, round to irregular leaf spots with grey centres and dark margins. Spots often begin on lower leaves, may merge, and can lead to leaf blight and defoliation. Stems and flowers can also be affected; fruit is rarely affected."
+        },
+        {
+          "id": "tomato_early_blight_symptoms_p38",
+          "topic": "symptoms",
+          "page": 38,
+          "disease_override": "early_blight",
+          "text": "Tomato early blight commonly affects foliage. It may begin as small, black lesions, mainly on older leaves. Larger spots can develop concentric bull's-eye rings, with yellowing around the lesions. Stems and fruit can also be affected."
+        },
+        {
+          "id": "tomato_bacterial_spot_symptoms_p39",
+          "topic": "symptoms",
+          "page": 39,
+          "disease_override": "bacterial_spot",
+          "text": "Tomato bacterial spot may cause small, brown, water-soaked circular leaf spots with yellow halos. Older leaves may be defoliated. Green fruit can develop raised, enlarged spots with irregular, light-brown, slightly sunken centres and a rough surface. The guide associates spread with rain splash and moist weather."
+        },
+        {
+          "id": "tomato_yellow_leaf_curl_symptoms_p40",
+          "topic": "symptoms",
+          "page": 40,
+          "disease_override": "yellow_leaf_curl_virus",
+          "text": "Tomato leaf curl is described with severe plant stunting, downward rolling and crinkling of leaves, slight yellowing and curling of new leaves, and older leaves that become leathery and brittle. Nodes and internodes may be shortened, and affected plants can appear pale and bushy."
+        },
+        {
+          "id": "tomato_mosaic_symptoms_p40",
+          "topic": "symptoms",
+          "page": 40,
+          "disease_override": "tomato_mosaic_virus",
+          "text": "Tomato mosaic may appear as light and dark green mottling. Affected leaflets can be distorted, puckered, smaller than normal or fern-like. Plants may appear stunted, pale green and spindly."
+        },
+        {
+          "id": "tomato_virus_management_p19",
+          "topic": "disease_management",
+          "page": 19,
+          "disease_override": "yellow_leaf_curl_virus",
+          "text": "For tomato leaf curl, the guide recommends consulting local ICAR institutes, Krishi Vigyan Kendras or agricultural universities about resistant or tolerant varieties, and refers growers to its non-chemical cultural practices."
+        },
+        {
+          "id": "tomato_mosaic_management_p19",
+          "topic": "disease_management",
+          "page": 19,
+          "disease_override": "tomato_mosaic_virus",
+          "text": "For tomato mosaic, the guide recommends consulting local ICAR institutes, Krishi Vigyan Kendras or agricultural universities about resistant or tolerant varieties, and refers growers to its non-chemical cultural and biological practices."
+        },
+        {
+          "id": "tomato_spider_mites_symptoms_p20",
+          "topic": "symptoms",
+          "page": 20,
+          "disease_override": "spider_mites",
+          "text": "The guide describes spider mite damage as reddish-brown or bronzed leaves. Severe infestation may include silken webbing; leaves can wither and dry, and flower and fruit formation may be affected."
+        },
+        {
+          "id": "tomato_soil_test_guided_nutrients_p15",
+          "topic": "soil_management",
+          "page": 15,
+          "text": "The tomato package says nutrient management should follow soil-test recommendations. Crop-specific nutrient amounts in the source are intentionally omitted here."
+        }
+      ]
+    },
+    {
+      "id": "niphm_apple_ipm",
+      "document": "AESA Based IPM Package for Apple",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://www.niphm.gov.in/IPMPackages/Apple.pdf",
+      "local_file": "apple/niphm_ipm_apple.pdf",
+      "crop": "apple",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "apple_scab_symptoms_p32",
+          "topic": "symptoms",
+          "page": 32,
+          "disease_override": "apple_scab",
+          "text": "Apple scab can affect leaves and fruit. Leaves may become twisted or puckered and develop black circular spots on the upper surface; velvety spots may occur underneath. Severe leaf infection can cause yellowing and leaf drop. Fruit can become distorted, sunken or cracked."
+        },
+        {
+          "id": "apple_black_rot_symptoms_p33",
+          "topic": "symptoms",
+          "page": 33,
+          "disease_override": "black_rot",
+          "text": "Apple black rot can begin as small purple specks on upper leaf surfaces that enlarge into circular lesions with purple margins and tan-to-brown centres. Heavily affected leaves may yellow and drop. Fruit rot can develop alternating black and brown concentric bands, and bark lesions may form cankers near wounds."
+        },
+        {
+          "id": "apple_soil_test_and_orchard_context_p14",
+          "topic": "soil_management",
+          "page": 14,
+          "text": "For apple orchards, assess soil horizons for inherent fertility and soil condition. Base nutrient decisions on soil fertility and type, tree variety and age, cultural practices, climate, and crop load."
+        }
+      ]
+    },
+    {
+      "id": "niphm_potato_ipm",
+      "document": "AESA Based IPM Package for Potato",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Potato.pdf",
+      "local_file": "potato/niphm_ipm_potato.pdf",
+      "crop": "potato",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "potato_late_blight_symptoms_p41",
+          "topic": "symptoms",
+          "page": 41,
+          "disease_override": "late_blight",
+          "text": "Potato late blight can damage leaves, stems and tubers. Leaf areas may look water-scalded, then turn brown or black and dry. Active lesions may show pale growth on leaf undersides. Stems can blacken from the tips, and tubers may develop dry brown spots on the skin and flesh."
+        },
+        {
+          "id": "potato_early_blight_symptoms_p42",
+          "topic": "symptoms",
+          "page": 42,
+          "disease_override": "early_blight",
+          "text": "Potato early blight can cause leaf spots and blight, often becoming apparent during tuber bulking. Small black lesions, mainly on older foliage, may enlarge and develop concentric bull's-eye rings. Surrounding tissue may yellow, and stems or tubers can also be affected."
+        },
+        {
+          "id": "potato_nutrients_soil_test_based_p15",
+          "topic": "soil_management",
+          "page": 15,
+          "text": "The potato package advises applying manures and fertilizers according to soil-test recommendations. Its crop-specific application rates are intentionally omitted."
+        }
+      ]
+    },
+    {
+      "id": "niphm_grape_ipm",
+      "document": "AESA Based IPM Package for Grapes",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Grapes.pdf",
+      "local_file": "grape/niphm_ipm_grapes.pdf",
+      "crop": "grape",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "grape_black_rot_symptoms_p60",
+          "topic": "symptoms",
+          "page": 60,
+          "disease_override": "black_rot",
+          "text": "Grape black rot can affect leaves, stems, flowers and berries. Leaf symptoms include irregular reddish-brown spots; berries can develop black scabs, shrivel and become hard black mummies. The guide notes warm, moist, cloudy or rainy conditions as favourable."
+        },
+        {
+          "id": "grape_soil_test_nutrients_zone_p23",
+          "topic": "soil_management",
+          "page": 23,
+          "text": "For grapes, nutrient inputs should follow soil-test results, variety and recommendations for the specific agro-climatic zone. The package also describes growing and incorporating a green-manure crop as a soil-management practice."
+        },
+        {
+          "id": "grape_water_stress_and_stagnation_p25",
+          "topic": "soil_management",
+          "page": 25,
+          "text": "The grape package advises avoiding both water stress and water stagnation and supplying irrigation at crop-critical stages."
+        }
+      ]
+    },
+    {
+      "id": "niphm_maize_ipm",
+      "document": "Integrated Pest Management Package for Maize",
+      "organisation": "National Centre for Integrated Pest Management; Directorate of Plant Protection, Quarantine and Storage; National Institute of Plant Health Management, Government of India",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Maize.pdf",
+      "local_file": "maize/niphm_ipm_maize.pdf",
+      "crop": "maize",
+      "disease": "",
+      "topic_tags": [
+        "disease_management",
+        "symptoms",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "maize_common_rust_cultural_management_p15",
+          "topic": "disease_management",
+          "page": 15,
+          "disease_override": "common_rust",
+          "text": "As general cultural disease-management practices for maize, the package recommends choosing a well-drained field, removing previous crop debris, using crop rotation and certified seed, and maintaining balanced soil fertility. It also lists tolerant varieties for common rust; check variety suitability with a local agricultural adviser."
+        },
+        {
+          "id": "maize_northern_leaf_blight_cultural_management_p15",
+          "topic": "disease_management",
+          "page": 15,
+          "disease_override": "northern_leaf_blight",
+          "text": "As general cultural disease-management practices for maize, the package recommends choosing a well-drained field, removing previous crop debris, using crop rotation and certified seed, and maintaining balanced soil fertility. It also lists tolerant varieties for Turcicum leaf blight, the name used in the package for northern leaf blight; check variety suitability with a local agricultural adviser."
+        },
+        {
+          "id": "maize_soil_fertility_field_selection_p15",
+          "topic": "soil_management",
+          "page": 15,
+          "text": "The maize package recommends a well-drained field and balanced soil fertility as general cultural practices. Crop-specific input rates are omitted."
+        }
+      ]
+    },
+    {
+      "id": "kstate_gray_leaf_spot_corn",
+      "document": "Gray Leaf Spot of Corn (MF-2341)",
+      "organisation": "Kansas State University Agricultural Experiment Station and Cooperative Extension Service",
+      "year": 1998,
+      "url": "https://www.plantpath.k-state.edu/extension/field-crops/documents/corn/grey-leaf-spot-corn-mf2341.pdf",
+      "local_file": "maize/kstate_gray_leaf_spot_corn.pdf",
+      "crop": "maize",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management"
+      ],
+      "passages": [
+        {
+          "id": "maize_gray_leaf_spot_symptoms_p1",
+          "topic": "symptoms",
+          "page": 1,
+          "disease_override": "cercospora_gray_leaf_spot",
+          "text": "Gray leaf spot can begin as pinpoint lesions with yellow halos. As they mature, lesions become pale brown, grey or tan, long, narrow and rectangular, with their edges limited by leaf veins. The guide notes that visual symptoms can resemble other leaf diseases."
+        },
+        {
+          "id": "maize_gray_leaf_spot_nonchemical_management_p2",
+          "topic": "disease_management",
+          "page": 2,
+          "disease_override": "cercospora_gray_leaf_spot",
+          "text": "For gray leaf spot, the guide describes crop rotation to a non-host crop and tillage that brings infected residue into contact with soil as ways to reduce inoculum. It also describes selecting hybrids rated for resistance. This guide reflects Kansas conditions; seek local agricultural advice for hybrid suitability and regional recommendations. Chemical control details are excluded."
+        }
+      ]
+    },
+    {
+      "id": "niphm_chillies_capsicum_ipm",
+      "document": "AESA Based IPM Package for Chillies/Capsicum",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Chillies-Capsicum-R.pdf",
+      "local_file": "pepper/niphm_ipm_chillies_capsicum.pdf",
+      "crop": "bell_pepper",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "pepper_bacterial_spot_symptoms_p34",
+          "topic": "symptoms",
+          "page": 34,
+          "disease_override": "bacterial_spot",
+          "text": "Chilli/capsicum bacterial leaf spot affects leaves, fruit and stems. Leaf lesions begin as circular water-soaked spots, then develop necrotic brown centres and chlorotic borders; enlarged spots may have straw-coloured centres. Lesions can be slightly raised on the lower leaf surface, severely spotted leaves may yellow and drop, fruit may develop raised brown lesions, and stems may show narrow elongated streaks."
+        },
+        {
+          "id": "pepper_bacterial_spot_nonchemical_management_p19",
+          "topic": "disease_management",
+          "page": 19,
+          "disease_override": "bacterial_spot",
+          "text": "For bacterial leaf spot in chilli/capsicum, the package advises consulting ICAR institutes, Krishi Vigyan Kendras or agricultural universities about resistant or tolerant varieties, following cultural and mechanical practices, and collecting seed from healthy fruits. Chemical control details are excluded."
+        },
+        {
+          "id": "pepper_soil_test_nutrient_management_p4",
+          "topic": "soil_management",
+          "page": 4,
+          "text": "For chillies and capsicum, nutrient management should be based on soil-test results. The package also describes organic matter, crop cover and suitable crop rotation as soil-health practices; dose and product details are omitted."
+        }
+      ]
+    },
+    {
+      "id": "niphm_cherry_ipm",
+      "document": "AESA Based IPM Package for Cherry",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Cherry.pdf",
+      "local_file": "cherry/niphm_ipm_cherry.pdf",
+      "crop": "cherry",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "cherry_powdery_mildew_symptoms_p40_p41",
+          "topic": "symptoms",
+          "page": 40,
+          "disease_override": "powdery_mildew",
+          "text": "Cherry powdery mildew can cause light-coloured circular lesions on leaves inside the tree canopy that develop a powdery appearance and may merge to cover a leaf. Severe infection may blister leaves, distort and stunt shoots, and cause slightly depressed areas on fruit. The guide reports that infections can be severe in years with low rainfall, high humidity and warm temperatures."
+        },
+        {
+          "id": "cherry_organic_nutrients_soil_test_p4",
+          "topic": "soil_management",
+          "page": 4,
+          "text": "The cherry package recommends that nutrient management use organic manures and biofertilizers based on soil-test results. It advises avoiding imbalanced nutrient management; product and dose details are omitted."
+        }
+      ]
+    },
+    {
+      "id": "icar_summer_squash_powdery_mildew_2021",
+      "document": "Morphological characterization and epidemiological studies of summer squash (Cucurbita pepo) powdery mildew",
+      "organisation": "Indian Journal of Agricultural Sciences; study conducted by Dr Y S Parmar University of Horticulture and Forestry",
+      "year": 2021,
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/download/115119/44875/337566",
+      "local_file": "squash/icar_summer_squash_powdery_mildew.pdf",
+      "crop": "squash",
+      "disease": "",
+      "topic_tags": [
+        "epidemiology"
+      ],
+      "passages": [
+        {
+          "id": "squash_powdery_mildew_occurrence_p77",
+          "topic": "epidemiology",
+          "page": 77,
+          "disease_override": "powdery_mildew",
+          "text": "A 2017?2018 study in Himachal Pradesh reported summer squash powdery mildew in Solan, Shimla, Hamirpur and Kinnaur districts. It recorded both sexual and asexual stages in cool, dry temperate Kinnaur. In this study, disease severity was positively correlated with mean relative humidity and cumulative rainfall, while temperature and sunshine hours showed negative correlations. These are study observations, not a treatment recommendation or a causal claim for an individual plant."
+        }
+      ]
+    },
+    {
+      "id": "icar_indian_horticulture_pummelo_citrus_greening_2026",
+      "document": "Indian Horticulture 2026: citrus greening entry in the pummelo disease table",
+      "organisation": "Indian Council of Agricultural Research (ICAR)",
+      "year": 2026,
+      "url": "https://www.icar.org.in/sites/default/files/2026-05/Indian%20Horticulture%2C%20May-June%202026%20Low%20new.pdf",
+      "local_file": "citrus/icar_citrus_greening_source_notes.md",
+      "crop": "orange",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management"
+      ],
+      "passages": [
+        {
+          "id": "citrus_greening_symptoms_p20",
+          "topic": "symptoms",
+          "page": 20,
+          "disease_override": "citrus_greening",
+          "text": "The ICAR Indian Horticulture disease table describes citrus greening symptoms as yellowing of new leaves and shoots; infected fruits may remain green, be small or distorted, and have low juice with an insipid taste. The table is in its pummelo section, so these signs are citrus-level guidance and should be checked against the local crop and symptoms."
+        },
+        {
+          "id": "citrus_greening_nonchemical_management_p20",
+          "topic": "disease_management",
+          "page": 20,
+          "disease_override": "citrus_greening",
+          "text": "For citrus greening, the ICAR table recommends disease-free planting material, removal of infected trees, and control of psylla populations. It provides no chemical names or doses in this curated passage."
+        }
+      ]
+    },
+    {
+      "id": "icar_kharif_advisory_citrus_greening_2025",
+      "document": "ICAR Kharif Agro-Advisory 2025",
+      "organisation": "Indian Council of Agricultural Research (ICAR)",
+      "year": 2025,
+      "url": "https://www.icar.gov.in/sites/default/files/2025-10/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+      "local_file": "citrus/icar_citrus_greening_source_notes.md",
+      "crop": "orange",
+      "disease": "",
+      "topic_tags": [
+        "disease_management"
+      ],
+      "passages": [
+        {
+          "id": "citrus_greening_prevention_p160",
+          "topic": "disease_management",
+          "page": 160,
+          "disease_override": "citrus_greening",
+          "text": "The ICAR advisory section for mandarin citrus recommends disease-free budwood and control of the psylla vector to prevent citrus greening. It does not specify chemical control in this curated passage."
+        }
+      ]
+    },
+    {
+      "id": "aau_soybean_diseases_2022",
+      "document": "Diseases of Soybean, Their Epidemiology and Management",
+      "organisation": "Assam Agricultural University; author Dr. Munmi Borah, ICAR-AICRP on Soybean",
+      "year": 2022,
+      "url": "https://icar-nsri.res.in/pdfdoc/ExtensionBulletin2023E.pdf",
+      "local_file": "soybean/icar_aau_soybean_source_notes.md",
+      "crop": "soybean",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management"
+      ],
+      "passages": [
+        {
+          "id": "soybean_rust_symptoms_p1",
+          "topic": "symptoms",
+          "page": 1,
+          "disease_override": "soybean_rust",
+          "text": "Soybean rust may begin as very small brown or brick-red spots on leaves, often near the leaflet base, petiole or veins. Small lesions may develop pustules mostly on the lower leaf surface. As lesions increase, leaf areas yellow and leaflets may drop; petioles and stems can also be affected."
+        },
+        {
+          "id": "soybean_anthracnose_symptoms_p30",
+          "topic": "symptoms",
+          "page": 30,
+          "disease_override": "soybean_anthracnose",
+          "text": "Soybean anthracnose or pod blight may cause shriveled, mouldy brown seeds and dark fungal fruiting bodies on infected tissue. In humid conditions, leaves can develop vein necrosis and premature defoliation; pods may shrivel, become mouldy or contain few or no seeds."
+        },
+        {
+          "id": "soybean_anthracnose_resistant_varieties_p31",
+          "topic": "disease_management",
+          "page": 31,
+          "disease_override": "soybean_anthracnose",
+          "text": "The soybean disease guide reports that some screened cultivars showed resistance to pod blight. Variety suitability depends on local conditions; check recommendations with a local agricultural adviser. Chemical control details are excluded."
+        },
+        {
+          "id": "soybean_mosaic_symptoms_p57",
+          "topic": "symptoms",
+          "page": 57,
+          "disease_override": "soybean_mosaic_virus",
+          "text": "Soybean mosaic virus may produce light and dark green mosaics on trifoliate leaves. Leaves can become blistered or raised, distorted, or curl downward at the margins. Seed coat mottling may occur, although it is not specific to this virus."
+        },
+        {
+          "id": "soybean_mosaic_resistance_p59",
+          "topic": "disease_management",
+          "page": 59,
+          "disease_override": "soybean_mosaic_virus",
+          "text": "The soybean disease guide identifies tolerant or resistant soybean genotypes as a management approach for soybean mosaic virus. Confirm suitable varieties with a local agricultural adviser."
+        },
+        {
+          "id": "soybean_frogeye_leaf_spot_symptoms_p62",
+          "topic": "symptoms",
+          "page": 62,
+          "disease_override": "frogeye_leaf_spot",
+          "text": "Frogeye leaf spot can start as dark brown, water-soaked spots. Mature lesions are circular to angular, with tan or brown centres and narrow reddish-brown to purple margins. Older lesions may be translucent with pale centres; several lesions may merge into larger irregular spots."
+        },
+        {
+          "id": "soybean_frogeye_leaf_spot_management_p64",
+          "topic": "disease_management",
+          "page": 64,
+          "disease_override": "frogeye_leaf_spot",
+          "text": "For frogeye leaf spot, the guide describes host resistance as an effective management option. Crop rotation with non-host crops and tillage may reduce inoculum from season to season. Check locally suitable varieties and practices with an agricultural adviser."
+        },
+        {
+          "id": "soybean_target_leaf_spot_symptoms_p67",
+          "topic": "symptoms",
+          "page": 67,
+          "disease_override": "target_leaf_spot",
+          "text": "Soybean target leaf spot can cause rounded to irregular dark-brown leaf spots surrounded by a dull green or yellow-green halo. Later, leaves may yellow and drop prematurely. Stem and petiole spots may be dark brown and spindle-shaped; pod spots may be circular, slightly sunken and dark brown."
+        }
+      ]
+    },
+    {
+      "id": "uconn_blueberry_disease_management",
+      "document": "Blueberry Disease Management",
+      "organisation": "University of Connecticut Cooperative Extension",
+      "year": 1999,
+      "url": "https://ipm.cahnr.uconn.edu/blueberry-disease-management/",
+      "local_file": "blueberry/uconn_blueberry_disease_source_notes.md",
+      "crop": "blueberry",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management"
+      ],
+      "passages": [
+        {
+          "id": "blueberry_mummy_berry_symptoms",
+          "topic": "symptoms",
+          "page": null,
+          "disease_override": "mummy_berry",
+          "text": "Blueberry mummy berry may cause emerging leaves and shoots to wilt, turn brown and die. Infected berries may turn pink, tan or grey, then shrivel into hard mummies that fall to the ground. Cool, rainy spring conditions can favour infection in the source region."
+        },
+        {
+          "id": "blueberry_mummy_berry_cultural_management",
+          "topic": "disease_management",
+          "page": null,
+          "disease_override": "mummy_berry",
+          "text": "For blueberry mummy berry, the guide recommends removing and discarding mummified berries, or burying them under mulch in larger plantings, and scouting for shoot, twig and leaf blight. This guidance is from the U.S. Northeast and may not fit other regions."
+        },
+        {
+          "id": "blueberry_blueberry_anthracnose_symptoms",
+          "topic": "symptoms",
+          "page": null,
+          "disease_override": "blueberry_anthracnose",
+          "text": "Blueberry anthracnose primarily causes fruit rot. Infected berries may have a distinctive salmon-coloured area of spores; stems and leaves can also develop lesions."
+        },
+        {
+          "id": "blueberry_blueberry_anthracnose_cultural_management",
+          "topic": "disease_management",
+          "page": null,
+          "disease_override": "blueberry_anthracnose",
+          "text": "For blueberry anthracnose, the guide recommends good air circulation around fruit clusters and frequent picking when berries are dry to reduce spread between fruit. This guidance is from the U.S. Northeast and may not fit other regions."
+        },
+        {
+          "id": "blueberry_phytophthora_root_rot_symptoms",
+          "topic": "symptoms",
+          "page": null,
+          "disease_override": "phytophthora_root_rot",
+          "text": "Blueberry Phytophthora root rot is associated in the source with poorly drained areas. Infected plants may become stunted and off-colour, produce fewer berries, or die."
+        },
+        {
+          "id": "blueberry_phytophthora_root_rot_cultural_management",
+          "topic": "disease_management",
+          "page": null,
+          "disease_override": "phytophthora_root_rot",
+          "text": "For blueberry Phytophthora root rot, the guide recommends improving drainage in affected areas and avoiding planting sites that remain waterlogged. This guidance is from the U.S. Northeast and may not fit other regions."
+        },
+        {
+          "id": "blueberry_botrytis_blight_symptoms",
+          "topic": "symptoms",
+          "page": null,
+          "disease_override": "botrytis_blight",
+          "text": "Blueberry Botrytis blight (gray mold) can affect flowers and berries and sometimes stems. Infected tissue may show a grey cast of fungal growth. The source notes that stem symptoms can resemble Phomopsis and may require laboratory confirmation."
+        },
+        {
+          "id": "blueberry_botrytis_blight_cultural_management",
+          "topic": "disease_management",
+          "page": null,
+          "disease_override": "botrytis_blight",
+          "text": "For blueberry Botrytis blight, the guide identifies good air circulation around plants as a cultural practice to reduce disease risk. This guidance is from the U.S. Northeast and may not fit other regions."
+        },
+        {
+          "id": "blueberry_blueberry_scorch_symptoms",
+          "topic": "symptoms",
+          "page": null,
+          "disease_override": "blueberry_scorch",
+          "text": "Blueberry scorch may cause blossom blight and early-spring shoot dieback, followed by a later flush of growth. Leaves may show a necrotic line pattern in autumn, and fruit production may be reduced. The source describes a viral disease and notes symptoms may vary by year."
+        },
+        {
+          "id": "blueberry_blueberry_scorch_cultural_management",
+          "topic": "disease_management",
+          "page": null,
+          "disease_override": "blueberry_scorch",
+          "text": "For blueberry scorch, the guide recommends removing and destroying affected bushes. Confirm the diagnosis with a local plant-health adviser because the source guidance is specific to U.S. growing regions."
+        },
+        {
+          "id": "blueberry_blueberry_mosaic_virus_symptoms",
+          "topic": "symptoms",
+          "page": null,
+          "disease_override": "blueberry_mosaic_virus",
+          "text": "Blueberry mosaic virus may cause yellow, yellow-green, pink and green mottling on leaves. Symptoms may appear on some branches while other branches remain symptomless; affected plants may be unproductive."
+        },
+        {
+          "id": "blueberry_blueberry_mosaic_virus_cultural_management",
+          "topic": "disease_management",
+          "page": null,
+          "disease_override": "blueberry_mosaic_virus",
+          "text": "For blueberry mosaic, the guide recommends removing and destroying infected plants. Confirm the diagnosis with a local plant-health adviser because the source guidance is specific to U.S. growing regions."
+        }
+      ]
+    },
+    {
+      "id": "niphm_raspberry_ipm",
+      "document": "AESA Based IPM Package for Raspberry",
+      "organisation": "National Institute of Plant Health Management, Government of India; Directorate of Plant Protection, Quarantine and Storage",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Raspberry.pdf",
+      "local_file": "raspberry/niphm_ipm_raspberry.pdf",
+      "crop": "raspberry",
+      "disease": "",
+      "topic_tags": [
+        "symptoms",
+        "disease_management",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "raspberry_botrytis_cane_blight_symptoms_p38",
+          "topic": "symptoms",
+          "page": 38,
+          "disease_override": "botrytis_cane_blight",
+          "text": "Raspberry cane Botrytis may cause pale-brown lesions on canes, sometimes with banded or watermark-like patterns. Lesions may become grey or white after cold weather; the disease can weaken stems. Wet weather, high humidity and poor air circulation favour disease development."
+        },
+        {
+          "id": "raspberry_botrytis_cane_blight_cultural_management_p25",
+          "topic": "disease_management",
+          "page": 25,
+          "disease_override": "botrytis_cane_blight",
+          "text": "For raspberry cane Botrytis, cane blight and spur blight, the NIPHM package advises avoiding plant injury, maintaining airflow and drainage, avoiding pruning when plants are wet or rain is imminent, using disease-free planting material, and removing and destroying old canes at ground level."
+        },
+        {
+          "id": "raspberry_raspberry_cane_blight_symptoms_p39",
+          "topic": "symptoms",
+          "page": 39,
+          "disease_override": "raspberry_cane_blight",
+          "text": "Raspberry cane blight may cause dark-brown to purplish cankers around wounds on new canes. As cankers enlarge, lateral shoots can wilt and die; canes may become brittle, and fruiting canes may die between flowering and fruiting."
+        },
+        {
+          "id": "raspberry_raspberry_cane_blight_cultural_management_p25",
+          "topic": "disease_management",
+          "page": 25,
+          "disease_override": "raspberry_cane_blight",
+          "text": "For raspberry cane blight, reduce cane injury, maintain airflow and drainage, avoid pruning when plants are wet, use disease-free planting material, and remove and destroy old canes at ground level, as advised by the NIPHM package."
+        },
+        {
+          "id": "raspberry_raspberry_spur_blight_symptoms_p40",
+          "topic": "symptoms",
+          "page": 40,
+          "disease_override": "raspberry_spur_blight",
+          "text": "Raspberry spur blight may cause dark-red, purple or chocolate-brown spots below leaf spurs and around buds on new shoots. Infected bark can turn silvery-grey in winter, then enlarge, girdle canes, crack, and lead to leaf drop, especially on lower cane sections."
+        },
+        {
+          "id": "raspberry_raspberry_spur_blight_cultural_management_p25",
+          "topic": "disease_management",
+          "page": 25,
+          "disease_override": "raspberry_spur_blight",
+          "text": "For raspberry spur blight, the NIPHM package advises reducing cane injury, maintaining airflow and drainage, avoiding pruning when plants are wet, using disease-free planting material, and removing old canes at ground level."
+        },
+        {
+          "id": "raspberry_raspberry_anthracnose_symptoms_p41",
+          "topic": "symptoms",
+          "page": 41,
+          "disease_override": "raspberry_anthracnose",
+          "text": "Raspberry anthracnose may cause purple spots with grey-white centres on new canes, leaves and petioles. Cane spots can become sunken pits; lesions on older canes may merge into cankers that dry and crack. Fruit may develop shrunken brown drupelets or dry, seedy berries."
+        },
+        {
+          "id": "raspberry_raspberry_powdery_mildew_symptoms_p41",
+          "topic": "symptoms",
+          "page": 41,
+          "disease_override": "raspberry_powdery_mildew",
+          "text": "Raspberry powdery mildew may produce powdery white growth on the undersides of leaves, growing tips or fruit. Young canes can become stunted, distorted or spindly; young berries may fail to reach full size, wither or die."
+        },
+        {
+          "id": "raspberry_raspberry_powdery_mildew_cultural_management_p25",
+          "topic": "disease_management",
+          "page": 25,
+          "disease_override": "raspberry_powdery_mildew",
+          "text": "For raspberry powdery mildew, the NIPHM package advises removing and destroying diseased material in fall and maintaining suitable row spacing and canopy aeration."
+        },
+        {
+          "id": "raspberry_raspberry_phytophthora_root_rot_symptoms_p44",
+          "topic": "symptoms",
+          "page": 44,
+          "disease_override": "raspberry_phytophthora_root_rot",
+          "text": "Raspberry root rot may cause poor growth, small or wilted or discoloured leaves, stunted fruit, and sparse or dark-brown to black roots with discoloration extending to the crown. The package notes that very wet soil favours Phytophthora infection of roots and crowns."
+        },
+        {
+          "id": "raspberry_raspberry_phytophthora_root_rot_cultural_management_p25",
+          "topic": "disease_management",
+          "page": 25,
+          "disease_override": "raspberry_phytophthora_root_rot",
+          "text": "For raspberry root rots, the NIPHM package advises maintaining well-drained soil. It also advises using certified disease-free planting stock, avoiding susceptible crop sequences, and removing and destroying infected plants."
+        },
+        {
+          "id": "raspberry_raspberry_botrytis_fruit_rot_symptoms_p38",
+          "topic": "symptoms",
+          "page": 38,
+          "disease_override": "raspberry_botrytis_fruit_rot",
+          "text": "Raspberry Botrytis fruit rot can begin as watery rot on infected drupelets, which may turn golden or tan. Soft grey fungal growth can develop on these areas when humidity is high. The disease may spread from infected berries to nearby fruit."
+        },
+        {
+          "id": "raspberry_raspberry_botrytis_fruit_rot_cultural_management_p26",
+          "topic": "disease_management",
+          "page": 26,
+          "disease_override": "raspberry_botrytis_fruit_rot",
+          "text": "For raspberry Botrytis fruit rot, the NIPHM package advises avoiding dense planting, improving airflow, pruning, managing weeds, harvesting regularly, and placing berries directly into shallow containers."
+        },
+        {
+          "id": "raspberry_raspberry_mosaic_virus_symptoms_p46",
+          "topic": "symptoms",
+          "page": 46,
+          "disease_override": "raspberry_mosaic_virus",
+          "text": "Raspberry mosaic virus may be associated with poor plant vigor, low yield and poor fruit quality. Leaves may pucker, curl or crinkle, especially in cool weather; berries may be dry, seedy or lack flavour. The package notes that several viruses can cause mosaic-like symptoms."
+        },
+        {
+          "id": "raspberry_raspberry_mosaic_virus_cultural_management_p26",
+          "topic": "disease_management",
+          "page": 26,
+          "disease_override": "raspberry_mosaic_virus",
+          "text": "For raspberry mosaic, the NIPHM package advises avoiding sites where tomato was grown in the previous season, managing aphid vectors, and removing and destroying diseased plants."
+        },
+        {
+          "id": "raspberry_raspberry_leaf_spot_symptoms_p45",
+          "topic": "symptoms",
+          "page": 45,
+          "disease_override": "raspberry_leaf_spot",
+          "text": "Raspberry leaf spot may begin as greenish-black spots on the upper surface of young leaves. Spots can later turn whitish-grey with distinct margins and may develop shot holes; severe infection can cause premature leaf drop."
+        },
+        {
+          "id": "raspberry_raspberry_leaf_spot_cultural_management_p26",
+          "topic": "disease_management",
+          "page": 26,
+          "disease_override": "raspberry_leaf_spot",
+          "text": "For raspberry leaf spot, the NIPHM package advises keeping rows narrow and controlling weeds to help plants dry more quickly."
+        },
+        {
+          "id": "raspberry_soil_test_nutrients_zone_p23",
+          "topic": "soil_management",
+          "page": 23,
+          "text": "For raspberry, nutrient management should follow the soil-test report and recommendations for the relevant production zone. The guide?s general input rates are intentionally omitted."
+        }
+      ]
+    },
+    {
+      "id": "goi_soil_health_card_faq",
+      "document": "Soil Health Card Scheme FAQs",
+      "organisation": "Department of Agriculture & Cooperation, Ministry of Agriculture, Government of India",
+      "year": null,
+      "url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf",
+      "local_file": "soil/government_soil_health_card_faq.pdf",
+      "crop": "soil",
+      "disease": "",
+      "topic_tags": [
+        "soil_testing",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "soil_health_card_parameters_and_crop_recommendations_p1",
+          "topic": "soil_management",
+          "page": 1,
+          "text": "The Government of India Soil Health Card reports soil status for 12 parameters: N, P, K, sulphur, zinc, iron, copper, manganese, boron, pH, electrical conductivity and organic carbon. It pairs test results with nutrient and soil-amendment recommendations for the holding."
+        },
+        {
+          "id": "soil_health_card_sampling_when_p2",
+          "topic": "soil_testing",
+          "page": 2,
+          "text": "The Soil Health Card FAQ describes collecting soil samples when no crop is standing, commonly after harvest, and using representative field samples for laboratory testing."
+        }
+      ]
+    },
+    {
+      "id": "goi_soil_sampling_testing_manual_2023",
+      "document": "Soil Sampling & Testing Manual for Class XI-XII Students",
+      "organisation": "Ministry of Agriculture & Farmers Welfare; Ministry of Education; Central Board of Secondary Education, Government of India",
+      "year": 2023,
+      "url": "https://soilhealth.dac.gov.in/files/Manual/140723_ManualClass11_12.pdf",
+      "local_file": "soil/soil_health_card_soil_sampling_testing_manual_2023.pdf",
+      "crop": "soil",
+      "disease": "",
+      "topic_tags": [
+        "soil_testing",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "soil_test_interpretation_classes_p26",
+          "topic": "soil_management",
+          "page": 26,
+          "text": "The manual explains that soil-test interpretation assigns nutrient classes: macro-nutrients may be reported as low, medium or high; micronutrients as deficient, moderate or sufficient; and pH as acidity or alkalinity. These are interpretation categories, not a substitute for the submitting laboratory?s method and crop-specific advice."
+        },
+        {
+          "id": "soil_ph_ec_interpretation_p27",
+          "topic": "soil_management",
+          "page": 27,
+          "text": "The manual discusses soil pH and electrical conductivity as soil-health parameters and relates high acidity or alkalinity and salinity to limits on plant growth and nutrient conditions. Its displayed class ranges are specific to the manual?s PUSA digital soil-testing method."
+        },
+        {
+          "id": "soil_health_card_crop_specific_guidance_p52",
+          "topic": "soil_management",
+          "page": 52,
+          "text": "The manual describes Soil Health Card recommendations as crop-wise and field-specific, supporting judicious nutrient management based on soil results rather than a blanket recommendation."
+        }
+      ]
+    },
+    {
+      "id": "tnau_soil_rating_chart",
+      "document": "Soil Rating Chart",
+      "organisation": "Tamil Nadu Agricultural University (TNAU)",
+      "year": null,
+      "url": "https://agritech.tnau.ac.in/agriculture/agri_soil_soilratingchart.html",
+      "local_file": "soil/tnau_soil_rating_chart_source_notes.md",
+      "crop": "soil",
+      "disease": "",
+      "topic_tags": [
+        "soil_testing",
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "tnau_regional_soil_rating_chart",
+          "topic": "soil_management",
+          "page": null,
+          "text": "TNAU publishes rating categories for soil organic carbon, available nitrogen, phosphorus and potassium, pH, and electrical conductivity. These ratings are regional and depend on the testing method; do not apply them as universal cutoffs."
+        }
+      ]
+    },
+    {
+      "id": "tnau_soil_science_ph_nutrient_availability",
+      "document": "Soil Science Simplified, 6th Edition",
+      "organisation": "Tamil Nadu Agricultural University (TNAU)",
+      "year": null,
+      "url": "https://agritech.tnau.ac.in/ta/Agriculture/pdf/5_6219971346009424253.pdf",
+      "local_file": "soil/tnau_nutrient_availability_ph_source_notes.md",
+      "crop": "soil",
+      "disease": "",
+      "topic_tags": [
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "tnau_ph_micronutrient_availability_p134",
+          "topic": "soil_management",
+          "page": 134,
+          "text": "The nutrient-availability chart explains that soil pH can affect the availability of nutrients. It shows zinc, copper and manganese availability tending to be lower through much of the alkaline range than around slightly acidic conditions. This is general context, not proof of disease causation or a crop-specific amendment recommendation."
+        }
+      ]
+    },
+    {
+      "id": "niphm_peach_ipm_reviewed",
+      "document": "AESA Based IPM Package for Peach",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2015,
+      "url": "https://niphm.gov.in/IPMPackages/Peach-R.pdf",
+      "local_file": "peach/niphm_ipm_peach.pdf",
+      "crop": "peach",
+      "disease": "",
+      "topic_tags": [
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "peach_nutrients_soil_test_zone_p15",
+          "topic": "soil_management",
+          "page": 15,
+          "text": "For peach, nutrient decisions should follow the soil-test report and recommendations for the relevant agro-climatic zone. The package?s input amounts are intentionally omitted."
+        }
+      ]
+    },
+    {
+      "id": "niphm_strawberry_ipm_reviewed",
+      "document": "AESA Based IPM Package for Strawberry",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Strawberry.pdf",
+      "local_file": "strawberry/niphm_ipm_strawberry.pdf",
+      "crop": "strawberry",
+      "disease": "",
+      "topic_tags": [
+        "soil_management"
+      ],
+      "passages": [
+        {
+          "id": "strawberry_nutrient_management_soil_test_p23",
+          "topic": "soil_management",
+          "page": 23,
+          "text": "For strawberry, the package recommends basing nutrient management on soil-test results and local recommendations. Crop-specific amounts and product details are intentionally omitted."
+        }
+      ]
+    }
+  ]
+}

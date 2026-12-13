@@ -7,9 +7,14 @@ export function renderLoginPage() {
 export function mount(app, actions) {
   app.querySelector('#login-form').addEventListener('submit', async event => {
     event.preventDefault()
-    const button = event.currentTarget.querySelector('button[type=submit]')
+    const form = event.currentTarget
+    const button = form.querySelector('button[type=submit]')
+    const originalButtonContent = button.innerHTML
     button.disabled = true
-    const data = Object.fromEntries(new FormData(event.currentTarget))
+    button.setAttribute('aria-busy', 'true')
+    button.innerHTML = '<span class="button-loading"><span class="loading-spinner" aria-hidden="true"></span>Sending sign-in code…</span>'
+    app.querySelector('#auth-message').textContent = ''
+    const data = Object.fromEntries(new FormData(form))
     try {
       const result = await actions.api('/api/auth/login', data)
       sessionStorage.setItem('cplant.challenge', result.challengeToken)
@@ -19,6 +24,12 @@ export function mount(app, actions) {
       window.location.hash = 'verify'
     } catch (error) {
       app.querySelector('#auth-message').textContent = error.message
-    } finally { button.disabled = false }
+    } finally {
+      if (button.isConnected) {
+        button.disabled = false
+        button.removeAttribute('aria-busy')
+        button.innerHTML = originalButtonContent
+      }
+    }
   })
 }

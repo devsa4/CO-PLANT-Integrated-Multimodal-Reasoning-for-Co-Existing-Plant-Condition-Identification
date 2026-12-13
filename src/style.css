@@ -26,6 +26,10 @@
 .field-icon{width:21px;height:21px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .heading-icon .field-icon{width:21px;height:21px}
 .crop-picker{display:grid;gap:7px;margin-top:18px;padding:10px;border:1px solid rgba(255,255,255,.56);border-radius:12px;background:rgba(242,247,237,.55)}
+.other-crop-field{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-size:9px;font-weight:700;color:#536456;animation:soil-fields-open .25s ease both}
+.other-crop-field[hidden]{display:none}
+.other-crop-field input{width:100%;min-width:0;height:34px;padding:0 10px;border:1px solid rgba(99,128,95,.25);border-radius:8px;background:rgba(255,255,255,.82);color:#344a38;font:500 10px 'Montserrat',sans-serif;outline:none}
+.other-crop-field input:focus{border-color:#71926c;box-shadow:0 0 0 3px rgba(113,146,108,.14)}
 .crop-label{font-size:10px;font-weight:700;color:#647264;margin:0 4px 0 1px}
 .crop-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .crop-chip{min-width:0;min-height:38px;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:4px 7px;border:1px solid rgba(99,128,95,.18);border-radius:9px;background:rgba(255,255,255,.73);color:#536456;font-size:10px;font-weight:600;transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
@@ -139,6 +143,68 @@
 @keyframes soil-fields-open{from{opacity:0;transform:translateY(-7px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
 @media(max-width:540px){.soil-card>summary{grid-template-columns:34px minmax(0,1fr) 34px;gap:9px}.soil-summary-icon,.soil-card .chevron{width:34px;height:34px}.soil-card .soil-title{font-size:11px}.soil-card .soil-copy{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.soil-card,.soil-summary-icon,.soil-card .chevron{transition:none}.soil-card[open] .soil-fields{animation:none}}
+.soil-model-note{grid-column:1/-1;margin:0;color:#778477;font-size:8px;line-height:1.5}
+.soil-fields #analyze-soil{grid-column:1/-1;margin-top:12px}
+.soil-fields #analyze-soil:disabled{opacity:.78;cursor:wait}
+.soil-result{margin-top:14px;padding:17px;animation:soil-fields-open .3s ease both}
+.soil-result h2{margin:7px 0;font-size:18px}
+.soil-result h3{font-size:11px;margin:14px 0 5px}
+.soil-result .soil-nutrient-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0}
+.soil-nutrient-list>div{display:flex;flex-direction:column;gap:3px;padding:9px;border:1px solid #e6eadf;border-radius:9px;background:#f8faf5}
+.soil-nutrient-list span,.soil-influences span{font-size:9px;color:#78847a}
+.soil-nutrient-list strong{font-size:10px;color:#35583a}
+.soil-nutrient-list small{font-size:8px;color:#8a9588}
+.soil-influences{list-style:none;padding:0;margin:5px 0;display:grid;gap:4px}
+.soil-influences li{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:7px;background:#f7f9f3}
+.soil-influences strong{font-size:9px;color:#35583a}
+.soil-result .soil-result-caveat{padding-top:9px;border-top:1px solid #e7ebe3}
+.generated-healthcard{margin:16px 0 12px;padding:17px;border:1px solid #dbe6d4;border-radius:14px;background:linear-gradient(145deg,#f8fbf4,#fff);box-shadow:0 12px 28px rgba(22,50,29,.09);animation:soil-fields-open .42s cubic-bezier(.2,.75,.25,1) both}
+.healthcard-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.healthcard-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.healthcard-avatar{display:block;width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 3px 10px rgba(22,50,29,.18)}
+.healthcard-avatar-placeholder{display:grid;place-items:center;background:#e8f0e2;color:#537a4d}
+.healthcard-avatar-placeholder .field-icon{width:22px;height:22px}
+.healthcard-status{border-radius:20px;padding:6px 9px;background:#e7f1e3;color:#355c39;font-size:9px;font-weight:700}
+.generated-healthcard[data-health-status="needs_attention"] .healthcard-status{background:#f8e8e3;color:#a64732}
+.generated-healthcard[data-health-status="retake_photo"] .healthcard-status{background:#fff2d6;color:#8c671c}
+.healthcard-date,.healthcard-confidence,.soil-model-score{font-size:9px;color:#829082}
+.healthcard-date{margin:3px 0 0}
+.healthcard-section{margin-top:12px;padding-top:11px;border-top:1px solid #e5eade}
+.healthcard-section h3{font:700 12px var(--serif);margin:0 0 7px;color:#263d2c}
+.healthcard-section h4{font-size:10px;margin:10px 0 5px;color:#425944}
+.healthcard-section p,.healthcard-section li{font-size:10px;line-height:1.55;color:#58695a}
+.healthcard-section ul{padding-left:18px;margin:5px 0}
+.healthcard-hint{color:#829082!important}
+.healthcard-table-wrap{overflow-x:auto}
+.healthcard-table-wrap table{width:100%;border-collapse:collapse;font-size:9px}
+.healthcard-table-wrap th,.healthcard-table-wrap td{padding:6px 7px;text-align:left;border-bottom:1px solid #e5eade}
+.healthcard-table-wrap th{color:#425944;background:#f4f7ef}
+.healthcard-sources-list li{margin:8px 0}
+.healthcard-sources-list a{color:#356347;text-decoration:underline}
+.healthcard-warning{margin-top:12px;padding:9px 10px;border-radius:8px;background:#fff5e4;color:#73571e;font-size:9px}
+.healthcard-warning ul{margin:5px 0;padding-left:17px}
+.healthcard-warning li{margin:3px 0}
+.healthcard-assessment,.healthcard-caveat,.healthcard-followup{font-size:10px;line-height:1.6;color:#58695a}
+.healthcard-caveat{padding:9px 10px;background:#f3f6ed;border-radius:8px}
+.healthcard-concerns>div{padding:8px 10px;margin:6px 0;background:#fff8f3;border-left:2px solid #d47a50;border-radius:5px}
+.healthcard-concerns h4,.healthcard-actions h4,.healthcard-soil h4{font-size:10px;margin:13px 0 6px;color:#425944}
+.healthcard-concerns strong{font-size:9px}.healthcard-concerns p{font-size:9px;margin:3px 0;color:#788478}
+.healthcard-actions ul{margin:0;padding-left:18px}.healthcard-actions li{font-size:10px;line-height:1.55;margin:5px 0;color:#526453}
+.healthcard-soil>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.healthcard-soil>div>span{display:flex;flex-direction:column;gap:3px;padding:8px;background:#f4f7ef;border-radius:7px}
+.healthcard-soil>div strong{font-size:9px}.healthcard-soil>div small{font-size:8px;color:#788478}
+.healthcard-sources{margin-top:10px;border-top:1px solid #e5eade;padding-top:9px}
+.healthcard-sources summary{cursor:pointer;font-size:9px;font-weight:700;color:#416345}
+.healthcard-sources ol{padding-left:17px}.healthcard-sources li{font-size:9px;line-height:1.5;margin:9px 0;color:#526453}
+.healthcard-sources li small{display:block;color:#899489;margin-top:2px}.healthcard-sources li p{font-size:8px;color:#7d887d;margin:3px 0}
+.healthcard-disclaimer{display:block;margin-top:12px;color:#8a9587;font-size:8px;line-height:1.5}
+.healthcard-message{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:17px 10px;border-radius:10px;background:#f4f7ef;color:#465a47;font-size:10px}
+.healthcard-message p{margin:0;font-size:9px;line-height:1.5;color:#788478}
+.healthcard-message a{font-weight:700;color:#315e3d;text-decoration:underline}
+.healthcard-message-error{background:#fff4ef;color:#814530}
+.healthcard-message-error small{font-size:8px;color:#8a776f}
+.soil-model-score{text-align:center}
+@media(max-width:540px){.soil-result .soil-nutrient-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Dashboard tab transitions and sign-out action */
 .page-content.page-slide-forward{animation:page-slide-forward .38s cubic-bezier(.2,.75,.25,1) both}
 .page-content.page-slide-backward{animation:page-slide-backward .38s cubic-bezier(.2,.75,.25,1) both}

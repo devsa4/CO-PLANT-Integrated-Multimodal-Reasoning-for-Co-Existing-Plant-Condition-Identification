@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "scope": "Future model label/source support only; these diseases are not classes in the current PlantVillage model. A model trained to emit one of these labels is still required.",
+  "crops": [
+    {
+      "crop": "soybean",
+      "disease": "soybean_rust",
+      "model_status": "future_model_class_required",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "crop": "soybean",
+      "disease": "soybean_anthracnose",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 30
+        },
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 31
+        }
+      ]
+    },
+    {
+      "crop": "soybean",
+      "disease": "soybean_mosaic_virus",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 57
+        },
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 59
+        }
+      ]
+    },
+    {
+      "crop": "soybean",
+      "disease": "frogeye_leaf_spot",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 62
+        },
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 64
+        }
+      ]
+    },
+    {
+      "crop": "soybean",
+      "disease": "target_leaf_spot",
+      "model_status": "future_model_class_required",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "aau_soybean_diseases_2022",
+          "page": 67
+        }
+      ]
+    },
+    {
+      "crop": "blueberry",
+      "disease": "mummy_berry",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        },
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        }
+      ]
+    },
+    {
+      "crop": "blueberry",
+      "disease": "blueberry_anthracnose",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        },
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        }
+      ]
+    },
+    {
+      "crop": "blueberry",
+      "disease": "phytophthora_root_rot",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        },
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        }
+      ]
+    },
+    {
+      "crop": "blueberry",
+      "disease": "botrytis_blight",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        },
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        }
+      ]
+    },
+    {
+      "crop": "blueberry",
+      "disease": "blueberry_scorch",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        },
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        }
+      ]
+    },
+    {
+      "crop": "blueberry",
+      "disease": "blueberry_mosaic_virus",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        },
+        {
+          "document_id": "uconn_blueberry_disease_management",
+          "page": null
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "botrytis_cane_blight",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 38
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_cane_blight",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 39
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_spur_blight",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 40
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_anthracnose",
+      "model_status": "future_model_class_required",
+      "status": "symptoms_only",
+      "topics": [
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_powdery_mildew",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 41
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_phytophthora_root_rot",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 44
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_botrytis_fruit_rot",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 38
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_mosaic_virus",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 46
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "crop": "raspberry",
+      "disease": "raspberry_leaf_spot",
+      "model_status": "future_model_class_required",
+      "status": "covered",
+      "topics": [
+        "disease_management",
+        "symptoms"
+      ],
+      "sources": [
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 45
+        },
+        {
+          "document_id": "niphm_raspberry_ipm",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}

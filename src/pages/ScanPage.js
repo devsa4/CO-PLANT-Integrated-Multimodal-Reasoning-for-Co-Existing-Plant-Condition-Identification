@@ -1,4 +1,5 @@
-import { saveFieldJournalEntry } from '../data/fieldJournal.js'
+import { readFieldJournal, saveFieldJournalEntry } from '../data/fieldJournal.js'
+import { getScanPhoto, saveScanPhoto } from '../data/scanPhotos.js'
 import tomatoArt from '../assets/crops/tomato.svg'
 import maizeArt from '../assets/crops/maize.svg'
 import riceArt from '../assets/crops/rice.svg'
@@ -29,6 +30,34 @@ const fieldIcon = (name, className = '') => {
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 
+function renderHealthcard(card, photoUrl = '') {
+  const diagnosis = card.diagnosis || {}
+  const assessment = card.assessment || {}
+  const actions = card.actions || {}
+  const concerns = (card.concerns || []).length
+    ? `<ul>${card.concerns.map(item => `<li><strong>${escapeHTML(item.title)}</strong>: ${escapeHTML(item.note)}</li>`).join('')}</ul>`
+    : '<p class="healthcard-hint">No concerns were identified.</p>'
+  const diseaseManagement = (actions.disease_management || []).length
+    ? `<ul>${actions.disease_management.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`
+    : '<p class="healthcard-hint">No disease-management guidance was returned.</p>'
+  const soilManagement = (actions.soil_nutrient_management || []).length
+    ? `<ul>${actions.soil_nutrient_management.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`
+    : '<p class="healthcard-hint">No soil-management guidance was returned.</p>'
+  const soilResults = (card.soil_results || []).length
+    ? `<div class="healthcard-table-wrap"><table><thead><tr><th>Parameter</th><th>Result</th><th>Status</th></tr></thead><tbody>${card.soil_results.map(item => `<tr><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.value)} ${escapeHTML(item.unit || '')}</td><td>${escapeHTML(item.status)}</td></tr>`).join('')}</tbody></table></div>${card.soil_fertility_class ? `<p>Overall fertility: <strong>${escapeHTML(card.soil_fertility_class)}</strong></p>` : ''}`
+    : '<p class="healthcard-hint">No soil results were provided.</p>'
+  const sources = (card.sources || []).length
+    ? `<ul class="healthcard-sources-list">${card.sources.map(source => {
+      const safeUrl = (() => { try { const parsed = new URL(source.url); return parsed.protocol === 'https:' ? parsed.href : '' } catch { return '' } })()
+      const name = escapeHTML(source.document)
+      const document = safeUrl ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer">${name}</a>` : name
+      return `<li><strong>${document}</strong>${source.page ? `, page ${escapeHTML(source.page)}` : ''}${source.organisation ? `<br>${escapeHTML(source.organisation)}` : ''}<p>${escapeHTML(source.passage)}</p>${safeUrl ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}</li>`
+    }).join('')}</ul>`
+    : '<p class="healthcard-hint">No retrieved sources were used for this card.</p>'
+  const avatar = photoUrl ? `<img class="healthcard-avatar" src="${escapeHTML(photoUrl)}" alt="Scanned plant photo">` : ''
+  return `<article class="generated-healthcard" data-health-status="${escapeHTML(card.status)}"><div class="healthcard-topline"><div class="healthcard-identity">${avatar}<div><span class="step-label">C-PLANT HEALTHCARD</span><p class="healthcard-date">Report ${escapeHTML(card.report_id || '')} · ${escapeHTML(card.date || '')}</p></div></div><span class="healthcard-status">${escapeHTML(String(card.status || '').replaceAll('_', ' '))}</span></div><section class="healthcard-section"><h3>Diagnosis</h3><p><strong>${escapeHTML(diagnosis.disease)}</strong> · ${Math.round(Number(diagnosis.confidence) * 100)}% confidence · ${escapeHTML(String(diagnosis.interpretation || '').replaceAll('_', ' '))}</p><p>${escapeHTML(assessment.disease)}</p></section><section class="healthcard-section"><h3>Soil results</h3>${soilResults}${assessment.soil_limitations?.length ? `<p><strong>Limitations:</strong> ${assessment.soil_limitations.map(escapeHTML).join(', ')}</p>` : ''}<p class="healthcard-hint">${escapeHTML(assessment.coexistence || '')}</p></section><section class="healthcard-section"><h3>Concerns</h3>${concerns}</section><section class="healthcard-section"><h3>Recommended actions</h3>${card.guidance_note ? `<p class="healthcard-hint">${escapeHTML(card.guidance_note)}</p>` : ''}<h4>Disease management</h4>${diseaseManagement}<h4>Soil and nutrient management</h4>${soilManagement}</section><section class="healthcard-section"><h3>Follow-up</h3><p>${escapeHTML(card.follow_up || '')}</p></section><section class="healthcard-section"><h3>Sources</h3>${sources}</section>${(card.missing_guidance || []).length ? `<div class="healthcard-warning" role="status"><strong>Some guidance is unavailable</strong><ul>${card.missing_guidance.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>` : ''}</article>`
+}
+
 export function renderScanPage({ user } = {}) {
   const firstName = user?.name?.trim().split(/\s+/)[0]
   const welcomeLabel = firstName ? `WELCOME, ${escapeHTML(firstName)}` : 'YOUR GROWING SEASON, IN FOCUS'
@@ -36,22 +65,22 @@ export function renderScanPage({ user } = {}) {
     <section class="welcome-row"><div><p class="eyebrow">${welcomeLabel}</p><h1>Grow with<br><span>good insight.</span></h1><p class="hero-subtitle">A clearer picture of plant health starts with one small check.</p></div><div class="season-card glass-card"><div class="season-card-heading"><img class="season-photo" src="${orchardPhoto}" alt="Grower harvesting in an orchard"><span class="step-label">FROM THE FIELD</span></div><strong>Look closer.<br>Grow stronger.</strong><small>Start with a leaf or soil reading.</small></div></section>
     <section class="scan-card card">
       <div class="card-heading"><div><h2>Take a closer look</h2><p>Choose a crop, then add a leaf photo to begin.</p></div><span class="heading-icon">${fieldIcon('leaf')}</span></div>
-      <div class="crop-picker" role="group" aria-label="Choose the crop"><span class="crop-label">I’m checking</span><div class="crop-options"><button class="crop-chip active" type="button" data-crop="Tomato" aria-pressed="true">${cropPicture('Tomato')} <span>Tomato</span></button><button class="crop-chip" type="button" data-crop="Maize" aria-pressed="false">${cropPicture('Maize')} <span>Maize</span></button><button class="crop-chip" type="button" data-crop="Rice" aria-pressed="false">${cropPicture('Rice')} <span>Rice</span></button><button class="crop-chip" type="button" data-crop="Other crop" aria-pressed="false">${cropPicture('Other crop')} <span>Other</span></button></div></div>
-      <label class="upload-zone" for="leaf-image"><span class="upload-icon">＋</span><strong>Upload or take a photo</strong><span>JPG, PNG or WEBP · up to 10 MB</span><input id="leaf-image" type="file" accept="image/*" capture="environment" hidden></label>
+      <div class="crop-picker" role="group" aria-label="Choose the crop"><span class="crop-label">I’m checking</span><div class="crop-options"><button class="crop-chip active" type="button" data-crop="Tomato" aria-pressed="true">${cropPicture('Tomato')} <span>Tomato</span></button><button class="crop-chip" type="button" data-crop="Maize" aria-pressed="false">${cropPicture('Maize')} <span>Maize</span></button><button class="crop-chip" type="button" data-crop="Rice" aria-pressed="false">${cropPicture('Rice')} <span>Rice</span></button><button class="crop-chip" type="button" data-crop="Other crop" aria-pressed="false">${cropPicture('Other crop')} <span>Other</span></button></div><label class="other-crop-field" id="other-crop-field" for="other-crop-name" hidden><span>Crop name</span><input id="other-crop-name" type="text" maxlength="60" placeholder="e.g. potato, apple, chilli" autocomplete="off"></label></div>
+      <label class="upload-zone" for="leaf-image"><span class="upload-icon">＋</span><strong>Upload or take a photo</strong><span>JPG, PNG or WEBP · up to 10 MB</span><input id="leaf-image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden></label>
       <p class="upload-feedback" id="upload-feedback" aria-live="polite"></p>
       <div class="image-preview" id="image-preview" hidden><img id="preview-image" alt="Selected leaf preview"><button id="remove-image" class="text-button" type="button">Remove photo</button></div>
       <section class="field-observation"><div class="observation-heading"><label for="field-observation">What did you notice?</label><span id="observation-count">0 / 500</span></div><textarea id="field-observation" maxlength="500" rows="3" placeholder="Describe changes in color, shape, spots, or growth…"></textarea><div class="observation-tags" aria-label="Quick observation tags"><button type="button" data-observation-tag="Yellowing leaves">Yellowing</button><button type="button" data-observation-tag="Spots on leaves">Spots</button><button type="button" data-observation-tag="Wilting">Wilting</button><button type="button" data-observation-tag="Pests noticed">Pests</button><button type="button" data-observation-tag="Dry soil">Dry soil</button></div></section>
       <button class="primary-button full-button" id="analyze-button" type="button" disabled>Analyze leaf <span>→</span></button>
       <p class="helper-note">Predictions are preliminary and are not a lab-confirmed diagnosis.</p>
     </section>
-    <details class="soil-card card"><summary><span class="soil-summary-icon">${fieldIcon('rice')}</span><span class="soil-summary-copy"><span class="soil-title">Add soil readings</span><span class="soil-copy">Include values from a soil test for a fuller picture.</span></span><span class="chevron" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="m4.5 7.5 5.5 5 5.5-5"/></svg></span></summary><div class="soil-fields">${[['nitrogen','Nitrogen (N)','mg/kg'],['phosphorus','Phosphorus (P)','mg/kg'],['potassium','Potassium (K)','mg/kg'],['ph','Soil pH','0–14'],['ec','Conductivity (EC)','dS/m'],['organic-carbon','Organic carbon','%']].map(([id,label,unit])=>`<label for="${id}">${label}<span class="input-unit">${unit}</span><input id="${id}" type="number" step="any" placeholder="Enter value"></label>`).join('')}<label class="consent-toggle"><input type="checkbox" id="publish-report"><span><strong>Share an anonymized report</strong><small>Optional. Only share a privacy-bucketed location with the community map.</small></span></label></div></details>
+    <details class="soil-card card"><summary><span class="soil-summary-icon">${fieldIcon('rice')}</span><span class="soil-summary-copy"><span class="soil-title">Analyze soil test</span><span class="soil-copy">Enter every value from a compatible lab report for a fertility estimate.</span></span><span class="chevron" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="m4.5 7.5 5.5 5 5.5-5"/></svg></span></summary><div class="soil-fields">${[['nitrogen','Nitrogen (N)','kg/ha','N'],['phosphorus','Phosphorus (P)','kg/ha','P'],['potassium','Potassium (K)','kg/ha','K'],['ph','Soil pH','0–14','pH'],['ec','Conductivity (EC)','dS/m','EC'],['organic-carbon','Organic carbon','%','OC'],['sulphur','Sulphur (S)','mg/kg','S'],['zinc','Zinc (Zn)','mg/kg','Zn'],['iron','Iron (Fe)','mg/kg','Fe'],['copper','Copper (Cu)','mg/kg','Cu'],['manganese','Manganese (Mn)','mg/kg','Mn'],['boron','Boron (B)','mg/kg','B']].map(([id,label,unit])=>`<label for="${id}">${label}<span class="input-unit">${unit}</span><input id="${id}" type="number" min="0" step="any" placeholder="Enter value" required></label>`).join('')}<p class="soil-model-note">N/P/K bands use the model’s kg/ha thresholds. Confirm your report uses compatible elemental measurements; the model does not convert units. Estimates are provisional, not fertilizer recommendations.</p><button class="primary-button full-button" id="analyze-soil" type="button">Analyze soil fertility <span>→</span></button><label class="consent-toggle"><input type="checkbox" id="publish-report"><span><strong>Share an anonymized report</strong><small>Optional. Only share a privacy-bucketed location with the community map.</small></span></label></div><section class="result-card card soil-result" id="soil-result" aria-live="polite" hidden></section></details>
     <section class="routine-card glass-card" aria-labelledby="routine-title"><div class="routine-heading"><div><span class="step-label">A SIMPLE DAILY HABIT</span><h2 id="routine-title">Today’s field check</h2><p>A few small observations can catch changes early.</p></div><button class="routine-reset" id="routine-reset" type="button">Reset</button></div><div class="routine-progress"><span class="routine-progress-fill" id="routine-progress-fill"></span></div><p class="routine-count" id="routine-count" aria-live="polite">0 of 3 checks complete</p><div class="routine-list"><label class="routine-task"><input type="checkbox" data-routine-task="new-growth"><span class="routine-checkmark"></span><span><strong>Look for new leaf growth</strong><small>Compare color and shape with yesterday.</small></span>${fieldIcon('leaf')}</label><label class="routine-task"><input type="checkbox" data-routine-task="leaf-undersides"><span class="routine-checkmark"></span><span><strong>Check under a few leaves</strong><small>Look for spots, eggs, or small insects.</small></span>${fieldIcon('tomato')}</label><label class="routine-task"><input type="checkbox" data-routine-task="soil-moisture"><span class="routine-checkmark"></span><span><strong>Feel the soil before watering</strong><small>Check a few centimeters below the surface.</small></span>${fieldIcon('rice')}</label></div></section>
     <aside class="tip-card glass-card"><span class="tip-icon">${fieldIcon('spark')}</span><div class="tip-copy"><span class="step-label">FIELD TIP</span><p id="field-tip-text" aria-live="polite">Check the same few leaves each week so small changes are easier to notice.</p></div><button class="tip-next" id="next-field-tip" type="button" aria-label="Show another field tip">↻</button></aside>
     <section class="explore-section"><div class="explore-heading"><div><p class="eyebrow">YOUR GROWING TOOLKIT</p><h2>Keep learning as you grow</h2></div><span class="step-label">EXPLORE C-PLANT ↗</span></div><div class="feature-grid"><a class="feature-card glass-card" href="#journal"><span class="feature-icon journal-icon">${fieldIcon('journal')}</span><span class="feature-copy"><strong>Plant journal</strong><small>Keep your field notes close</small></span><span class="feature-arrow">↗</span></a><a class="feature-card glass-card" href="#map"><span class="feature-icon map-icon">${fieldIcon('map')}</span><span class="feature-copy"><strong>Community map</strong><small>See reports shared nearby</small></span><span class="feature-arrow">↗</span></a><a class="feature-card glass-card" href="#assistant"><span class="feature-icon assistant-icon">${fieldIcon('spark')}</span><span class="feature-copy"><strong>Ask the field</strong><small>Explore practical crop guidance</small></span><span class="feature-arrow">↗</span></a></div></section>
     <section class="result-card card" id="scan-result" hidden></section>`
 }
 
-export function mount(app) {
+export function mount(app, { getAccessToken } = {}) {
   const tiltEnabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches
   if (tiltEnabled) app.querySelectorAll('.scan-card, .soil-card, .season-card, .feature-card, .routine-card, .tip-card').forEach(card => {
     card.addEventListener('pointermove', event => {
@@ -101,10 +130,72 @@ export function mount(app) {
     tip.textContent = fieldTips[fieldTipIndex]
     tip.classList.add('tip-refresh')
   })
+  const existingHealthcardToken = getAccessToken?.()
+  if (existingHealthcardToken) fetch('/api/healthcards/latest', { headers: { Authorization: `Bearer ${existingHealthcardToken}` } })
+    .then(async response => response.ok ? response.json() : null)
+    .then(async saved => {
+      if (!saved?.healthcard) return
+      const result = app.querySelector('#scan-result')
+      if (result.hidden) {
+        const latestRecord = readFieldJournal()[0]
+        const photoBlob = latestRecord ? await getScanPhoto(latestRecord.id).catch(() => null) : null
+        const savedPhotoUrl = photoBlob ? URL.createObjectURL(photoBlob) : ''
+        result.hidden = false
+        result.innerHTML = `<span class="step-label">YOUR LATEST SAVED HEALTHCARD</span>${renderHealthcard(saved.healthcard, savedPhotoUrl)}<a class="primary-button" href="#journal">Open field notes <span>→</span></a>`
+      }
+    }).catch(() => {})
+  const soilFields = [
+    ['nitrogen', 'N'], ['phosphorus', 'P'], ['potassium', 'K'], ['ph', 'pH'],
+    ['ec', 'EC'], ['organic-carbon', 'OC'], ['sulphur', 'S'], ['zinc', 'Zn'],
+    ['iron', 'Fe'], ['copper', 'Cu'], ['manganese', 'Mn'], ['boron', 'B'],
+  ]
+  const soilButton = app.querySelector('#analyze-soil')
+  const soilResult = app.querySelector('#soil-result')
+  soilButton.addEventListener('click', async () => {
+    const missing = soilFields.find(([id]) => app.querySelector(`#${id}`).value.trim() === '')
+    if (missing) {
+      soilResult.hidden = false
+      soilResult.innerHTML = `<span class="step-label">SOIL TEST INCOMPLETE</span><h2>Add every measurement</h2><p>Please enter ${missing[1]} and all other listed values from your soil test. Missing values must not be replaced with zero.</p>`
+      app.querySelector(`#${missing[0]}`).focus()
+      return
+    }
+    const profile = Object.fromEntries(soilFields.map(([id, key]) => [key, Number(app.querySelector(`#${id}`).value)]))
+    if (Object.values(profile).some(value => !Number.isFinite(value) || value < 0) || profile.pH > 14) {
+      soilResult.hidden = false
+      soilResult.innerHTML = '<span class="step-label">CHECK SOIL VALUES</span><h2>One or more values are invalid</h2><p>Enter finite, non-negative measurements and a pH value from 0 to 14.</p>'
+      return
+    }
+    soilResult.hidden = false
+    soilResult.innerHTML = '<span class="step-label">ANALYZING SOIL TEST</span><h2>Estimating fertility…</h2><p>The local soil model is checking the 12 measurements.</p>'
+    soilButton.disabled = true
+    soilButton.innerHTML = '<span class="scan-model-spinner" aria-hidden="true"></span>Analyzing soil…'
+    try {
+      const response = await fetch('/api/soil-predict', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(profile),
+        signal: AbortSignal.timeout(35000),
+      })
+      const prediction = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(prediction.detail || prediction.error || 'The soil model could not analyze these measurements.')
+      const contributions = Object.entries(prediction.shap || {}).map(([key, value]) => `<li><span>${escapeHTML(key)}</span><strong>${Number(value) > 0 ? '+' : ''}${Number(value).toFixed(2)}</strong></li>`).join('')
+      soilResult.innerHTML = `<span class="step-label">SOIL MODEL ESTIMATE</span><h2>${escapeHTML(prediction.fertility)}</h2><p>Model score: <strong>${Number(prediction.model_score).toFixed(2)}</strong> points. This is an uncalibrated model score, not a probability of accuracy.</p><div class="soil-nutrient-list">${Object.entries(prediction.nutrients || {}).map(([key, item]) => `<div><span>${escapeHTML(key)}</span><strong>${escapeHTML(item.status)}</strong><small>${Number(item.value).toLocaleString()} kg/ha</small></div>`).join('')}</div>${contributions ? `<h3>Largest model influences</h3><ul class="soil-influences">${contributions}</ul><p>These are model contributions, not nutrient prescriptions.</p>` : ''}<p class="soil-result-caveat">N/P/K bands are calculated from the entered values using the model thresholds. Confirm the lab reports compatible elemental N/P/K in kg/ha before acting; this is not a fertilizer recommendation.</p>`
+      try {
+        saveFieldJournalEntry({ crop: selectedCrop, soilReadings: profile, diagnosisStatus: 'Soil model estimate', diagnosis: prediction.fertility, confidence: Number(prediction.model_score), shared: false })
+      } catch {}
+    } catch (error) {
+      soilResult.innerHTML = `<span class="step-label">ANALYSIS UNAVAILABLE</span><h2>Could not analyze this soil test</h2><p>${escapeHTML(error.message)}</p><p>Check that the Python model service is running, then try again.</p>`
+    } finally {
+      soilButton.disabled = false
+      soilButton.innerHTML = 'Analyze soil fertility <span>→</span>'
+    }
+  })
   const input = app.querySelector('#leaf-image')
   const uploadZone = app.querySelector('.upload-zone')
   const analyze = app.querySelector('#analyze-button')
   let selectedCrop = 'Tomato'
+  const otherCropField = app.querySelector('#other-crop-field')
+  const otherCropInput = app.querySelector('#other-crop-name')
   let imageUrl
   const feedback = app.querySelector('#upload-feedback')
   const observation = app.querySelector('#field-observation')
@@ -120,13 +211,13 @@ export function mount(app) {
   }))
   const showFile = file => {
     if (!file) return
-    if (!file.type.startsWith('image/')) { feedback.textContent = 'Choose an image file to continue.'; return }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { feedback.textContent = 'Choose a JPG, PNG or WEBP photo to continue.'; return }
     if (file.size > 10 * 1024 * 1024) { feedback.textContent = 'That image is over 10 MB. Choose a smaller photo.'; return }
     if (imageUrl) URL.revokeObjectURL(imageUrl)
     imageUrl = URL.createObjectURL(file)
     app.querySelector('#preview-image').src = imageUrl
     app.querySelector('#image-preview').hidden = false
-    feedback.textContent = `${file.name} · ready to analyze for ${selectedCrop}`
+    feedback.textContent = `${file.name} · ready to analyze for ${selectedCrop || 'Other crop'}`
     analyze.disabled = false
   }
   input.addEventListener('change', () => showFile(input.files?.[0]))
@@ -134,10 +225,17 @@ export function mount(app) {
   uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('is-dragging'))
   uploadZone.addEventListener('drop', event => { event.preventDefault(); uploadZone.classList.remove('is-dragging'); showFile(event.dataTransfer.files?.[0]) })
   app.querySelectorAll('.crop-chip').forEach(chip => chip.addEventListener('click', () => {
-    selectedCrop = chip.dataset.crop
+    const isOther = chip.dataset.crop === 'Other crop'
+    otherCropField.hidden = !isOther
+    selectedCrop = isOther ? otherCropInput.value.trim() : chip.dataset.crop
     app.querySelectorAll('.crop-chip').forEach(item => { const active = item === chip; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)) })
-    if (!app.querySelector('#image-preview').hidden) feedback.textContent = `${input.files?.[0]?.name || 'Photo'} · ready to analyze for ${selectedCrop}`
+    if (isOther) otherCropInput.focus()
+    if (!app.querySelector('#image-preview').hidden) feedback.textContent = `${input.files?.[0]?.name || 'Photo'} · ready to analyze for ${selectedCrop || 'Other crop'}`
   }))
+  otherCropInput.addEventListener('input', () => {
+    selectedCrop = otherCropInput.value.trim()
+    if (!app.querySelector('#image-preview').hidden) feedback.textContent = `${input.files?.[0]?.name || 'Photo'} · ready to analyze for ${selectedCrop || 'Other crop'}`
+  })
   app.querySelector('#remove-image').addEventListener('click', () => {
     input.value = ''
     app.querySelector('#image-preview').hidden = true
@@ -145,24 +243,76 @@ export function mount(app) {
     analyze.disabled = true
     if (imageUrl) URL.revokeObjectURL(imageUrl)
   })
-  analyze.addEventListener('click', () => {
-    const soilReadings = Object.fromEntries(['nitrogen', 'phosphorus', 'potassium', 'ph', 'ec', 'organic-carbon']
-      .map(id => [id, app.querySelector(`#${id}`).value])
+  analyze.addEventListener('click', async () => {
+    const otherCropSelected = app.querySelector('.crop-chip.active')?.dataset.crop === 'Other crop'
+    if (otherCropSelected && !otherCropInput.value.trim()) {
+      feedback.textContent = 'Enter the crop name to continue.'
+      otherCropInput.focus()
+      return
+    }
+    if (otherCropSelected) selectedCrop = otherCropInput.value.trim()
+    const file = input.files?.[0]
+    if (!file || analyze.disabled) return
+    const soilReadings = Object.fromEntries(soilFields.map(([id, key]) => [key, app.querySelector(`#${id}`).value])
       .filter(([, value]) => value !== ''))
     const result = app.querySelector('#scan-result')
     result.hidden = false
+    result.innerHTML = '<span class="step-label">ANALYZING PHOTO</span><h2>Checking the leaf…</h2><p>The MobileNetV3 model is examining the image. This can take a few seconds.</p>'
+    analyze.disabled = true
+    analyze.innerHTML = '<span class="scan-model-spinner" aria-hidden="true"></span>Analyzing leaf…'
     try {
-      saveFieldJournalEntry({
-        crop: selectedCrop,
-        photoName: input.files?.[0]?.name || '',
-        observation: observation.value.trim(),
-        soilReadings,
-        shared: app.querySelector('#publish-report').checked,
-        diagnosisStatus: 'Analysis service is not connected',
-      })
-      result.innerHTML = `<span class="step-label">FIELD NOTE SAVED</span><h2>Your ${selectedCrop.toLowerCase()} check is in the journal</h2><p>Your crop, photo filename, and readings are logged on this device. Plant diagnosis is unavailable until the scan service is connected.</p><a class="primary-button" href="#journal">Open field notes <span>→</span></a>`
-    } catch {
-      result.innerHTML = `<span class="step-label">JOURNAL NOT AVAILABLE</span><h2>Your ${selectedCrop.toLowerCase()} photo is ready</h2><p>This browser could not save the field note. Check your device storage settings and try again.</p>`
+      const payload = new FormData()
+      payload.append('file', file, file.name)
+      const response = await fetch('/api/scan', { method: 'POST', body: payload, signal: AbortSignal.timeout(130000) })
+      const prediction = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(prediction.error || prediction.detail || 'The model could not analyze this image.')
+      if (!prediction.diagnosis || !Number.isFinite(Number(prediction.confidence))) throw new Error('The model returned an incomplete result. Please try again.')
+      const confidence = Number(prediction.confidence)
+      let journalSaved = true
+      let journalEntry
+      try {
+        journalEntry = saveFieldJournalEntry({
+          crop: selectedCrop,
+          photoName: file.name,
+          observation: observation.value.trim(),
+          soilReadings,
+          shared: app.querySelector('#publish-report').checked,
+          diagnosisStatus: 'MobileNetV3 prediction',
+          diagnosis: prediction.diagnosis,
+          confidence,
+        })
+      } catch { journalSaved = false }
+      if (journalEntry) await saveScanPhoto(journalEntry.id, file).catch(() => {})
+      result.innerHTML = `<span class="step-label">MODEL PREDICTION</span><h2>${escapeHTML(prediction.diagnosis)}</h2><p class="scan-confidence">Model score: <strong>${confidence.toFixed(2)}%</strong></p><p>Predictions can be wrong, especially for field photos unlike the training images. Use this as a preliminary check, not a confirmed diagnosis.${journalSaved ? ' Your result and field notes were saved in this device’s journal.' : ' The prediction worked, but this device could not save it to the journal.'}</p><div id="healthcard-output" aria-live="polite"></div><a class="primary-button" href="#journal">Open field notes <span>→</span></a>`
+      const healthcardOutput = result.querySelector('#healthcard-output')
+      const accessToken = getAccessToken?.()
+      if (!accessToken) {
+        healthcardOutput.innerHTML = '<div class="healthcard-message"><strong>Sign in to create your healthcard</strong><p>Your prediction is available above. Sign in to generate and save a sourced healthcard.</p><a href="#login">Sign in</a></div>'
+      } else {
+        const soilValues = Object.fromEntries(soilFields.map(([id, key]) => [key, app.querySelector(`#${id}`).value.trim()]))
+        const soilComplete = soilFields.every(([, key]) => soilValues[key] !== '')
+        const soilProfile = soilComplete ? Object.fromEntries(Object.entries(soilValues).map(([key, value]) => [key, Number(value)])) : null
+        const soilValid = soilProfile && Object.values(soilProfile).every(value => Number.isFinite(value) && value >= 0) && soilProfile.pH <= 14
+        healthcardOutput.innerHTML = '<div class="healthcard-message"><span class="scan-model-spinner" aria-hidden="true"></span><strong>Building your healthcard…</strong><p>Matching the model result with reviewed crop guidance. This may take a little while.</p></div>'
+        try {
+          const response = await fetch('/api/healthcards', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', Authorization: `Bearer ${accessToken}` },
+            body: JSON.stringify({ crop: selectedCrop, diagnosis: prediction.diagnosis, confidence, soilProfile: soilComplete && soilValid ? soilProfile : null }),
+            signal: AbortSignal.timeout(610000),
+          })
+          const generated = await response.json().catch(() => ({}))
+          if (!response.ok) throw new Error(generated.error || 'Healthcard generation failed.')
+          healthcardOutput.innerHTML = renderHealthcard(generated.healthcard, imageUrl)
+        } catch (error) {
+          healthcardOutput.innerHTML = `<div class="healthcard-message healthcard-message-error"><strong>Healthcard unavailable</strong><p>${escapeHTML(error.message)}</p><small>The leaf model result above is still saved in your field journal.</small></div>`
+        }
+      }
+    } catch (error) {
+      result.innerHTML = `<span class="step-label">ANALYSIS UNAVAILABLE</span><h2>We couldn’t analyze this photo</h2><p>${escapeHTML(error.message)}</p><p>Your image was not added to the C-PLANT journal.</p>`
+    } finally {
+      analyze.disabled = false
+      analyze.innerHTML = 'Analyze leaf <span>→</span>'
     }
   })
 }

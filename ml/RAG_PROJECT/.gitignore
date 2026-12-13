@@ -1,0 +1,6 @@
+.venv/
+healthcards/
+__pycache__/
+**/__pycache__/
+extracted_figures/
+tmp/

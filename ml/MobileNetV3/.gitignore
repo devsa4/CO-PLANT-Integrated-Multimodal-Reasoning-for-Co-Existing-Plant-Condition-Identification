@@ -1,0 +1,17 @@
+.venv/
+.env
+.env.*
+__pycache__/
+*.pyc
+*.ipynb
+.ipynb_checkpoints/
+hf_cache/
+plantvillage/
+results/
+*.pt
+!/best.pt
+*.npy
+*.npz
+*.jpg
+*.png
+*.zip

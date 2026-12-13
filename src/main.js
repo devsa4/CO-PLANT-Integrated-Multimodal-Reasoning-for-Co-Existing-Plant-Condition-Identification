@@ -251,7 +251,7 @@ function renderApp() {
   } else {
     activeDashboardVideo?.pause()
   }
-  page.mount?.(app)
+  page.mount?.(app, { getAccessToken: () => accessToken, user: currentUser })
   refreshPageLanguage()
   app.querySelector('#logout-button')?.addEventListener('click', async () => {
     try { await api('/api/auth/logout', {}) } catch {}

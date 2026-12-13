@@ -1,0 +1,441 @@
+{
+  "status": "indexed",
+  "collection": "plantvillage_healthcards",
+  "pdf_count": 18,
+  "pages_total": 1229,
+  "pages_with_text": 1192,
+  "pages_ocr": 11,
+  "pages_without_text": [
+    {
+      "document": "niphm_ipm_chillies_capsicum.pdf",
+      "page": 6
+    },
+    {
+      "document": "niphm_ipm_chillies_capsicum.pdf",
+      "page": 8
+    },
+    {
+      "document": "niphm_ipm_chillies_capsicum.pdf",
+      "page": 10
+    },
+    {
+      "document": "niphm_ipm_chillies_capsicum.pdf",
+      "page": 12
+    },
+    {
+      "document": "niphm_ipm_maize.pdf",
+      "page": 56
+    },
+    {
+      "document": "niphm_ipm_peach.pdf",
+      "page": 6
+    },
+    {
+      "document": "niphm_ipm_peach.pdf",
+      "page": 8
+    },
+    {
+      "document": "niphm_ipm_peach.pdf",
+      "page": 10
+    },
+    {
+      "document": "niphm_ipm_peach.pdf",
+      "page": 12
+    },
+    {
+      "document": "niphm_ipm_potato.pdf",
+      "page": 6
+    },
+    {
+      "document": "niphm_ipm_potato.pdf",
+      "page": 8
+    },
+    {
+      "document": "niphm_ipm_potato.pdf",
+      "page": 10
+    },
+    {
+      "document": "niphm_ipm_potato.pdf",
+      "page": 12
+    },
+    {
+      "document": "niphm_ipm_tomato.pdf",
+      "page": 6
+    },
+    {
+      "document": "niphm_ipm_tomato.pdf",
+      "page": 8
+    },
+    {
+      "document": "niphm_ipm_tomato.pdf",
+      "page": 10
+    },
+    {
+      "document": "niphm_ipm_tomato.pdf",
+      "page": 12
+    },
+    {
+      "document": "ppqs_ipm_soybean.pdf",
+      "page": 2
+    },
+    {
+      "document": "ppqs_ipm_soybean.pdf",
+      "page": 55
+    },
+    {
+      "document": "ppqs_ipm_soybean.pdf",
+      "page": 56
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 4
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 6
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 12
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 32
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 66
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 72
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 74
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 78
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 82
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 84
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 86
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 90
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 92
+    },
+    {
+      "document": "tnau_ipm_schedule_vegetables.pdf",
+      "page": 95
+    },
+    {
+      "document": "tnau_soil_science_simplified_6th_ed.pdf",
+      "page": 281
+    },
+    {
+      "document": "tnau_soil_science_simplified_6th_ed.pdf",
+      "page": 326
+    },
+    {
+      "document": "tnau_soil_science_simplified_6th_ed.pdf",
+      "page": 328
+    }
+  ],
+  "characters_extracted": 2186183,
+  "characters_ocr": 2251,
+  "chunks_stored": 5151,
+  "documents": [
+    {
+      "id": "niphm_apple_ipm",
+      "file": "apple/niphm_ipm_apple.pdf",
+      "title": "AESA Based IPM Package for Apple",
+      "pages": 60,
+      "pages_with_text": 60,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 326,
+      "doc_id": "7798b4449401d1f1",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "niphm_cherry_ipm",
+      "file": "cherry/niphm_ipm_cherry.pdf",
+      "title": "AESA Based IPM Package for Cherry",
+      "pages": 54,
+      "pages_with_text": 54,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 206,
+      "doc_id": "0af805f6821c4aad",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "niphm_citrus_ipm",
+      "file": "citrus/niphm_ipm_citrus.pdf",
+      "title": "AESA Based IPM Package for Citrus",
+      "pages": 63,
+      "pages_with_text": 63,
+      "pages_ocr": [
+        1,
+        2,
+        62,
+        63
+      ],
+      "pages_without_text": [],
+      "chunks": 307,
+      "doc_id": "0ef0f0e70dd5b96b",
+      "pages_ocr_attempted": 4
+    },
+    {
+      "id": "niphm_grape_ipm",
+      "file": "grape/niphm_ipm_grapes.pdf",
+      "title": "AESA Based IPM Package for Grapes",
+      "pages": 81,
+      "pages_with_text": 81,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 312,
+      "doc_id": "69b1c818127a9070",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "kstate_gray_leaf_spot_corn",
+      "file": "maize/kstate_gray_leaf_spot_corn.pdf",
+      "title": "Gray Leaf Spot of Corn (MF-2341)",
+      "pages": 2,
+      "pages_with_text": 2,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 17,
+      "doc_id": "fcdab37c4025756e",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "niphm_maize_ipm",
+      "file": "maize/niphm_ipm_maize.pdf",
+      "title": "Integrated Pest Management Package for Maize",
+      "pages": 56,
+      "pages_with_text": 55,
+      "pages_ocr": [
+        1
+      ],
+      "pages_without_text": [
+        56
+      ],
+      "chunks": 196,
+      "doc_id": "194b4d196491a660",
+      "pages_ocr_attempted": 2
+    },
+    {
+      "id": "niphm_peach_ipm_reviewed",
+      "file": "peach/niphm_ipm_peach.pdf",
+      "title": "AESA Based IPM Package for Peach",
+      "pages": 67,
+      "pages_with_text": 63,
+      "pages_ocr": [],
+      "pages_without_text": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "chunks": 323,
+      "doc_id": "9f29ac3621804afe",
+      "pages_ocr_attempted": 4
+    },
+    {
+      "id": "niphm_chillies_capsicum_ipm",
+      "file": "pepper/niphm_ipm_chillies_capsicum.pdf",
+      "title": "AESA Based IPM Package for Chillies/Capsicum",
+      "pages": 60,
+      "pages_with_text": 56,
+      "pages_ocr": [],
+      "pages_without_text": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "chunks": 274,
+      "doc_id": "d9f129700b7b1d42",
+      "pages_ocr_attempted": 4
+    },
+    {
+      "id": "niphm_potato_ipm",
+      "file": "potato/niphm_ipm_potato.pdf",
+      "title": "AESA Based IPM Package for Potato",
+      "pages": 76,
+      "pages_with_text": 72,
+      "pages_ocr": [],
+      "pages_without_text": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "chunks": 335,
+      "doc_id": "8ef2e46688be341c",
+      "pages_ocr_attempted": 4
+    },
+    {
+      "id": "niphm_raspberry_ipm",
+      "file": "raspberry/niphm_ipm_raspberry.pdf",
+      "title": "AESA Based IPM Package for Raspberry",
+      "pages": 51,
+      "pages_with_text": 51,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 194,
+      "doc_id": "b970ffed2576b036",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "goi_soil_health_card_faq",
+      "file": "soil/government_soil_health_card_faq.pdf",
+      "title": "Soil Health Card Scheme FAQs",
+      "pages": 2,
+      "pages_with_text": 2,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 13,
+      "doc_id": "c4e5ce5008a5fbcc",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "goi_soil_sampling_testing_manual_2023",
+      "file": "soil/soil_health_card_soil_sampling_testing_manual_2023.pdf",
+      "title": "Soil Sampling & Testing Manual for Class XI-XII Students",
+      "pages": 59,
+      "pages_with_text": 59,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 149,
+      "doc_id": "595194901092e10e",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "tnau_soil_science_ph_nutrient_availability",
+      "file": "soil/tnau_soil_science_simplified_6th_ed.pdf",
+      "title": "Soil Science Simplified, 6th Edition",
+      "pages": 328,
+      "pages_with_text": 325,
+      "pages_ocr": [
+        1,
+        327
+      ],
+      "pages_without_text": [
+        281,
+        326,
+        328
+      ],
+      "chunks": 1400,
+      "doc_id": "8a7d0c9d9cbb24f6",
+      "pages_ocr_attempted": 5
+    },
+    {
+      "id": "ppqs_ipm_soybean",
+      "file": "soybean/ppqs_ipm_soybean.pdf",
+      "title": "Integrated Pest Management Package for Soybean",
+      "pages": 56,
+      "pages_with_text": 53,
+      "pages_ocr": [
+        1
+      ],
+      "pages_without_text": [
+        2,
+        55,
+        56
+      ],
+      "chunks": 201,
+      "doc_id": "74a70d2f0b3ab3e9",
+      "pages_ocr_attempted": 4
+    },
+    {
+      "id": "icar_summer_squash_powdery_mildew_2021",
+      "file": "squash/icar_summer_squash_powdery_mildew.pdf",
+      "title": "Morphological characterization and epidemiological studies of summer squash (Cucurbita pepo) powdery mildew",
+      "pages": 4,
+      "pages_with_text": 4,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 40,
+      "doc_id": "f68bce7bd868183e",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "niphm_strawberry_ipm_reviewed",
+      "file": "strawberry/niphm_ipm_strawberry.pdf",
+      "title": "AESA Based IPM Package for Strawberry",
+      "pages": 50,
+      "pages_with_text": 50,
+      "pages_ocr": [],
+      "pages_without_text": [],
+      "chunks": 185,
+      "doc_id": "98a38de6b32137a7",
+      "pages_ocr_attempted": 0
+    },
+    {
+      "id": "niphm_tomato_ipm",
+      "file": "tomato/niphm_ipm_tomato.pdf",
+      "title": "AESA Based IPM Package for Tomato",
+      "pages": 64,
+      "pages_with_text": 60,
+      "pages_ocr": [],
+      "pages_without_text": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "chunks": 302,
+      "doc_id": "4819367786e7886d",
+      "pages_ocr_attempted": 4
+    },
+    {
+      "id": "tnau_vegetable_ipm_2012",
+      "file": "tomato/tnau_ipm_schedule_vegetables.pdf",
+      "title": "Integrated Pest Management Schedule for Vegetables (Technical Bulletin No. 6)",
+      "pages": 96,
+      "pages_with_text": 82,
+      "pages_ocr": [
+        1,
+        3,
+        96
+      ],
+      "pages_without_text": [
+        4,
+        6,
+        12,
+        32,
+        66,
+        72,
+        74,
+        78,
+        82,
+        84,
+        86,
+        90,
+        92,
+        95
+      ],
+      "chunks": 371,
+      "doc_id": "e5b257e0e98115ca",
+      "pages_ocr_attempted": 17
+    }
+  ],
+  "pages_ocr_attempted": 48
+}

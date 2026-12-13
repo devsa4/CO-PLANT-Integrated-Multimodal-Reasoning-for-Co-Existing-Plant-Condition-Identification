@@ -1,0 +1,19 @@
+{
+  "report_id": "r_001",
+  "crop": "tomato",
+  "visual": {
+    "predictions": [
+      {"disease": "Tomato___Early_blight", "confidence": 0.91},
+      {"disease": "Tomato___Septoria_leaf_spot", "confidence": 0.05}
+    ]
+  },
+  "soil": {
+    "fertility_class": "fertile",
+    "parameters": [
+      {"name": "nitrogen", "value": 180, "unit": "kg/ha", "status": "low"},
+      {"name": "zinc", "value": 0.4, "unit": "mg/kg", "status": "low"},
+      {"name": "iron", "value": 5.2, "unit": "mg/kg", "status": "adequate"},
+      {"name": "pH", "value": 8.1, "unit": "", "status": "alkaline"}
+    ]
+  }
+}

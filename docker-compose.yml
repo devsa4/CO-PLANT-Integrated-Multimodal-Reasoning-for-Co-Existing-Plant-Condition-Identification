@@ -43,6 +43,10 @@ services:
     environment:
       NODE_ENV: development
       PORT: 3000
+      MODEL_SERVICE_URL: ${MODEL_SERVICE_URL:-http://host.docker.internal:8000}
+      RAG_SERVICE_URL: ${RAG_SERVICE_URL:-http://host.docker.internal:5001}
+      RAG_REPORTS_DIR: /app/data/rag-inputs
+      CPLANT_RAG_TOKEN: ${CPLANT_RAG_TOKEN:-}
       DATABASE_URL: postgres://cplant:${POSTGRES_PASSWORD:-cplant-local-only}@postgres:5432/cplant
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
@@ -50,12 +54,16 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      NODE_EXTRA_CA_CERTS: /run/certs/avast-mail-shield-root.pem
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-dev-access-secret-change-before-deploy}
       JWT_CHALLENGE_SECRET: ${JWT_CHALLENGE_SECRET:-local-dev-challenge-secret-change-before-deploy}
       WEB_ORIGIN: http://localhost:5173
       REDIS_URL: redis://redis:6379
     ports:
       - "3000:3000"
+    volumes:
+      - ./local-certs/avast-mail-shield-root.pem:/run/certs/avast-mail-shield-root.pem:ro
+      - ./data/rag-inputs:/app/data/rag-inputs
     depends_on:
       postgres:
         condition: service_healthy

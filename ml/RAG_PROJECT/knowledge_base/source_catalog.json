@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed passages plus complete extractable text from every local PDF; PDF chunks carry crop and source metadata.",
+  "documents": [
+    {
+      "id": "tnau_vegetable_ipm_2012",
+      "title": "Integrated Pest Management Schedule for Vegetables (Technical Bulletin No. 6)",
+      "organisation": "National Horticulture Mission, Department of Agriculture & Cooperation, Government of India",
+      "year": 2012,
+      "url": "https://agritech.tnau.ac.in/horticulture/pdf/tech_bulletin/national/IPM-Schedule-for-vegetables.pdf",
+      "local_file": "tomato/tnau_ipm_schedule_vegetables.pdf",
+      "indexed": true,
+      "use": "Tomato early and late blight symptoms, tomato bacterial spot, and dose-free cultural management passages. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_tomato_ipm",
+      "title": "AESA Based IPM Package for Tomato",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Tomato-R.pdf",
+      "local_file": "tomato/niphm_ipm_tomato.pdf",
+      "indexed": true,
+      "use": "Tomato early blight, bacterial spot, Septoria leaf spot, leaf curl, mosaic and spider mite symptoms; limited non-chemical virus guidance. Also includes a soil-test-based nutrient-management passage. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_apple_ipm",
+      "title": "AESA Based IPM Package for Apple",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://www.niphm.gov.in/IPMPackages/Apple.pdf",
+      "local_file": "apple/niphm_ipm_apple.pdf",
+      "indexed": true,
+      "use": "Apple scab and apple black rot symptom references. Cedar apple rust still needs a source. Also includes crop and soil-context guidance for orchard nutrient decisions. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_potato_ipm",
+      "title": "AESA Based IPM Package for Potato",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Potato.pdf",
+      "local_file": "potato/niphm_ipm_potato.pdf",
+      "indexed": true,
+      "use": "Potato early blight and late blight symptom references. Also includes dose-free soil-test-based nutrient guidance. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_grape_ipm",
+      "title": "AESA Based IPM Package for Grapes",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Grapes.pdf",
+      "local_file": "grape/niphm_ipm_grapes.pdf",
+      "indexed": true,
+      "use": "Grape black rot symptoms plus selected soil-test-based nutrient and water-management passages. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_maize_ipm",
+      "title": "Integrated Pest Management Package for Maize",
+      "organisation": "National Centre for Integrated Pest Management; Directorate of Plant Protection, Quarantine and Storage; National Institute of Plant Health Management, Government of India",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Maize.pdf",
+      "local_file": "maize/niphm_ipm_maize.pdf",
+      "indexed": true,
+      "use": "Dose-free general maize practices and limited common rust and Turcicum leaf blight guidance; gray leaf spot passages are attributed separately to the Kansas State source. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_citrus_ipm",
+      "title": "AESA Based IPM Package for Citrus",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://www.niphm.gov.in/IPMPackages/Citrus.pdf",
+      "local_file": "citrus/niphm_ipm_citrus.pdf",
+      "indexed": true,
+      "use": "Downloaded for citrus greening review, but its extracted copy has no usable text for the PlantVillage greening passage; not indexed until a verifiable passage is available. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_chillies_capsicum_ipm",
+      "title": "AESA Based IPM Package for Chillies/Capsicum",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2014,
+      "url": "https://niphm.gov.in/IPMPackages/Chillies-Capsicum-R.pdf",
+      "local_file": "pepper/niphm_ipm_chillies_capsicum.pdf",
+      "indexed": true,
+      "use": "Pepper (bell pepper label) bacterial spot symptoms and dose-free nonchemical practices. Also includes dose-free soil-test-based nutrient and soil-health guidance. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_cherry_ipm",
+      "title": "AESA Based IPM Package for Cherry",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Cherry.pdf",
+      "local_file": "cherry/niphm_ipm_cherry.pdf",
+      "indexed": true,
+      "use": "Cherry powdery mildew symptoms and favourable conditions; year not verified from the downloaded copy. Also includes dose-free soil-test-based nutrient guidance. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "icar_summer_squash_powdery_mildew_2021",
+      "title": "Morphological characterization and epidemiological studies of summer squash (Cucurbita pepo) powdery mildew",
+      "organisation": "Indian Journal of Agricultural Sciences; study conducted by Dr Y S Parmar University of Horticulture and Forestry",
+      "year": 2021,
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/download/115119/44875/337566",
+      "local_file": "squash/icar_summer_squash_powdery_mildew.pdf",
+      "indexed": true,
+      "use": "Squash powdery mildew occurrence and weather associations only; not disease management. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_peach_ipm_reviewed",
+      "title": "AESA Based IPM Package for Peach",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": 2015,
+      "url": "https://niphm.gov.in/IPMPackages/Peach-R.pdf",
+      "local_file": "peach/niphm_ipm_peach.pdf",
+      "indexed": true,
+      "use": "Soil-test-based, zone-specific nutrient guidance is indexed; no verified peach bacterial spot passage was found. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "niphm_strawberry_ipm_reviewed",
+      "title": "AESA Based IPM Package for Strawberry",
+      "organisation": "National Institute of Plant Health Management, Government of India",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Strawberry.pdf",
+      "local_file": "strawberry/niphm_ipm_strawberry.pdf",
+      "indexed": true,
+      "use": "Soil-test-based nutrient guidance is indexed; no verified strawberry leaf-scorch passage was found. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "kstate_gray_leaf_spot_corn",
+      "title": "Gray Leaf Spot of Corn (MF-2341)",
+      "organisation": "Kansas State University Agricultural Experiment Station and Cooperative Extension Service",
+      "year": 1998,
+      "url": "https://www.plantpath.k-state.edu/extension/field-crops/documents/corn/grey-leaf-spot-corn-mf2341.pdf",
+      "local_file": "maize/kstate_gray_leaf_spot_corn.pdf",
+      "indexed": true,
+      "use": "Indexed under its own document metadata: corn gray leaf spot symptoms (p. 1) and dose-free cultural management (p. 2), with Kansas-specific context. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "icar_indian_horticulture_pummelo_citrus_greening_2026",
+      "title": "Indian Horticulture 2026: citrus greening entry in the pummelo disease table",
+      "organisation": "Indian Council of Agricultural Research (ICAR)",
+      "year": 2026,
+      "url": "https://www.icar.org.in/sites/default/files/2026-05/Indian%20Horticulture%2C%20May-June%202026%20Low%20new.pdf",
+      "local_file": "citrus/icar_citrus_greening_source_notes.md",
+      "indexed": true,
+      "use": "Citrus greening symptoms and dose-free prevention/removal guidance. The source entry is in a pummelo section; the passage flags this as citrus-level guidance. Local file is a verification note, not the original PDF."
+    },
+    {
+      "id": "icar_kharif_advisory_citrus_greening_2025",
+      "title": "ICAR Kharif Agro-Advisory 2025",
+      "organisation": "Indian Council of Agricultural Research (ICAR)",
+      "year": 2025,
+      "url": "https://www.icar.gov.in/sites/default/files/2025-10/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+      "local_file": "citrus/icar_citrus_greening_source_notes.md",
+      "indexed": true,
+      "use": "Dose-free citrus greening prevention guidance (disease-free budwood and psylla vector management). Local file is a verification note, not the original PDF."
+    },
+    {
+      "id": "aau_soybean_diseases_2022",
+      "title": "Diseases of Soybean, Their Epidemiology and Management",
+      "organisation": "Assam Agricultural University; author Dr. Munmi Borah, ICAR-AICRP on Soybean",
+      "year": 2022,
+      "url": "https://icar-nsri.res.in/pdfdoc/ExtensionBulletin2023E.pdf",
+      "local_file": "soybean/icar_aau_soybean_source_notes.md",
+      "indexed": true,
+      "use": "Future soybean model support: rust, anthracnose/pod blight, soybean mosaic, frogeye leaf spot and target leaf spot. Local file is a passage verification note, not the original book PDF."
+    },
+    {
+      "id": "ppqs_ipm_soybean",
+      "title": "Integrated Pest Management Package for Soybean",
+      "organisation": "Directorate of Plant Protection, Quarantine & Storage, Government of India",
+      "year": null,
+      "url": "https://ppqs.gov.in/sites/default/files/soyabean.pdf",
+      "local_file": "soybean/ppqs_ipm_soybean.pdf",
+      "indexed": true,
+      "use": "Downloaded as a disease reference. It lists major soybean diseases and disease-tolerant varieties; no passages from its chemical-control pages were indexed. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "uconn_blueberry_disease_management",
+      "title": "Blueberry Disease Management",
+      "organisation": "University of Connecticut Cooperative Extension",
+      "year": 1999,
+      "url": "https://ipm.cahnr.uconn.edu/blueberry-disease-management/",
+      "local_file": "blueberry/uconn_blueberry_disease_source_notes.md",
+      "indexed": true,
+      "use": "Future blueberry model support: mummy berry, anthracnose, Phytophthora root rot, Botrytis blight, scorch and mosaic. Guidance is specific to U.S. Northeast conditions; local file is a verification note, not a PDF."
+    },
+    {
+      "id": "niphm_raspberry_ipm",
+      "title": "AESA Based IPM Package for Raspberry",
+      "organisation": "National Institute of Plant Health Management, Government of India; Directorate of Plant Protection, Quarantine and Storage",
+      "year": null,
+      "url": "https://niphm.gov.in/IPMPackages/Raspberry.pdf",
+      "local_file": "raspberry/niphm_ipm_raspberry.pdf",
+      "indexed": true,
+      "use": "Future raspberry model support. Full local PDF text is embedded, including all extractable sections; publication year was not verified in the downloaded copy. A raspberry disease model is required before disease labels can be reported."
+    },
+    {
+      "id": "goi_soil_health_card_faq",
+      "title": "Soil Health Card Scheme FAQs",
+      "organisation": "Department of Agriculture & Cooperation, Ministry of Agriculture, Government of India",
+      "year": null,
+      "url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf",
+      "local_file": "soil/government_soil_health_card_faq.pdf",
+      "indexed": true,
+      "use": "Government overview of Soil Health Card parameters, laboratory results and field-specific advisory. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "goi_soil_sampling_testing_manual_2023",
+      "title": "Soil Sampling & Testing Manual for Class XI-XII Students",
+      "organisation": "Ministry of Agriculture & Farmers Welfare; Ministry of Education; Central Board of Secondary Education, Government of India",
+      "year": 2023,
+      "url": "https://soilhealth.dac.gov.in/files/Manual/140723_ManualClass11_12.pdf",
+      "local_file": "soil/soil_health_card_soil_sampling_testing_manual_2023.pdf",
+      "indexed": true,
+      "use": "Soil testing interpretation, pH/EC context and crop-wise Soil Health Card recommendations. PUSA mini-lab threshold tables are not treated as universal. Complete extractable PDF text is embedded with source and PDF-page metadata, including chemical/pesticide sections."
+    },
+    {
+      "id": "tnau_soil_rating_chart",
+      "title": "Soil Rating Chart",
+      "organisation": "Tamil Nadu Agricultural University (TNAU)",
+      "year": null,
+      "url": "https://agritech.tnau.ac.in/agriculture/agri_soil_soilratingchart.html",
+      "local_file": "soil/tnau_soil_rating_chart_source_notes.md",
+      "indexed": true,
+      "use": "TNAU regional soil-test rating categories; explicitly not applied as universal thresholds."
+    },
+    {
+      "id": "tnau_soil_science_ph_nutrient_availability",
+      "title": "Soil Science Simplified, 6th Edition",
+      "organisation": "Tamil Nadu Agricultural University (TNAU)",
+      "year": null,
+      "url": "https://agritech.tnau.ac.in/ta/Agriculture/pdf/5_6219971346009424253.pdf",
+      "local_file": "soil/tnau_nutrient_availability_ph_source_notes.md",
+      "indexed": true,
+      "use": "Full PDF text is embedded; includes soil pH and relative nutrient-availability information. The separate verification note records the reviewed Figure 8.2 passage.",
+      "local_pdf": "soil/tnau_soil_science_simplified_6th_ed.pdf"
+    }
+  ],
+  "crop_notes": [
+    {
+      "crop": "blueberry",
+      "plantvillage_labels": [
+        "Blueberry___healthy"
+      ],
+      "handling": "Current PlantVillage label is healthy only; future disease guidance is available for six named diseases, but a model trained on those classes is required."
+    },
+    {
+      "crop": "soybean",
+      "plantvillage_labels": [
+        "Soybean___healthy"
+      ],
+      "handling": "Current PlantVillage label is healthy only; future disease guidance is available for five named diseases, but a model trained on those classes is required."
+    },
+    {
+      "crop": "bell_pepper",
+      "plantvillage_labels": [
+        "Pepper,_bell___Bacterial_spot",
+        "Pepper,_bell___healthy"
+      ],
+      "handling": "Bacterial spot guidance is indexed from the NIPHM Chillies/Capsicum package; healthy class is handled by deterministic code."
+    },
+    {
+      "crop": "maize",
+      "plantvillage_labels": [
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "Corn_(maize)___Common_rust_",
+        "Corn_(maize)___Northern_Leaf_Blight",
+        "Corn_(maize)___healthy"
+      ],
+      "handling": "Added gray leaf spot symptoms and dose-free management; common rust and northern leaf blight have limited management passages; healthy class is code handled."
+    },
+    {
+      "crop": "orange",
+      "plantvillage_labels": [
+        "Orange___Haunglongbing_(Citrus_greening)"
+      ],
+      "handling": "Citrus greening passages from ICAR sources; one passage derives from a pummelo disease table and explicitly signals citrus-level scope."
+    },
+    {
+      "crop": "raspberry",
+      "plantvillage_labels": [
+        "Raspberry___healthy"
+      ],
+      "handling": "Current PlantVillage label is healthy only; disease guidance for nine future raspberry model labels is prepared, but a model trained on those classes is required."
+    }
+  ]
+}

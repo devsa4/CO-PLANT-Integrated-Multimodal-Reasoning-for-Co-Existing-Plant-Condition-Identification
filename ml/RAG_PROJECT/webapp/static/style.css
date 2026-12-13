@@ -1,0 +1,349 @@
+:root {
+  --navy:       #16233d;
+  --navy-light: #22314f;
+  --teal:       #2e9e8f;
+  --teal-dark:  #227a6e;
+  --paper:      #f7f8fa;
+  --card:       #ffffff;
+  --border:     #e2e5ea;
+  --text:       #1b2431;
+  --text-dim:   #6b7686;
+  --mono:       "Consolas", "Menlo", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 28px 40px 22px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: #a9b6c9;
+  font-size: 14px;
+}
+
+.flash {
+  background: #e6f6f2;
+  border-left: 4px solid var(--teal);
+  padding: 10px 40px;
+  font-size: 14px;
+  color: var(--teal-dark);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  padding: 28px 40px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sidebar { display: flex; flex-direction: column; gap: 20px; }
+.main    { display: flex; flex-direction: column; gap: 20px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--navy);
+}
+
+form { display: flex; flex-direction: column; gap: 10px; }
+
+input[type="text"], input[type="file"], select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea {
+  width: 100%;
+  min-height: 260px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 13px/1.5 var(--mono);
+  resize: vertical;
+}
+
+form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--teal-dark); }
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--navy-light);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-secondary:hover { background: var(--paper); }
+
+.hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 8px 0 0;
+}
+
+.doc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+.doc-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  word-break: break-word;
+}
+.doc-list li:last-child { border-bottom: none; }
+
+.answer-card { border-left: 4px solid var(--teal); }
+
+.healthcard-result { border-top: 4px solid var(--teal); }
+
+.healthcard-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.healthcard-heading h2 { margin-bottom: 4px; }
+
+.healthcard-heading .hint { margin-top: 0; }
+
+.status-badge {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff3d6;
+  color: #825a00;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-looks_healthy { background: #e6f6f2; color: var(--teal-dark); }
+.status-retake_photo { background: #fde8e7; color: #9c2f2a; }
+
+.healthcard-section {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.healthcard-section h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.healthcard-section h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+.healthcard-section p,
+.healthcard-section li {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.healthcard-section ul { padding-left: 20px; }
+
+.healthcard-sources > li { margin-bottom: 14px; }
+
+.table-scroll { overflow-x: auto; }
+
+.error-message,
+.warning-message {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.error-message {
+  background: #fde8e7;
+  border-left: 4px solid #c43b34;
+  color: #76231f;
+}
+
+.warning-message {
+  background: #fff7df;
+  border-left: 4px solid #d6a11d;
+  color: #684d0b;
+}
+
+.error-message pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.answer-text {
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.model-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 10px;
+}
+
+.answer-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.answer-image-block {
+  max-width: 320px;
+}
+
+.answer-image-block .result-image {
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.image-caption {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0 2px;
+  color: var(--text);
+}
+
+.image-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.source-block {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.source-header {
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--text-dim);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--navy-light);
+  color: white;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.type-table  .badge { background: #a9720e; }
+.type-figure .badge { background: #6a3fa0; }
+.type-text   .badge { background: var(--navy-light); }
+
+.context-text {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.result-image {
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  margin-top: 6px;
+}
+
+.md-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.md-table th, .md-table td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+.md-table th {
+  background: var(--paper);
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Plant Health RAG Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>🌱 Plant Health RAG Assistant</h1>
+  </header>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">
+        {% for m in messages %}<p>{{ m }}</p>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="layout">
+
+    <!-- ── Sidebar: Ingest + Document list ─────────────────────────── -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2>➕ Add a Document</h2>
+        <form action="{{ url_for('ingest') }}" method="post" enctype="multipart/form-data">
+          <input type="file" name="pdf_file" accept=".pdf,.txt,.md,.csv,.html,.docx" required>
+          <label class="checkbox">
+            <input type="checkbox" name="force_reingest">
+            Re-ingest if already indexed
+          </label>
+          <button type="submit" class="btn-primary">Ingest Document</button>
+        </form>
+        <p class="hint">Text, tables, images, and scanned pages are all extracted automatically.</p>
+      </section>
+
+      <section class="card">
+        <h2>📂 Indexed Documents</h2>
+        {% if docs %}
+          <ul class="doc-list">
+            {% for d in docs %}
+              <li>{{ d.doc_name if d.doc_name is defined else d }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="hint">No documents ingested yet.</p>
+        {% endif %}
+      </section>
+    </aside>
+
+    <!-- ── Main: Query + Results ───────────────────────────────────── -->
+    <main class="main">
+      <section class="card">
+        <h2>💬 Ask a Question</h2>
+        <form action="{{ url_for('query') }}" method="post">
+          <input type="text" name="question" placeholder="e.g. What does Table 2 show?" required
+                 value="{{ result.question if result else '' }}">
+
+          <select name="doc_filter">
+            <option value="">All documents</option>
+            {% for d in docs %}
+              {% set name = d.doc_name if d.doc_name is defined else d %}
+              <option value="{{ name }}">{{ name }}</option>
+            {% endfor %}
+          </select>
+
+          <button type="submit" class="btn-primary">Ask</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>🩺 Generate a Healthcard</h2>
+        <p class="hint">Submit the image/soil model report as JSON. The sample report is pre-filled; edit it or paste another report.</p>
+        <form action="{{ url_for('generate_healthcard') }}" method="post">
+          <label for="report-json">Model report JSON</label>
+          <textarea id="report-json" name="report_json" rows="16" spellcheck="false" required>{{ healthcard_json }}</textarea>
+          <button type="submit" class="btn-primary">Build Healthcard</button>
+        </form>
+        {% if healthcard_error %}
+          <div class="error-message" role="alert">
+            <strong>Invalid healthcard input</strong>
+            <pre>{{ healthcard_error }}</pre>
+          </div>
+        {% endif %}
+      </section>
+
+      {% if healthcard_result %}
+      {% set diagnosis = healthcard_result.diagnosis %}
+      <section class="card healthcard-result">
+        <div class="healthcard-heading">
+          <div>
+            <h2>Healthcard · {{ healthcard_result.crop }}</h2>
+            <p class="hint">Report {{ healthcard_result.report_id }} · {{ healthcard_result.date }}</p>
+          </div>
+          <span class="status-badge status-{{ healthcard_result.status }}">{{ healthcard_result.status|replace('_', ' ') }}</span>
+        </div>
+
+        <section class="healthcard-section">
+          <h3>Diagnosis</h3>
+          <p><strong>{{ diagnosis.disease }}</strong> · {{ (diagnosis.confidence * 100)|round|int }}% confidence · {{ diagnosis.interpretation|replace('_', ' ') }}</p>
+          <p>{{ healthcard_result.assessment.disease }}</p>
+        </section>
+
+        <section class="healthcard-section">
+          <h3>Soil results</h3>
+          {% if healthcard_result.soil_results %}
+            <div class="table-scroll">
+              <table class="md-table">
+                <thead><tr><th>Parameter</th><th>Result</th><th>Status</th></tr></thead>
+                <tbody>
+                  {% for item in healthcard_result.soil_results %}
+                    <tr><td>{{ item.name }}</td><td>{{ item.value }} {{ item.unit }}</td><td>{{ item.status }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% if healthcard_result.soil_fertility_class %}
+              <p>Overall fertility: <strong>{{ healthcard_result.soil_fertility_class }}</strong></p>
+            {% endif %}
+          {% else %}
+            <p class="hint">No soil results were provided.</p>
+          {% endif %}
+          {% if healthcard_result.assessment.soil_limitations %}
+            <p><strong>Limitations:</strong> {{ healthcard_result.assessment.soil_limitations|join(', ') }}</p>
+          {% endif %}
+          <p class="hint">{{ healthcard_result.assessment.coexistence }}</p>
+        </section>
+
+        <section class="healthcard-section">
+          <h3>Concerns</h3>
+          {% if healthcard_result.concerns %}
+            <ul>
+              {% for concern in healthcard_result.concerns %}
+                <li><strong>{{ concern.title }}</strong>: {{ concern.note }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="hint">No concerns were identified.</p>
+          {% endif %}
+        </section>
+
+        <section class="healthcard-section">
+          <h3>Recommended actions</h3>
+          {% if healthcard_result.guidance_note %}
+            <p class="hint">{{ healthcard_result.guidance_note }}</p>
+          {% endif %}
+          <h4>Disease management</h4>
+          {% if healthcard_result.actions.disease_management %}
+            <ul>{% for action in healthcard_result.actions.disease_management %}<li>{{ action }}</li>{% endfor %}</ul>
+          {% else %}
+            <p class="hint">No disease-management guidance was returned.</p>
+          {% endif %}
+          <h4>Soil and nutrient management</h4>
+          {% if healthcard_result.actions.soil_nutrient_management %}
+            <ul>{% for action in healthcard_result.actions.soil_nutrient_management %}<li>{{ action }}</li>{% endfor %}</ul>
+          {% else %}
+            <p class="hint">No soil-management guidance was returned.</p>
+          {% endif %}
+        </section>
+
+        <section class="healthcard-section">
+          <h3>Follow-up</h3>
+          <p>{{ healthcard_result.follow_up }}</p>
+        </section>
+
+        <section class="healthcard-section">
+          <h3>Sources</h3>
+          {% if healthcard_result.sources %}
+            <ul class="healthcard-sources">
+              {% for source in healthcard_result.sources %}
+                <li>
+                  <strong>{{ source.document }}</strong>{% if source.page %}, page {{ source.page }}{% endif %}
+                  {% if source.organisation %}<br>{{ source.organisation }}{% endif %}
+                  <p>{{ source.passage }}</p>
+                  {% if source.url %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">Open source</a>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="hint">No retrieved sources were used for this card.</p>
+          {% endif %}
+        </section>
+
+        {% if healthcard_result.missing_guidance %}
+          <div class="warning-message" role="status">
+            <strong>Some guidance is unavailable</strong>
+            <ul>{% for topic in healthcard_result.missing_guidance %}<li>{{ topic }}</li>{% endfor %}</ul>
+          </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% if result %}
+      <section class="card answer-card">
+        <h2>🤖 Answer</h2>
+        <div class="answer-text">{{ result.answer_html }}</div>
+        <p class="model-tag">Model: {{ result.model }}</p>
+
+        {% set figures = result.sources | selectattr('content_type', 'equalto', 'figure') | list %}
+        {% if figures %}
+          <div class="answer-images">
+            {% for f in figures %}
+              <div class="answer-image-block">
+                <img src="{{ f.image_url }}" class="result-image" alt="Retrieved figure">
+                {% if f.caption %}<p class="image-caption">{{ f.caption }}</p>{% endif %}
+                <p class="image-meta">{{ f.doc_name }} · p.{{ f.page }} · score={{ f.score }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2>📚 Sources &amp; References</h2>
+        {% for s in result.sources %}
+          <div class="source-block type-{{ s.content_type }}">
+            <div class="source-header">
+              <span class="badge">{{ s.content_type }}</span>
+              <strong>{{ s.doc_name }}</strong> · p.{{ s.page }} · score={{ s.score }}
+              {% if s.caption %} · <em>{{ s.caption }}</em>{% endif %}
+            </div>
+
+            {% if s.content_type == 'table' and s.table_html %}
+              {{ s.table_html | safe }}
+              {% if s.other_text %}<p class="context-text">{{ s.other_text }}</p>{% endif %}
+
+            {% elif s.content_type == 'figure' and s.image_url %}
+              <img src="{{ s.image_url }}" class="result-image" alt="Retrieved figure">
+
+            {% else %}
+              <p class="context-text">{{ s.other_text }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </main>
+
+  </div>
+
+</body>
+</html>
