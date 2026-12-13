@@ -80,6 +80,48 @@ def soil_report(profile, *, npk_confirmed=True, include_shap=True):
         if npk_confirmed:
             status = 'Low' if value < low else 'High' if value > high else 'Adequate'
         nutrients[key] = dict(value=value, status=status)
+            limits = {
+        'S': 10,
+        'Zn': 0.6,
+        'Fe': 4.5,
+        'Cu': 0.2,
+        'Mn': 2.0,
+        'B': 0.5
+    }
+
+    for key, limit in limits.items():
+        value = float(profile[key])
+        status = (
+            'Deficient' if value < limit
+            else 'Sufficient' if value > limit
+            else 'At threshold'
+        )
+        nutrients[key] = dict(value=value, status=status)
+
+    ph = float(profile['pH'])
+    nutrients['pH'] = dict(
+        value=ph,
+        status='Acidic' if ph < 7
+        else 'Alkaline' if ph > 7
+        else 'Neutral'
+    )
+
+    ec = float(profile['EC'])
+    nutrients['EC'] = dict(
+        value=ec,
+        status='Non-saline' if ec <= 0.4
+        else 'Very slightly saline' if ec <= 0.8
+        else 'Moderately saline' if ec <= 1.6
+        else 'Strongly saline'
+    )
+
+    oc = float(profile['OC'])
+    nutrients['OC'] = dict(
+        value=oc,
+        status='Low' if oc < 0.5
+        else 'High' if oc > 0.75
+        else 'Medium'
+    )
     result = dict(fertility=LABELS[idx],
                   model_score=round(float(probs[idx])*100, 2), nutrients=nutrients)
     if include_shap:
