@@ -57,6 +57,19 @@ def explain(row, class_index):
 
 LABELS = {0: 'Less Fertile', 1: 'Fertile', 2: 'Highly Fertile'}
 BANDS = {'N': (240, 480), 'P': (11, 22), 'K': (110, 280)}
+MICRONUTRIENT_LIMITS = {'S': 10, 'Zn': 0.6, 'Fe': 4.5, 'Cu': 0.2, 'Mn': 2.5, 'B': 0.5}
+
+
+def _screening_status(key, value):
+    """Return a general Indian soil-test screening class for a supported input."""
+    if key == 'pH':
+        return 'Acidic' if value < 6.5 else 'Alkaline' if value > 7.5 else 'Neutral'
+    if key == 'EC':
+        return 'Normal' if value < 1 else 'Critical' if value <= 2 else 'Injurious'
+    if key == 'OC':
+        return 'Low' if value < 0.5 else 'Medium' if value <= 0.75 else 'High'
+    limit = MICRONUTRIENT_LIMITS[key]
+    return 'Low' if value < limit else 'Adequate'
 
 
 def soil_report(profile, *, npk_confirmed=True, include_shap=True):
@@ -74,11 +87,15 @@ def soil_report(profile, *, npk_confirmed=True, include_shap=True):
     probs = predict_proba(row)[0]
     idx = int(probs.argmax())
     nutrients = {}
-    for key, (low, high) in BANDS.items():
+    for key in features:
         value = float(profile[key])
-        status = 'Unassessed'
-        if npk_confirmed:
-            status = 'Low' if value < low else 'High' if value > high else 'Adequate'
+        if key in BANDS:
+            low, high = BANDS[key]
+            status = 'Unassessed'
+            if npk_confirmed:
+                status = 'Low' if value < low else 'High' if value > high else 'Adequate'
+        else:
+            status = _screening_status(key, value)
         nutrients[key] = dict(value=value, status=status)
     result = dict(fertility=LABELS[idx],
                   model_score=round(float(probs[idx])*100, 2), nutrients=nutrients)

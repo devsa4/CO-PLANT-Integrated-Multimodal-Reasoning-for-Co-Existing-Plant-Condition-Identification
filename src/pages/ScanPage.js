@@ -178,8 +178,9 @@ export function mount(app, { getAccessToken } = {}) {
       })
       const prediction = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(prediction.detail || prediction.error || 'The soil model could not analyze these measurements.')
+      const soilUnits = { N: 'kg/ha', P: 'kg/ha', K: 'kg/ha', pH: '', EC: 'dS/m', OC: '%', S: 'mg/kg', Zn: 'mg/kg', Fe: 'mg/kg', Cu: 'mg/kg', Mn: 'mg/kg', B: 'mg/kg' }
       const contributions = Object.entries(prediction.shap || {}).map(([key, value]) => `<li><span>${escapeHTML(key)}</span><strong>${Number(value) > 0 ? '+' : ''}${Number(value).toFixed(2)}</strong></li>`).join('')
-      soilResult.innerHTML = `<span class="step-label">SOIL MODEL ESTIMATE</span><h2>${escapeHTML(prediction.fertility)}</h2><p>Model score: <strong>${Number(prediction.model_score).toFixed(2)}</strong> points. This is an uncalibrated model score, not a probability of accuracy.</p><div class="soil-nutrient-list">${Object.entries(prediction.nutrients || {}).map(([key, item]) => `<div><span>${escapeHTML(key)}</span><strong>${escapeHTML(item.status)}</strong><small>${Number(item.value).toLocaleString()} kg/ha</small></div>`).join('')}</div>${contributions ? `<h3>Largest model influences</h3><ul class="soil-influences">${contributions}</ul><p>These are model contributions, not nutrient prescriptions.</p>` : ''}<p class="soil-result-caveat">N/P/K bands are calculated from the entered values using the model thresholds. Confirm the lab reports compatible elemental N/P/K in kg/ha before acting; this is not a fertilizer recommendation.</p>`
+      soilResult.innerHTML = `<span class="step-label">SOIL MODEL ESTIMATE</span><h2>${escapeHTML(prediction.fertility)}</h2><p>Model score: <strong>${Number(prediction.model_score).toFixed(2)}</strong> points. This is an uncalibrated model score, not a probability of accuracy.</p><div class="soil-nutrient-list">${Object.entries(prediction.nutrients || {}).map(([key, item]) => `<div><span>${escapeHTML(key)}</span><strong>${escapeHTML(item.status)}</strong><small>${Number(item.value).toLocaleString()} ${soilUnits[key] || ''}</small></div>`).join('')}</div>${contributions ? `<h3>Largest model influences</h3><ul class="soil-influences">${contributions}</ul><p>These are model contributions, not nutrient prescriptions.</p>` : ''}<p class="soil-result-caveat">N/P/K bands use the entered values and model thresholds. Other values use general screening thresholds. Confirm compatible lab methods and units before acting; this is not a fertilizer recommendation.</p>`
       try {
         saveFieldJournalEntry({ crop: selectedCrop, soilReadings: profile, diagnosisStatus: 'Soil model estimate', diagnosis: prediction.fertility, confidence: Number(prediction.model_score), shared: false })
       } catch {}
@@ -309,7 +310,22 @@ export function mount(app, { getAccessToken } = {}) {
         }
       }
     } catch (error) {
-      result.innerHTML = `<span class="step-label">ANALYSIS UNAVAILABLE</span><h2>We couldn’t analyze this photo</h2><p>${escapeHTML(error.message)}</p><p>Your image was not added to the C-PLANT journal.</p>`
+      let photoJournaled = false
+      try {
+        const failedEntry = saveFieldJournalEntry({
+          crop: selectedCrop,
+          photoName: file.name,
+          observation: observation.value.trim(),
+          soilReadings,
+          shared: false,
+          diagnosisStatus: 'Analysis unavailable',
+          diagnosis: 'Not analyzed',
+          confidence: null,
+        })
+        await saveScanPhoto(failedEntry.id, file)
+        photoJournaled = true
+      } catch {}
+      result.innerHTML = `<span class="step-label">ANALYSIS UNAVAILABLE</span><h2>We couldn’t analyze this photo</h2><p>${escapeHTML(error.message)}</p><p>${photoJournaled ? 'Your photo and field notes were saved locally in the C-PLANT journal. You can try the analysis again later.' : 'The photo could not be saved to the journal on this device.'}</p>${photoJournaled ? '<a class="primary-button" href="#journal">Open field notes <span>→</span></a>' : ''}`
     } finally {
       analyze.disabled = false
       analyze.innerHTML = 'Analyze leaf <span>→</span>'

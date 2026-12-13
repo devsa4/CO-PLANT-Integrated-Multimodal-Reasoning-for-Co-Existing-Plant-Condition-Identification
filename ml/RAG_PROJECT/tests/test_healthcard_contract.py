@@ -13,12 +13,15 @@ from RAG_PROJECT.healthcard.render import to_markdown
 
 
 class EmptyRAG:
+    def __init__(self, response=None):
+        self.llm = SimpleNamespace(generate_text=lambda prompt, system=None: response or "")
+
     def list_documents(self):
         return []
 
 
 class FailingLLM:
-    def generate_text(self, prompt):
+    def generate_text(self, prompt, system=None):
         raise ConnectionError("cloud request failed")
 
 
@@ -66,7 +69,7 @@ class HealthcardContractTests(unittest.TestCase):
         self.assertEqual(card["crop"], "tomato")
         self.assertEqual(card["diagnosis"]["disease"], "Early Blight")
         self.assertEqual(card["diagnosis"]["interpretation"], "suspected")
-        self.assertIn("not provided", card["assessment"]["coexistence"])
+        self.assertIn("measurements were provided", card["assessment"]["coexistence"])
 
     def test_confidence_below_threshold_requests_new_photo(self):
         card = self.builder.build({
@@ -92,15 +95,109 @@ class HealthcardContractTests(unittest.TestCase):
         self.assertEqual(card["assessment"]["soil_limitations"], ["nitrogen: low"])
         self.assertIn("do not establish", card["assessment"]["coexistence"])
 
-    def test_no_documents_returns_empty_guidance_and_sources(self):
-        card = self.builder.build({
+    def test_no_retrieval_still_generates_all_sections_and_labels_general_guidance(self):
+        prompt_seen = []
+        response = json.dumps({
+            "assessment_disease": "The scan flags possible Early Blight; it is not confirmed.",
+            "assessment_coexistence": "No soil measurements were supplied, so soil status cannot be assessed.",
+            "concerns": [{"title": "Possible Early Blight", "note": "Model screening result only."}],
+            "disease_management": ["Inspect several leaves and record visible changes."],
+            "soil_nutrient_management": ["Consider a soil test before changing fertilizer use."],
+            "follow_up": "Photograph the same plants again in a few days.",
+        })
+        rag = EmptyRAG(response)
+        call_seen = []
+        rag.llm = SimpleNamespace(generate_text=lambda prompt, system=None: (prompt_seen.append(prompt), call_seen.append(system), response)[-1])
+        card = HealthcardBuilder(rag).build({
             "report_id": "rep-4",
             "crop": "tomato",
             "visual": {"predictions": [{"disease": "early_blight", "confidence": 0.9}]},
         })
         self.assertEqual(card["sources"], [])
-        self.assertEqual(card["actions"]["disease_management"], [])
-        self.assertIn("disease management: Early Blight", card["missing_guidance"])
+        self.assertTrue(card["concerns"])
+        self.assertTrue(card["actions"]["disease_management"])
+        self.assertTrue(card["actions"]["soil_nutrient_management"])
+        self.assertTrue(card["follow_up"])
+        self.assertIn("not source-verified", card["guidance_note"])
+        self.assertIn('"predicted_disease": "Early Blight"', prompt_seen[0])
+        self.assertIn("when no passages are available", call_seen[0])
+
+    def test_llm_failure_uses_safe_fallback_and_keeps_sections_nonempty(self):
+        class FailingRAG(EmptyRAG):
+            def __init__(self):
+                self.llm = FailingLLM()
+
+        builder = HealthcardBuilder(FailingRAG())
+        with self.assertLogs("RAG_PROJECT.healthcard.builder", level="ERROR"):
+            card = builder.build({
+                "report_id": "rep-fallback",
+                "crop": "tomato",
+                "visual": {"predictions": [{"disease": "early_blight", "confidence": 0.91}]},
+            })
+        self.assertTrue(card["concerns"])
+        self.assertTrue(card["actions"]["disease_management"])
+        self.assertTrue(card["actions"]["soil_nutrient_management"])
+        self.assertTrue(card["follow_up"])
+        self.assertIn("LLM did not return usable content", card["guidance_note"])
+
+    def test_empty_llm_response_uses_safe_fallback(self):
+        builder = HealthcardBuilder(EmptyRAG(response="  "))
+        card = builder.build({
+            "report_id": "rep-empty-llm",
+            "crop": "tomato",
+            "visual": {"predictions": [{"disease": "early_blight", "confidence": 0.9}]},
+        })
+        self.assertTrue(card["concerns"])
+        self.assertTrue(card["actions"]["disease_management"])
+        self.assertTrue(card["actions"]["soil_nutrient_management"])
+        self.assertTrue(card["follow_up"])
+
+    def test_missing_soil_explained_without_inventing_soil_findings(self):
+        prompt_seen = []
+        response = json.dumps({
+            "assessment_disease": "The scan flagged possible Early Blight; this is not confirmed.",
+            "assessment_coexistence": "No soil measurements were supplied, so no soil assessment is possible.",
+            "concerns": [{"title": "Possible Early Blight", "note": "Screening result only."}],
+            "disease_management": ["Inspect leaves and record changes."],
+            "soil_nutrient_management": ["Consider a soil test before changing fertilizer use."],
+            "follow_up": "Recheck and photograph the plants in a few days.",
+        })
+        rag = EmptyRAG(response)
+        rag.llm = SimpleNamespace(generate_text=lambda prompt, system=None: (prompt_seen.append(prompt) or response))
+        card = HealthcardBuilder(rag).build({
+            "report_id": "rep-no-soil",
+            "crop": "tomato",
+            "visual": {"predictions": [{"disease": "early_blight", "confidence": 0.9}]},
+        })
+        self.assertIn("No soil measurements were supplied", card["assessment"]["coexistence"])
+        self.assertTrue(card["actions"]["soil_nutrient_management"])
+        self.assertIn('"soil": {"fertility_class": null, "parameters": []}', prompt_seen[0])
+
+    def test_normal_llm_response_populates_every_section_and_receives_direct_inputs(self):
+        response = json.dumps({
+            "assessment_disease": "The scan flags possible Early Blight with screening confidence 0.90; this is not confirmation.",
+            "assessment_coexistence": "Soil values are included separately and do not establish a cause for the leaf result.",
+            "concerns": [{"title": "Possible Early Blight", "note": "The image screening result needs field confirmation."}],
+            "disease_management": ["Inspect several leaves and record any similar patterns."],
+            "soil_nutrient_management": ["Use the reported pH and nutrient statuses with the laboratory recommendation."],
+            "follow_up": "Photograph the same plants again in several days and compare changes.",
+        })
+        seen = []
+        rag = EmptyRAG()
+        rag.llm = SimpleNamespace(generate_text=lambda prompt, system=None: (seen.append(prompt) or response))
+        card = HealthcardBuilder(rag).build({
+            "report_id": "rep-normal",
+            "crop": "tomato",
+            "visual": {"predictions": [{"disease": "early_blight", "confidence": 0.9}]},
+            "soil": {"fertility_class": "moderate", "parameters": [
+                {"name": "pH", "value": 6.8, "unit": "", "status": "adequate"},
+            ]},
+        })
+        self.assertIn("Possible Early Blight", card["concerns"][0]["title"])
+        self.assertIn("laboratory recommendation", card["actions"]["soil_nutrient_management"][0])
+        self.assertIn('"predicted_disease": "Early Blight"', seen[0])
+        self.assertIn('"value": 6.8', seen[0])
+        self.assertTrue(card["follow_up"])
 
     def test_retrieved_sources_remain_visible_when_cloud_generation_fails(self):
         builder = HealthcardBuilder(EvidenceRAG())
@@ -115,8 +212,8 @@ class HealthcardContractTests(unittest.TestCase):
 
         self.assertEqual(len(card["sources"]), 1)
         self.assertEqual(card["sources"][0]["document"], "tomato_guidance.pdf")
-        self.assertIn("symptoms: Early Blight", card["missing_guidance"])
-        self.assertEqual(card["actions"]["disease_management"], [])
+        self.assertTrue(card["actions"]["disease_management"])
+        self.assertTrue(card["actions"]["soil_nutrient_management"])
 
     def test_healthcard_shows_at_most_three_best_unique_sources(self):
         builder = self.builder

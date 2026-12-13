@@ -39,7 +39,10 @@ export function mount(app) {
     const soilMarkup = soils.length ? `<div class="journal-entry-readings">${soils.map(([key, value]) => `<span>${escapeHTML(key.replace('-', ' '))}<strong>${escapeHTML(value)}</strong></span>`).join('')}</div>` : ''
     const photoLabel = record.photoName ? `Photo: ${escapeHTML(record.photoName)}` : 'Field observation'
     const observation = record.observation ? `<p class="journal-entry-observation">${escapeHTML(record.observation).replace(/\n/g, '<br>')}</p>` : ''
-    return `<article class="journal-entry"><div class="journal-entry-head"><span class="journal-entry-icon">${journalIcon('leaf')}</span><div><strong>${escapeHTML(record.crop)}</strong><small>${escapeHTML(date)}</small></div><span class="journal-entry-status">Logged</span></div><p>${photoLabel}</p>${observation}${soilMarkup}<small class="journal-entry-note">Diagnosis service not connected</small></article>`
+    const diagnosisNote = record.diagnosisStatus
+      ? `${record.diagnosisStatus}${record.diagnosis && record.diagnosis !== 'Not analyzed' ? ` · ${record.diagnosis}` : ''}`
+      : 'Diagnosis service not connected'
+    return `<article class="journal-entry"><div class="journal-entry-head"><span class="journal-entry-icon">${journalIcon('leaf')}</span><div><strong>${escapeHTML(record.crop)}</strong><small>${escapeHTML(date)}</small></div><span class="journal-entry-status">Logged</span></div><p>${photoLabel}</p>${observation}${soilMarkup}<small class="journal-entry-note">${escapeHTML(diagnosisNote)}</small></article>`
   }
   const visibleRecords = () => filter.value === 'all' ? records : records.filter(record => record.crop === filter.value)
   const renderTrend = () => {

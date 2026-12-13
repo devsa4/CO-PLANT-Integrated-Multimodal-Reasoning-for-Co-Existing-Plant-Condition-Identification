@@ -43,7 +43,8 @@ app.use((req, res, next) => {
 })
 
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many attempts. Try again in a few minutes.' } })
-const scanLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many scan requests. Try again in a few minutes.' } })
+const healthcardLimit = Number(process.env.HEALTHCARD_RATE_LIMIT) || (production ? 12 : 30)
+const healthcardLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: healthcardLimit, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many healthcard requests. Try again in a few minutes.' } })
 const soilLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many soil analysis requests. Try again in a few minutes.' } })
 const refreshCookieOptions = { httpOnly: true, secure: production || process.env.COOKIE_SECURE === 'true', sameSite: 'strict', path: '/api/auth', maxAge: refreshDays * 24 * 60 * 60 * 1000 }
 const normalizedEmail = value => String(value || '').trim().toLowerCase()
@@ -127,7 +128,9 @@ app.get('/api/health', async (_req, res) => {
 
 // Stream leaf photos to the separately hosted Python inference service. Images
 // are not persisted by this API; the model returns only a label and score.
-app.post('/api/scan', scanLimiter, async (req, res) => {
+// CNN predictions stay available independently of healthcard/LLM rate limits.
+// Upload size and upstream timeouts still bound each individual request.
+app.post('/api/scan', async (req, res) => {
   const modelServiceUrl = process.env.MODEL_SERVICE_URL
   if (!modelServiceUrl) return res.status(503).json({ error: 'The leaf analysis service is not configured.' })
   const contentType = req.headers['content-type'] || ''
@@ -185,7 +188,7 @@ app.post('/api/soil-predict', soilLimiter, async (req, res) => {
 // Run the soil model when a complete lab profile accompanies a leaf prediction,
 // pass both model outputs to the private RAG healthcard service, then persist the
 // card and exact model outputs under the signed-in user's account.
-app.post('/api/healthcards', scanLimiter, authenticatedUser, async (req, res, next) => {
+app.post('/api/healthcards', healthcardLimiter, authenticatedUser, async (req, res, next) => {
   const modelServiceUrl = process.env.MODEL_SERVICE_URL
   const ragServiceUrl = process.env.RAG_SERVICE_URL
   const ragToken = process.env.CPLANT_RAG_TOKEN

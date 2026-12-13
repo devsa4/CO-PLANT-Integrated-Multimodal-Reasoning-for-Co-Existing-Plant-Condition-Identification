@@ -27,7 +27,7 @@ Replace `soil_input` with the request dictionary in your application. Return the
 
 | Keyword option | Default | Effect |
 |---|---|---|
-| `npk_confirmed` | `False` | Keeps NPK values visible with status `Unassessed`. Set to `True` only after verifying all three measurements against the lab requirements below. |
+| `npk_confirmed` | `False` | Keeps N, P and K visible with status `Unassessed`. Set to `True` only after verifying all three measurements against the lab requirements below. It does not control the other eight status classes. |
 | `include_shap` | `True` | Returns the three largest contributions by absolute size. Set to `False` for faster responses without the `shap` key. |
 
 ## Input JSON
@@ -81,7 +81,16 @@ The bundled example calls `soil_report(soil_input, npk_confirmed=True)` and retu
   "nutrients": {
     "N": {"value": 250.0, "status": "Adequate"},
     "P": {"value": 15.0, "status": "Adequate"},
-    "K": {"value": 350.0, "status": "High"}
+    "K": {"value": 350.0, "status": "High"},
+    "pH": {"value": 6.8, "status": "Neutral"},
+    "EC": {"value": 0.45, "status": "Normal"},
+    "OC": {"value": 0.65, "status": "Medium"},
+    "S": {"value": 12.5, "status": "Adequate"},
+    "Zn": {"value": 0.8, "status": "Adequate"},
+    "Fe": {"value": 5.2, "status": "Adequate"},
+    "Cu": {"value": 0.9, "status": "Adequate"},
+    "Mn": {"value": 7.5, "status": "Adequate"},
+    "B": {"value": 0.6, "status": "Adequate"}
   },
   "shap": {"P": 35.83, "N": 5.04, "S": 4.32}
 }
@@ -91,6 +100,8 @@ The bundled example calls `soil_report(soil_input, npk_confirmed=True)` and retu
 - **Model score** is the predicted class score on a 0–100 scale. It is uncalibrated. A score of 99.11 does not imply 99.11% accuracy.
 - **Nutrients** uses separate rules for available elemental N, P and K measured in kg/ha with comparable lab methods. Check whether the report gives P₂O₅ or K₂O instead of elemental P or K. Leave confirmation off if uncertain.
 - **SHAP** values show how each feature moved the predicted class score in percentage points relative to a 16-row background. Positive values raise that score. Negative values lower it. The top three omit other contributions and cannot establish a nutrient deficiency.
+
+The predictor also returns general screening statuses for the other eight soil inputs. pH is classed as Acidic below 6.5, Neutral from 6.5 through 7.5, and Alkaline above 7.5. EC is Normal below 1 dS/m, Critical from 1 through 2, and Injurious above 2. OC is Low below 0.5%, Medium from 0.5 through 0.75%, and High above 0.75%. The critical limits are S 10, Zn 0.6, Fe 4.5, Cu 0.2, Mn 2.5 and B 0.5 mg/kg; values below a limit are Low and values at or above it are Adequate. These are screening labels, not crop-specific fertilizer recommendations. The S and micronutrient limits assume the compatible extraction methods described in the official [Soil Sampling & Testing Manual](https://soilhealth.dac.gov.in/files/Manual/14072023Manual_Class_9_10.pdf); pH and OC classes follow the [ICAR-NBSS&LUP training manual](https://icar-nbsslup.org.in/wp-content/uploads/2021/Training_manuals/NBSS%26LUP_TrainingManual.pdf). EC bands follow the published [soil-test rating chart](https://or.niscpr.res.in/index.php/JIAEM/article/download/896/152). Test methods and extraction ratios can change interpretation, so retain `Unassessed` for NPK unless the lab method and units are verified.
 
 The [TNAU soil rating chart](https://agritech.tnau.ac.in/agriculture/agri_soil_soilratingchart.html) provides the general medium bands shown as Adequate. These bands do not establish crop-specific targets or fertilizer doses.
 
@@ -120,11 +131,11 @@ def predict(profile: dict, include_shap: bool = True):
 
 Run `python -m uvicorn app:app --reload` for local development. Open [the interactive docs](http://127.0.0.1:8000/docs), select **POST /soil/predict**, click **Try it out**, and paste the input JSON directly into the request body.
 
-The endpoint leaves all three statuses **Unassessed** until the backend verifies lab compatibility. The bundled demonstration assumes confirmation. Use `POST /soil/predict?include_shap=false` to skip explanations. Invalid measurements return HTTP 422.
+The endpoint leaves the N, P and K statuses **Unassessed** unless its caller confirms compatible lab units. The other eight values receive the general screening statuses documented above. The bundled demonstration assumes NPK confirmation. Use `POST /soil/predict?include_shap=false` to skip explanations. Invalid measurements return HTTP 422.
 
 ## Frontend and RAG handoff
 
-Display the fertility label, score and NPK table. Keep Unassessed visible when units are unknown. Send crop context, the original measurements, verified units and the result separately to the RAG assistant. The result only repeats NPK values. Ground agricultural guidance in suitable references and avoid inferring fertilizer doses from SHAP scores.
+Display the fertility label, score and all 12 measured soil values with their statuses. Keep NPK `Unassessed` when units are unknown. Send crop context, the original measurements, verified units and the result separately to the RAG assistant. These statuses are screening classes, not crop-specific fertilizer doses; avoid inferring fertilizer doses from SHAP scores.
 
 ## Files to commit
 

@@ -7,7 +7,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 SoilStatus = Literal[
-    "low", "marginal", "adequate", "high", "alkaline", "acidic", "neutral",
+    "low", "marginal", "adequate", "high", "medium", "alkaline", "acidic",
+    "neutral", "normal", "critical", "injurious", "deficient", "sufficient",
     "unassessed",
 ]
 
