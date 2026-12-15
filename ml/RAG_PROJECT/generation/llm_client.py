@@ -169,6 +169,8 @@ class LLMClient:
             headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}",
+                "User-Agent": "CO-PLANT/1.0",
+                "Accept": "application/json",
             },
             method="POST",
         )

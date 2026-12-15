@@ -1,4 +1,4 @@
-# C-PLANT soil predictor
+# CO-PLANT soil predictor
 
 The portable Gradient Boosting model takes 12 soil measurements and returns a fertility prediction, a model score, NPK readings and optional SHAP contributions. It runs locally on CPU with NumPy. Inference requires no training dataset, GPU, scikit-learn, joblib or external service.
 

@@ -467,7 +467,7 @@ app.use((error, _req, res, _next) => {
   res.status(500).json({ error: production ? 'The server could not complete that request.' : error.message })
 })
 
-const server = app.listen(Number(process.env.PORT || 3000), '0.0.0.0', () => console.log(`C-PLANT API listening on ${process.env.PORT || 3000}`))
+const server = app.listen(Number(process.env.PORT || 3000), '0.0.0.0', () => console.log(`CO-PLANT API listening on ${process.env.PORT || 3000}`))
 connectOptionalServices().catch(error => console.error('Optional services are not ready:', error.message))
 async function shutdown() { server.close(); await closeOptionalServices(); await pool.end(); process.exit(0) }
 process.on('SIGTERM', shutdown)

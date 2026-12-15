@@ -1,4 +1,4 @@
-﻿# C-PLANT healthcard knowledge base
+﻿# CO-PLANT healthcard knowledge base
 
 The local corpus combines reviewed passages in `manifest.json` with the full
 extractable text of every PDF under this folder. Pages without a text layer are

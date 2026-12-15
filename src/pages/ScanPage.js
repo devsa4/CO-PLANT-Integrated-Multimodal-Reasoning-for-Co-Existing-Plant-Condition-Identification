@@ -1,4 +1,4 @@
-import { readFieldJournal, saveFieldJournalEntry } from '../data/fieldJournal.js'
+import { readFieldJournal, saveFieldJournalEntry, updateFieldJournalEntry } from '../data/fieldJournal.js'
 import { getScanPhoto, saveScanPhoto } from '../data/scanPhotos.js'
 import tomatoArt from '../assets/crops/tomato.svg'
 import maizeArt from '../assets/crops/maize.svg'
@@ -30,7 +30,7 @@ const fieldIcon = (name, className = '') => {
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 
-function renderHealthcard(card, photoUrl = '') {
+export function renderHealthcard(card, photoUrl = '') {
   const diagnosis = card.diagnosis || {}
   const assessment = card.assessment || {}
   const actions = card.actions || {}
@@ -54,8 +54,154 @@ function renderHealthcard(card, photoUrl = '') {
       return `<li><strong>${document}</strong>${source.page ? `, page ${escapeHTML(source.page)}` : ''}${source.organisation ? `<br>${escapeHTML(source.organisation)}` : ''}<p>${escapeHTML(source.passage)}</p>${safeUrl ? `<a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}</li>`
     }).join('')}</ul>`
     : '<p class="healthcard-hint">No retrieved sources were used for this card.</p>'
-  const avatar = photoUrl ? `<img class="healthcard-avatar" src="${escapeHTML(photoUrl)}" alt="Scanned plant photo">` : ''
-  return `<article class="generated-healthcard" data-health-status="${escapeHTML(card.status)}"><div class="healthcard-topline"><div class="healthcard-identity">${avatar}<div><span class="step-label">C-PLANT HEALTHCARD</span><p class="healthcard-date">Report ${escapeHTML(card.report_id || '')} · ${escapeHTML(card.date || '')}</p></div></div><span class="healthcard-status">${escapeHTML(String(card.status || '').replaceAll('_', ' '))}</span></div><section class="healthcard-section"><h3>Diagnosis</h3><p><strong>${escapeHTML(diagnosis.disease)}</strong> · ${Math.round(Number(diagnosis.confidence) * 100)}% confidence · ${escapeHTML(String(diagnosis.interpretation || '').replaceAll('_', ' '))}</p><p>${escapeHTML(assessment.disease)}</p></section><section class="healthcard-section"><h3>Soil results</h3>${soilResults}${assessment.soil_limitations?.length ? `<p><strong>Limitations:</strong> ${assessment.soil_limitations.map(escapeHTML).join(', ')}</p>` : ''}<p class="healthcard-hint">${escapeHTML(assessment.coexistence || '')}</p></section><section class="healthcard-section"><h3>Concerns</h3>${concerns}</section><section class="healthcard-section"><h3>Recommended actions</h3>${card.guidance_note ? `<p class="healthcard-hint">${escapeHTML(card.guidance_note)}</p>` : ''}<h4>Disease management</h4>${diseaseManagement}<h4>Soil and nutrient management</h4>${soilManagement}</section><section class="healthcard-section"><h3>Follow-up</h3><p>${escapeHTML(card.follow_up || '')}</p></section><section class="healthcard-section"><h3>Sources</h3>${sources}</section>${(card.missing_guidance || []).length ? `<div class="healthcard-warning" role="status"><strong>Some guidance is unavailable</strong><ul>${card.missing_guidance.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>` : ''}</article>`
+  const avatar = photoUrl ? `<span class="healthcard-avatar-ring"><img class="healthcard-avatar" src="${escapeHTML(photoUrl)}" alt="Scanned plant photo"></span>` : ''
+  return `<article class="generated-healthcard" data-health-status="${escapeHTML(card.status)}"><div class="healthcard-topline"><div class="healthcard-identity">${avatar}<div><span class="step-label">CO-PLANT HEALTHCARD</span><p class="healthcard-date">${escapeHTML(card.date || '')}</p></div></div><span class="healthcard-status">${escapeHTML(String(card.status || '').replaceAll('_', ' '))}</span></div><section class="healthcard-section"><h3>Diagnosis</h3><p><strong>${escapeHTML(diagnosis.disease)}</strong> · ${Math.round(Number(diagnosis.confidence) * 100)}% confidence · ${escapeHTML(String(diagnosis.interpretation || '').replaceAll('_', ' '))}</p><p>${escapeHTML(assessment.disease)}</p></section><section class="healthcard-section"><h3>Soil results</h3>${soilResults}${assessment.soil_limitations?.length ? `<p><strong>Limitations:</strong> ${assessment.soil_limitations.map(escapeHTML).join(', ')}</p>` : ''}<p class="healthcard-hint">${escapeHTML(assessment.coexistence || '')}</p></section><section class="healthcard-section"><h3>Concerns</h3>${concerns}</section><section class="healthcard-section"><h3>Recommended actions</h3>${card.guidance_note ? `<p class="healthcard-hint">${escapeHTML(card.guidance_note)}</p>` : ''}<h4>Disease management</h4>${diseaseManagement}<h4>Soil and nutrient management</h4>${soilManagement}</section><section class="healthcard-section"><h3>Follow-up</h3><p>${escapeHTML(card.follow_up || '')}</p></section><section class="healthcard-section"><h3>Sources</h3>${sources}</section>${(card.missing_guidance || []).length ? `<div class="healthcard-warning" role="status"><strong>Some guidance is unavailable</strong><ul>${card.missing_guidance.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>` : ''}</article>`
+}
+
+export function attachHealthcardControls(container, photoUrl = '') {
+  const card = container.querySelector('.generated-healthcard')
+  if (!card || card.querySelector('.healthcard-tools')) return
+  const toolbar = document.createElement('div')
+  toolbar.className = 'healthcard-tools'
+  toolbar.innerHTML = '<button type="button" data-healthcard-action="copy">Copy report <span aria-hidden="true">↗</span></button><button type="button" data-healthcard-action="share">Share <span aria-hidden="true">↗</span></button><button type="button" data-healthcard-action="print">Print / Save PDF <span aria-hidden="true">⌑</span></button><button type="button" data-healthcard-action="download">Download card <span aria-hidden="true">↓</span></button><span class="healthcard-tool-status" aria-live="polite"></span>'
+  card.insertBefore(toolbar, card.querySelector('.healthcard-section'))
+  const status = toolbar.querySelector('.healthcard-tool-status')
+  const reportText = () => [...card.querySelectorAll('.healthcard-section')].map(section => section.innerText.trim()).join('\n\n')
+  const statusBadge = card.querySelector('.healthcard-status')
+  if (statusBadge) {
+    const labels = { needs_attention: 'Needs attention', looks_healthy: 'Looks healthy', retake_photo: 'Retake photo' }
+    const label = labels[card.dataset.healthStatus] || card.dataset.healthStatus.replaceAll('_', ' ')
+    statusBadge.replaceChildren()
+    const pin = document.createElement('span')
+    pin.className = 'healthcard-status-pin'
+    pin.setAttribute('aria-hidden', 'true')
+    const text = document.createElement('span')
+    text.textContent = label
+    statusBadge.append(pin, text)
+  }
+  const diagnosisLine = card.querySelector('.healthcard-section:first-of-type > p:first-of-type')
+  const confidence = diagnosisLine?.textContent.match(/(\d+(?:\.\d+)?)% confidence/i)
+  if (confidence) {
+    const score = Math.max(0, Math.min(100, Number(confidence[1])))
+    const meter = document.createElement('div')
+    meter.className = 'healthcard-confidence-meter'
+    meter.setAttribute('role', 'progressbar')
+    meter.setAttribute('aria-label', 'Model confidence')
+    meter.setAttribute('aria-valuemin', '0')
+    meter.setAttribute('aria-valuemax', '100')
+    meter.setAttribute('aria-valuenow', String(score))
+    meter.innerHTML = `<span style="display:block;height:6px;overflow:hidden;border-radius:99px;background:#dfe9dc"><span style="display:block;height:100%;width:${score}%;border-radius:inherit;background:linear-gradient(90deg,#75a363,#39734a)"></span></span><small style="display:block;margin-top:5px;color:#647465;font-size:9px">Model confidence · ${score}%</small>`
+    diagnosisLine.after(meter)
+  }
+  if (photoUrl && !card.querySelector('.healthcard-photo-panel')) {
+    const diagnosisSection = card.querySelector('.healthcard-section:first-of-type')
+    const photoPanel = document.createElement('figure')
+    photoPanel.className = 'healthcard-photo-panel'
+    const image = document.createElement('img')
+    image.src = photoUrl
+    image.alt = 'Leaf photo submitted for this health report'
+    const caption = document.createElement('figcaption')
+    caption.textContent = 'Scanned leaf image'
+    photoPanel.append(image, caption)
+    const anchor = diagnosisSection?.querySelector('.healthcard-confidence-meter') || diagnosisLine
+    anchor?.after(photoPanel)
+  }
+  if (!card.querySelector('.healthcard-visual-summary')) {
+    const soilCount = card.querySelectorAll('.healthcard-section:nth-of-type(2) tbody tr').length
+    const concernCount = card.querySelectorAll('.healthcard-section:nth-of-type(3) ul li').length
+    const sourceCount = card.querySelectorAll('.healthcard-sources-list > li').length
+    const score = confidence ? `${Math.max(0, Math.min(100, Number(confidence[1])))}%` : '—'
+    const summary = document.createElement('div')
+    summary.className = 'healthcard-visual-summary'
+    summary.setAttribute('aria-label', 'Report summary')
+    summary.innerHTML = `<div class="healthcard-summary-metric healthcard-summary-score"><small>MODEL SCORE</small><strong>${score}</strong></div><div class="healthcard-summary-metric healthcard-summary-concerns"><small>CONCERNS</small><strong>${concernCount}</strong></div><div class="healthcard-summary-metric healthcard-summary-soil"><small>SOIL RESULTS</small><strong>${soilCount}</strong></div><div class="healthcard-summary-metric healthcard-summary-sources"><small>SOURCES</small><strong>${sourceCount}</strong></div>`
+    card.querySelector('.healthcard-section:first-of-type')?.after(summary)
+  }
+  toolbar.querySelector('[data-healthcard-action="copy"]').addEventListener('click', async event => {
+    const button = event.currentTarget
+    try {
+      await navigator.clipboard.writeText(reportText())
+      status.textContent = 'Report copied'
+      button.classList.add('is-complete')
+      window.setTimeout(() => { status.textContent = ''; button.classList.remove('is-complete') }, 1800)
+    } catch { status.textContent = 'Clipboard access unavailable' }
+  })
+  toolbar.querySelector('[data-healthcard-action="share"]').addEventListener('click', async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: 'CO-PLANT healthcard', text: reportText() })
+      else await navigator.clipboard.writeText(reportText())
+      status.textContent = navigator.share ? 'Share sheet opened' : 'Report copied to share'
+    } catch (error) {
+      status.textContent = error.name === 'AbortError' ? '' : 'Sharing is unavailable here'
+    }
+  })
+  toolbar.querySelector('[data-healthcard-action="print"]').addEventListener('click', () => window.print())
+  const soilTable = card.querySelector('.healthcard-table-wrap table')
+  const soilBody = soilTable?.tBodies[0]
+  if (soilTable && soilBody) {
+    ;[...soilTable.tHead.rows[0].cells].forEach((cell, index) => {
+      const label = cell.textContent.trim()
+      cell.setAttribute('aria-sort', 'none')
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'healthcard-sort-button'
+      button.innerHTML = `${escapeHTML(label)} <span aria-hidden="true">↕</span>`
+      cell.replaceChildren(button)
+      let ascending = false
+      button.addEventListener('click', () => {
+        ascending = !ascending
+        soilTable.tHead.rows[0].cells[index].setAttribute('aria-sort', ascending ? 'ascending' : 'descending')
+        const rows = [...soilBody.rows].sort((left, right) => {
+          const a = left.cells[index]?.textContent.trim() || ''
+          const b = right.cells[index]?.textContent.trim() || ''
+          const numberA = Number.parseFloat(a)
+          const numberB = Number.parseFloat(b)
+          const comparison = Number.isFinite(numberA) && Number.isFinite(numberB)
+            ? numberA - numberB
+            : a.localeCompare(b, undefined, { sensitivity: 'base' })
+          return ascending ? comparison : -comparison
+        })
+        rows.forEach((row, rowIndex) => {
+          row.style.setProperty('--sort-order', String(rowIndex))
+          row.classList.remove('healthcard-row-sorted')
+        })
+        soilBody.replaceChildren(...rows)
+        requestAnimationFrame(() => rows.forEach(row => row.classList.add('healthcard-row-sorted')))
+      })
+    })
+  }
+  toolbar.querySelector('[data-healthcard-action="download"]').addEventListener('click', async event => {
+    const button = event.currentTarget
+    button.disabled = true
+    status.textContent = 'Preparing download…'
+    try {
+      const copy = card.cloneNode(true)
+      copy.querySelector('.healthcard-tools')?.remove()
+      for (const image of copy.querySelectorAll('img')) {
+        try {
+          const blob = await fetch(image.src).then(response => response.blob())
+          image.src = await new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(reader.result)
+            reader.onerror = reject
+            reader.readAsDataURL(blob)
+          })
+        } catch { image.remove() }
+      }
+      const title = copy.querySelector('.healthcard-section strong')?.textContent || 'plant-healthcard'
+      const fileName = `${title}-${new Date().toISOString().slice(0, 10)}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '')
+      const standaloneStyles = `@page{margin:16mm}*{box-sizing:border-box}body{margin:0;padding:28px;background:#edf2e9;color:#26372c;font:14px/1.6 Arial,sans-serif}.generated-healthcard{max-width:850px;margin:0 auto;padding:26px;border:1px solid #dce6d6;border-radius:18px;background:#fff;box-shadow:0 12px 32px #18351f18}.healthcard-topline{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid #e5ebdf}.healthcard-identity{display:flex;align-items:center;gap:14px}.healthcard-avatar-ring{width:54px;height:54px;border-radius:50%;padding:3px;background:#6a9b61}.healthcard-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}.step-label{font-size:11px;font-weight:bold;letter-spacing:1.4px;color:#58745b}.healthcard-date{margin:4px 0 0;color:#758176;font-size:12px}.healthcard-status{padding:7px 12px;border-radius:20px;background:#e7f1e3;color:#355c39;text-transform:capitalize;font-size:12px;font-weight:bold}.healthcard-section{margin-top:14px;padding:16px;border:1px solid #e8ede3;border-radius:13px;background:white;break-inside:avoid}.healthcard-section h3{margin:0 0 9px;color:#28432f;font-size:17px}.healthcard-section h4{color:#365a3c;font-size:13px}.healthcard-section p,.healthcard-section li{color:#536456}.healthcard-section ul{padding-left:22px}.healthcard-table-wrap{overflow:visible}.healthcard-table-wrap table{width:100%;border-collapse:collapse;font-size:12px}.healthcard-table-wrap th,.healthcard-table-wrap td{padding:9px;border-bottom:1px solid #e5eade;text-align:left}.healthcard-table-wrap th{background:#f1f5ec}.healthcard-warning{padding:12px;background:#fff5e4;border-radius:9px}.healthcard-sources-list a{color:#356347}.healthcard-visual-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.healthcard-summary-metric{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #dfe7ed;border-radius:8px;background:#f5f8fb}.healthcard-summary-metric small{color:#607283;font-size:9px;font-weight:bold;letter-spacing:.5px}.healthcard-summary-metric strong{color:#234a69;font-size:20px}`
+      const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CO-PLANT healthcard · ${escapeHTML(title)}</title><style>${standaloneStyles}</style></head><body>${copy.outerHTML}</body></html>`
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `${fileName || 'co-plant-healthcard'}.html`
+      link.click()
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+      status.textContent = 'Healthcard downloaded'
+    } catch { status.textContent = 'Could not prepare download' }
+    finally { button.disabled = false }
+  })
 }
 
 export function renderScanPage({ user } = {}) {
@@ -76,7 +222,7 @@ export function renderScanPage({ user } = {}) {
     <details class="soil-card card"><summary><span class="soil-summary-icon">${fieldIcon('rice')}</span><span class="soil-summary-copy"><span class="soil-title">Analyze soil test</span><span class="soil-copy">Enter every value from a compatible lab report for a fertility estimate.</span></span><span class="chevron" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="m4.5 7.5 5.5 5 5.5-5"/></svg></span></summary><div class="soil-fields">${[['nitrogen','Nitrogen (N)','kg/ha','N'],['phosphorus','Phosphorus (P)','kg/ha','P'],['potassium','Potassium (K)','kg/ha','K'],['ph','Soil pH','0–14','pH'],['ec','Conductivity (EC)','dS/m','EC'],['organic-carbon','Organic carbon','%','OC'],['sulphur','Sulphur (S)','mg/kg','S'],['zinc','Zinc (Zn)','mg/kg','Zn'],['iron','Iron (Fe)','mg/kg','Fe'],['copper','Copper (Cu)','mg/kg','Cu'],['manganese','Manganese (Mn)','mg/kg','Mn'],['boron','Boron (B)','mg/kg','B']].map(([id,label,unit])=>`<label for="${id}">${label}<span class="input-unit">${unit}</span><input id="${id}" type="number" min="0" step="any" placeholder="Enter value" required></label>`).join('')}<p class="soil-model-note">N/P/K bands use the model’s kg/ha thresholds. Confirm your report uses compatible elemental measurements; the model does not convert units. Estimates are provisional, not fertilizer recommendations.</p><button class="primary-button full-button" id="analyze-soil" type="button">Analyze soil fertility <span>→</span></button><label class="consent-toggle"><input type="checkbox" id="publish-report"><span><strong>Share an anonymized report</strong><small>Optional. Only share a privacy-bucketed location with the community map.</small></span></label></div><section class="result-card card soil-result" id="soil-result" aria-live="polite" hidden></section></details>
     <section class="routine-card glass-card" aria-labelledby="routine-title"><div class="routine-heading"><div><span class="step-label">A SIMPLE DAILY HABIT</span><h2 id="routine-title">Today’s field check</h2><p>A few small observations can catch changes early.</p></div><button class="routine-reset" id="routine-reset" type="button">Reset</button></div><div class="routine-progress"><span class="routine-progress-fill" id="routine-progress-fill"></span></div><p class="routine-count" id="routine-count" aria-live="polite">0 of 3 checks complete</p><div class="routine-list"><label class="routine-task"><input type="checkbox" data-routine-task="new-growth"><span class="routine-checkmark"></span><span><strong>Look for new leaf growth</strong><small>Compare color and shape with yesterday.</small></span>${fieldIcon('leaf')}</label><label class="routine-task"><input type="checkbox" data-routine-task="leaf-undersides"><span class="routine-checkmark"></span><span><strong>Check under a few leaves</strong><small>Look for spots, eggs, or small insects.</small></span>${fieldIcon('tomato')}</label><label class="routine-task"><input type="checkbox" data-routine-task="soil-moisture"><span class="routine-checkmark"></span><span><strong>Feel the soil before watering</strong><small>Check a few centimeters below the surface.</small></span>${fieldIcon('rice')}</label></div></section>
     <aside class="tip-card glass-card"><span class="tip-icon">${fieldIcon('spark')}</span><div class="tip-copy"><span class="step-label">FIELD TIP</span><p id="field-tip-text" aria-live="polite">Check the same few leaves each week so small changes are easier to notice.</p></div><button class="tip-next" id="next-field-tip" type="button" aria-label="Show another field tip">↻</button></aside>
-    <section class="explore-section"><div class="explore-heading"><div><p class="eyebrow">YOUR GROWING TOOLKIT</p><h2>Keep learning as you grow</h2></div><span class="step-label">EXPLORE C-PLANT ↗</span></div><div class="feature-grid"><a class="feature-card glass-card" href="#journal"><span class="feature-icon journal-icon">${fieldIcon('journal')}</span><span class="feature-copy"><strong>Plant journal</strong><small>Keep your field notes close</small></span><span class="feature-arrow">↗</span></a><a class="feature-card glass-card" href="#map"><span class="feature-icon map-icon">${fieldIcon('map')}</span><span class="feature-copy"><strong>Community map</strong><small>See reports shared nearby</small></span><span class="feature-arrow">↗</span></a><a class="feature-card glass-card" href="#assistant"><span class="feature-icon assistant-icon">${fieldIcon('spark')}</span><span class="feature-copy"><strong>Ask the field</strong><small>Explore practical crop guidance</small></span><span class="feature-arrow">↗</span></a></div></section>
+    <section class="explore-section"><div class="explore-heading"><div><p class="eyebrow">YOUR GROWING TOOLKIT</p><h2>Keep learning as you grow</h2></div><span class="step-label">EXPLORE CO-PLANT ↗</span></div><div class="feature-grid"><a class="feature-card glass-card" href="#journal"><span class="feature-icon journal-icon">${fieldIcon('journal')}</span><span class="feature-copy"><strong>Plant journal</strong><small>Keep your field notes close</small></span><span class="feature-arrow">↗</span></a><a class="feature-card glass-card" href="#map"><span class="feature-icon map-icon">${fieldIcon('map')}</span><span class="feature-copy"><strong>Community map</strong><small>See reports shared nearby</small></span><span class="feature-arrow">↗</span></a><a class="feature-card glass-card" href="#assistant"><span class="feature-icon assistant-icon">${fieldIcon('spark')}</span><span class="feature-copy"><strong>Ask the field</strong><small>Explore practical crop guidance</small></span><span class="feature-arrow">↗</span></a></div></section>
     <section class="result-card card" id="scan-result" hidden></section>`
 }
 
@@ -138,10 +284,14 @@ export function mount(app, { getAccessToken } = {}) {
       const result = app.querySelector('#scan-result')
       if (result.hidden) {
         const latestRecord = readFieldJournal()[0]
+        if (latestRecord && latestRecord.crop === saved.healthcard.crop) {
+          try { updateFieldJournalEntry(latestRecord.id, { healthcard: saved.healthcard }) } catch { /* Leave the server copy available if local storage cannot be updated. */ }
+        }
         const photoBlob = latestRecord ? await getScanPhoto(latestRecord.id).catch(() => null) : null
         const savedPhotoUrl = photoBlob ? URL.createObjectURL(photoBlob) : ''
         result.hidden = false
         result.innerHTML = `<span class="step-label">YOUR LATEST SAVED HEALTHCARD</span>${renderHealthcard(saved.healthcard, savedPhotoUrl)}<a class="primary-button" href="#journal">Open field notes <span>→</span></a>`
+        attachHealthcardControls(result, savedPhotoUrl)
       }
     }).catch(() => {})
   const soilFields = [
@@ -294,7 +444,7 @@ export function mount(app, { getAccessToken } = {}) {
         const soilComplete = soilFields.every(([, key]) => soilValues[key] !== '')
         const soilProfile = soilComplete ? Object.fromEntries(Object.entries(soilValues).map(([key, value]) => [key, Number(value)])) : null
         const soilValid = soilProfile && Object.values(soilProfile).every(value => Number.isFinite(value) && value >= 0) && soilProfile.pH <= 14
-        healthcardOutput.innerHTML = '<div class="healthcard-message"><span class="scan-model-spinner" aria-hidden="true"></span><strong>Building your healthcard…</strong><p>Matching the model result with reviewed crop guidance. This may take a little while.</p></div>'
+        healthcardOutput.innerHTML = '<div class="healthcard-message healthcard-message-loading" role="status" aria-live="polite"><span class="healthcard-loading-spinner" aria-hidden="true"></span><div class="healthcard-loading-copy"><span class="step-label">REPORT GENERATION</span><strong>Building your CO-PLANT healthcard…</strong><p>Preparing the report from your scan and supplied soil readings. This may take a little while.</p></div><div class="healthcard-loading-skeleton" aria-hidden="true"><i></i><i></i><i></i></div></div>'
         try {
           const response = await fetch('/api/healthcards', {
             method: 'POST',
@@ -304,7 +454,11 @@ export function mount(app, { getAccessToken } = {}) {
           })
           const generated = await response.json().catch(() => ({}))
           if (!response.ok) throw new Error(generated.error || 'Healthcard generation failed.')
+          if (journalEntry) {
+            try { updateFieldJournalEntry(journalEntry.id, { healthcard: generated.healthcard }) } catch { /* Keep the generated card available even if local storage is full. */ }
+          }
           healthcardOutput.innerHTML = renderHealthcard(generated.healthcard, imageUrl)
+          attachHealthcardControls(healthcardOutput, imageUrl)
         } catch (error) {
           healthcardOutput.innerHTML = `<div class="healthcard-message healthcard-message-error"><strong>Healthcard unavailable</strong><p>${escapeHTML(error.message)}</p><small>The leaf model result above is still saved in your field journal.</small></div>`
         }
@@ -325,7 +479,7 @@ export function mount(app, { getAccessToken } = {}) {
         await saveScanPhoto(failedEntry.id, file)
         photoJournaled = true
       } catch {}
-      result.innerHTML = `<span class="step-label">ANALYSIS UNAVAILABLE</span><h2>We couldn’t analyze this photo</h2><p>${escapeHTML(error.message)}</p><p>${photoJournaled ? 'Your photo and field notes were saved locally in the C-PLANT journal. You can try the analysis again later.' : 'The photo could not be saved to the journal on this device.'}</p>${photoJournaled ? '<a class="primary-button" href="#journal">Open field notes <span>→</span></a>' : ''}`
+      result.innerHTML = `<span class="step-label">ANALYSIS UNAVAILABLE</span><h2>We couldn’t analyze this photo</h2><p>${escapeHTML(error.message)}</p><p>${photoJournaled ? 'Your photo and field notes were saved locally in the CO-PLANT journal. You can try the analysis again later.' : 'The photo could not be saved to the journal on this device.'}</p>${photoJournaled ? '<a class="primary-button" href="#journal">Open field notes <span>→</span></a>' : ''}`
     } finally {
       analyze.disabled = false
       analyze.innerHTML = 'Analyze leaf <span>→</span>'

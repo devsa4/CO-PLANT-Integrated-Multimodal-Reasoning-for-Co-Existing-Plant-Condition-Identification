@@ -179,6 +179,52 @@ function keepNavigationDocked() {
   nav.style.setProperty('--nav-fixed-top', `${Math.round(viewportTop + viewportHeight - nav.offsetHeight - 12 - safeBottom)}px`)
 }
 
+function alignNavigationIndicator(nav) {
+  const indicator = nav?.querySelector('.nav-indicator')
+  const active = nav?.querySelector('.nav-item.active')
+  if (!nav || !indicator || !active || getComputedStyle(active).display === 'none') return
+  const navRect = nav.getBoundingClientRect()
+  const itemRect = active.getBoundingClientRect()
+  const x = Math.round(itemRect.left - navRect.left + (itemRect.width - indicator.offsetWidth) / 2)
+  indicator.style.transform = `translate3d(${x}px, -50%, 0)`
+}
+
+function setupNavigationDock(nav) {
+  if (!nav || nav.dataset.dockReady === 'true') return
+  nav.dataset.dockReady = 'true'
+  const toggle = nav.querySelector('.nav-collapse-toggle')
+  toggle?.addEventListener('click', () => {
+    const expanded = nav.classList.toggle('is-expanded')
+    toggle.setAttribute('aria-expanded', String(expanded))
+    requestAnimationFrame(() => { keepNavigationDocked(); alignNavigationIndicator(nav) })
+  })
+  toggle?.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    nav.classList.remove('is-expanded')
+    toggle.setAttribute('aria-expanded', 'false')
+    toggle.blur()
+  })
+  nav.addEventListener('focusin', () => toggle?.setAttribute('aria-expanded', 'true'))
+  nav.addEventListener('focusout', () => requestAnimationFrame(() => {
+    if (!nav.matches(':focus-within') && !nav.classList.contains('is-expanded')) toggle?.setAttribute('aria-expanded', 'false')
+  }))
+  nav.addEventListener('mouseleave', () => {
+    nav.classList.remove('is-expanded')
+    if (document.activeElement === toggle) toggle.blur()
+    toggle?.setAttribute('aria-expanded', 'false')
+    requestAnimationFrame(keepNavigationDocked)
+  })
+  nav.addEventListener('transitionend', event => {
+    if (event.target !== nav || !['width', 'height'].includes(event.propertyName)) return
+    keepNavigationDocked()
+    alignNavigationIndicator(nav)
+  })
+}
+
+function siteFooterMarkup() {
+  return `<footer class="site-footer"><div class="site-footer-branding"><a class="site-footer-brand translation-skip" href="#scan" aria-label="CO-PLANT home">${brandLockupMarkup()}</a><p>Plant health, in focus.</p></div><nav class="site-footer-links" aria-label="Footer navigation"><a href="#scan">Scan</a><a href="#journal">Journal</a><a href="#map">Map</a><a href="#assistant">Assistant</a></nav></footer>`
+}
+
 function renderApp() {
   const activePage = currentPage()
   const page = pages[activePage]
@@ -187,7 +233,7 @@ function renderApp() {
   const slideDirection = changingDashboardTab && dashboardTabs.indexOf(activePage) < dashboardTabs.indexOf(lastDashboardPage) ? 'backward' : 'forward'
   if (page.auth) {
     activeDashboardVideo?.pause()
-    app.innerHTML = `<main class="auth-shell">${page.render()}</main>`
+    app.innerHTML = `<main class="auth-shell">${page.render()}${siteFooterMarkup()}</main>`
     page.mount?.(app, { api, loadUser: loadCurrentUser, setAccessToken: token => { accessToken = token }, setUser: user => { currentUser = user } })
     refreshPageLanguage()
     return
@@ -199,18 +245,20 @@ function renderApp() {
     <div class="app-shell">
       <div class="dashboard-backdrop ${activePage}-backdrop" aria-hidden="true"><div class="dashboard-backdrop-shade"></div></div>
       <header class="topbar">
-        <a class="brand translation-skip" href="#scan" aria-label="C-PLANT home">${brandLockupMarkup()}</a>
+        <a class="brand translation-skip" href="#scan" aria-label="CO-PLANT home">${brandLockupMarkup()}</a>
         <div class="topbar-right">${accessToken ? '<button class="account-link logout-button" id="logout-button">Sign out</button>' : '<a class="account-link" href="#login">Sign in</a>'}</div>
       </header>
       <main class="page-content${changingDashboardTab ? ` page-slide-${slideDirection}` : ''}" id="page-content">${pageContent}</main>
+      ${siteFooterMarkup()}
     </div>
-    <nav class="bottom-nav" aria-label="Main navigation"><span class="nav-indicator" aria-hidden="true"></span>${Object.entries(pages).filter(([, item]) => !item.auth).map(([id, item]) => `
+    <nav class="bottom-nav nav-dock" aria-label="Main navigation"><button class="nav-collapse-toggle" type="button" aria-label="Open dashboard navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6M14 6h6M4 12h10M18 12h2M4 18h3M11 18h9"/><circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button><span class="nav-indicator" aria-hidden="true"></span>${Object.entries(pages).filter(([, item]) => !item.auth).map(([id, item]) => `
         <a href="#${id}" class="nav-item ${id === activePage ? 'active' : ''}" ${id === activePage ? 'aria-current="page"' : ''}>
           <span class="nav-icon" aria-hidden="true">${item.icon}</span><span>${item.label}</span>
         </a>`).join('')}</nav>`
   const renderedNav = app.querySelector('.bottom-nav')
   if (reusableNav && renderedNav) renderedNav.replaceWith(reusableNav)
   const nav = app.querySelector('.bottom-nav')
+  setupNavigationDock(nav)
   keepNavigationDocked()
   const navItems = nav ? [...nav.querySelectorAll('.nav-item')] : []
   navItems.forEach((item, index) => {
@@ -219,21 +267,13 @@ function renderApp() {
     if (active) item.setAttribute('aria-current', 'page')
     else item.removeAttribute('aria-current')
   })
-  const navIndicator = nav?.querySelector('.nav-indicator')
-  const activeNavItem = nav?.querySelector('.nav-item.active')
-  if (nav && navIndicator && activeNavItem) {
-    const navRect = nav.getBoundingClientRect()
-    const itemRect = activeNavItem.getBoundingClientRect()
-    const x = Math.round(itemRect.left - navRect.left + (itemRect.width - navIndicator.offsetWidth) / 2)
-    if (nav.dataset.initialized !== 'true') {
-      navIndicator.style.transition = 'none'
-      navIndicator.style.transform = `translate3d(${x}px, -50%, 0)`
-      void navIndicator.offsetWidth
-      requestAnimationFrame(() => { nav.dataset.initialized = 'true'; navIndicator.style.transition = '' })
-    } else {
-      requestAnimationFrame(() => { navIndicator.style.transform = `translate3d(${x}px, -50%, 0)` })
-    }
+  const dockToggle = nav?.querySelector('.nav-collapse-toggle')
+  if (dockToggle) {
+    const activeLabel = nav.querySelector('.nav-item.active')?.innerText.trim() || 'dashboard'
+    dockToggle.setAttribute('aria-label', `Open dashboard navigation. Current page: ${activeLabel}`)
+    dockToggle.title = `Current page: ${activeLabel}`
   }
+  alignNavigationIndicator(nav)
   const backdrop = app.querySelector('.dashboard-backdrop')
   if (backdrop) {
     if (activePage === 'assistant') {
@@ -264,14 +304,7 @@ function renderApp() {
 window.addEventListener('resize', () => {
   keepNavigationDocked()
   const nav = app.querySelector('.bottom-nav')
-  const indicator = nav?.querySelector('.nav-indicator')
-  const active = nav?.querySelector('.nav-item.active')
-  if (!nav || !indicator || !active) return
-  const navRect = nav.getBoundingClientRect()
-  const itemRect = active.getBoundingClientRect()
-  indicator.style.transition = 'none'
-  indicator.style.transform = `translate3d(${Math.round(itemRect.left - navRect.left + (itemRect.width - indicator.offsetWidth) / 2)}px, -50%, 0)`
-  requestAnimationFrame(() => { indicator.style.transition = '' })
+  alignNavigationIndicator(nav)
 })
 window.visualViewport?.addEventListener('resize', keepNavigationDocked)
 window.visualViewport?.addEventListener('scroll', keepNavigationDocked)

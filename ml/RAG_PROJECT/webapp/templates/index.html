@@ -92,7 +92,7 @@
         <div class="healthcard-heading">
           <div>
             <h2>Healthcard · {{ healthcard_result.crop }}</h2>
-            <p class="hint">Report {{ healthcard_result.report_id }} · {{ healthcard_result.date }}</p>
+            <p class="hint">{{ healthcard_result.date }}</p>
           </div>
           <span class="status-badge status-{{ healthcard_result.status }}">{{ healthcard_result.status|replace('_', ' ') }}</span>
         </div>

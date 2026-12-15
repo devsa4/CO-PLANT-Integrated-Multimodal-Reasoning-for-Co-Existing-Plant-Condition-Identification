@@ -19,3 +19,12 @@ export function saveFieldJournalEntry(entry) {
   localStorage.setItem(storageKey, JSON.stringify(records))
   return record
 }
+
+export function updateFieldJournalEntry(id, updates) {
+  const records = readFieldJournal()
+  const index = records.findIndex(record => record.id === id)
+  if (index < 0) return null
+  records[index] = { ...records[index], ...updates }
+  localStorage.setItem(storageKey, JSON.stringify(records))
+  return records[index]
+}

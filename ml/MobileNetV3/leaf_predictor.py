@@ -1,4 +1,4 @@
-"""C-PLANT MobileNetV3-Large inference.
+"""CO-PLANT MobileNetV3-Large inference.
 
 Python: predictor = LeafPredictor(path_to_best_pt)
         result = predictor.predict(path_or_bytes)
@@ -53,7 +53,7 @@ class LeafPredictor:
         state = torch.load(checkpoint, map_location="cpu", weights_only=True)
         self.classes = list(state["classes"])
         if len(set(self.classes)) != 38 or len(self.classes) != 38:
-            raise ValueError("Expected the 38-class C-PLANT MobileNetV3 checkpoint.")
+            raise ValueError("Expected the 38-class CO-PLANT MobileNetV3 checkpoint.")
         self.labels = [format_label(name) for name in self.classes]
         self.model = models.mobilenet_v3_large(weights=None, num_classes=len(self.classes))
         self.model.load_state_dict(state["model_state_dict"], strict=True)
@@ -110,7 +110,7 @@ def create_app():
 
     predictor = LeafPredictor()
     inference_lock = Lock()
-    app = FastAPI(title="C-PLANT Leaf Diagnosis")
+    app = FastAPI(title="CO-PLANT Leaf Diagnosis")
 
     origins = [s.strip() for s in os.getenv("CPLANT_ORIGINS", "").split(",") if s.strip()]
     if origins:

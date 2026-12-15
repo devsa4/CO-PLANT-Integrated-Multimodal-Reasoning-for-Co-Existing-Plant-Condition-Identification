@@ -448,3 +448,472 @@
 .observation-tags button:hover{transform:translateY(-1px);border-color:#a9c49f;background:#edf4e8}
 .journal-entry-observation{margin:8px 0 0!important;padding:9px 10px;border-left:2px solid #8aa779;border-radius:0 8px 8px 0;background:#f4f7ef;color:#4b5e4d!important;white-space:normal;line-height:1.55}
 @media(max-width:540px){.field-observation{padding:11px}.observation-tags button{flex:1 0 auto;text-align:center}}
+.app-shell:has(.dashboard-backdrop) #scan-result:has(.generated-healthcard){background:linear-gradient(145deg,#153a27,#0d291c);border-color:rgba(226,240,218,.35);color:#f4f7ef;box-shadow:0 18px 50px rgba(2,17,9,.38),inset 0 1px rgba(255,255,255,.12)}
+.app-shell:has(.dashboard-backdrop) #scan-result:has(.generated-healthcard)>.step-label{color:#d6e8a6}
+.app-shell:has(.dashboard-backdrop) #scan-result:has(.generated-healthcard)>h2{color:#f5f7ef}
+.app-shell:has(.dashboard-backdrop) #scan-result:has(.generated-healthcard)>p{color:rgba(244,247,239,.82)}
+.app-shell:has(.dashboard-backdrop) #scan-result:has(.generated-healthcard) .generated-healthcard{background:#f8faf4;border-color:#e0e8da;color:#23332a;box-shadow:0 10px 28px rgba(2,17,9,.16)}
+.app-shell:has(.dashboard-backdrop) #scan-result:has(.generated-healthcard) .healthcard-date{color:#829082}
+.healthcard-avatar-ring,.journal-entry-photo-ring{position:relative;isolation:isolate;display:grid;place-items:center;flex:none;border-radius:50%;background:transparent}
+.healthcard-avatar-ring{width:52px;height:52px}
+.healthcard-avatar-ring::before,.journal-entry-photo-ring::before{position:absolute;inset:0;z-index:0;border-radius:50%;background:conic-gradient(from 0deg,#d6e8a6 0deg,#62a86e 90deg,#eaf3df 160deg,#3f865a 250deg,#d6e8a6 360deg);content:"";animation:profile-ring-spin 2.8s linear infinite}
+.healthcard-avatar{position:relative;z-index:1;width:44px;height:44px;border:2px solid #f8faf4}
+.journal-entry-photo-ring{width:38px;height:38px}
+.journal-entry-photo-ring::before{inset:-2px}
+.journal-entry-photo{position:relative;z-index:1;width:34px;height:34px;border:2px solid #f8faf4;border-radius:50%;object-fit:cover;box-shadow:0 2px 7px rgba(22,50,29,.16)}
+@keyframes profile-ring-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.healthcard-avatar-ring::before,.journal-entry-photo-ring::before{animation:none}}
+.generated-healthcard{padding:clamp(16px,3vw,26px);border-radius:20px;background:#f8faf4;box-shadow:0 14px 36px rgba(24,53,31,.12)}
+.healthcard-topline{padding:0 0 16px;border-bottom:1px solid #e5ebdf}
+.healthcard-identity{gap:13px}
+.healthcard-identity .step-label{display:block;color:#58745b;font-size:9px;letter-spacing:1.6px}
+.healthcard-date{font-size:11px;margin-top:5px;color:#758176}
+.healthcard-status{padding:8px 12px;font-size:10px;letter-spacing:.25px;text-transform:capitalize;box-shadow:inset 0 0 0 1px rgba(47,91,54,.08)}
+.healthcard-section{margin-top:13px;padding:16px 17px;border:1px solid #e8ede3;border-radius:15px;background:rgba(255,255,255,.82)}
+.healthcard-section h3{margin:0 0 10px;color:#28432f;font-size:15px;letter-spacing:-.15px}
+.healthcard-section h4{margin:16px 0 7px;color:#365a3c;font-size:11px}
+.healthcard-section p,.healthcard-section li{font-size:11px;line-height:1.7;color:#536456}
+.healthcard-section p{margin:7px 0}
+.healthcard-section ul{display:grid;gap:7px;padding-left:19px;margin:8px 0}
+.healthcard-section li::marker{color:#6f9865}
+.healthcard-section:first-of-type{background:linear-gradient(135deg,#f0f6e9,#fff);border-color:#dce8d5}
+.healthcard-section:first-of-type>p:first-of-type{font-size:12px;color:#354c39}
+.healthcard-section:first-of-type>p:first-of-type strong{font:700 18px/1.25 var(--serif);color:#23442e}
+.healthcard-section:nth-of-type(3) li{padding:9px 11px;border:1px solid #f0e6d9;border-left:3px solid #d5a24a;border-radius:9px;background:#fffcf6;list-style-position:inside}
+.healthcard-section:nth-of-type(4) h4{padding:8px 10px;margin-top:12px;border-radius:8px;background:#eff4e9}
+.healthcard-section:nth-of-type(5){border-left:3px solid #77a46c;background:#f5f8f0}
+.healthcard-table-wrap{border:1px solid #e7ece2;border-radius:10px}
+.healthcard-table-wrap table{font-size:10px}
+.healthcard-table-wrap th,.healthcard-table-wrap td{padding:9px 10px}
+.healthcard-table-wrap th{font-size:9px;text-transform:uppercase;letter-spacing:.6px;background:#f1f5ec}
+.healthcard-table-wrap tr:last-child td{border-bottom:0}
+.healthcard-sources-list{gap:10px!important}
+.healthcard-sources-list li{padding-bottom:10px;border-bottom:1px solid #edf0e9}
+.healthcard-sources-list li:last-child{padding-bottom:0;border-bottom:0}
+.healthcard-sources-list li p{padding:9px 11px;border-radius:9px;background:#f5f7f1;color:#667367}
+.healthcard-warning{padding:12px 14px;border:1px solid #f0dcb8;border-radius:11px;font-size:10px}
+@media(max-width:540px){.generated-healthcard{padding:13px;border-radius:16px}.healthcard-section{padding:13px;margin-top:10px}.healthcard-section h3{font-size:14px}.healthcard-section p,.healthcard-section li{font-size:10px}.healthcard-section:first-of-type>p:first-of-type strong{font-size:16px}.healthcard-status{padding:7px 9px;font-size:9px}.healthcard-avatar-ring{width:48px;height:48px}.healthcard-avatar{width:40px;height:40px}}
+.healthcard-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin:12px 0 2px}
+.healthcard-tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:8px 11px;border:1px solid #dce6d6;border-radius:9px;background:#fff;color:#355b3d;font-size:9px;font-weight:700;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.healthcard-tools button:hover{transform:translateY(-2px);border-color:#9dbb91;background:#f3f7ed;box-shadow:0 5px 12px rgba(31,74,42,.1)}
+.healthcard-tools button:focus-visible{outline:3px solid rgba(103,150,89,.3);outline-offset:2px}
+.healthcard-tools button:disabled{opacity:.6;cursor:wait;transform:none}
+.healthcard-tools button.is-complete{background:#e9f3e5;border-color:#b9d2ad}
+.healthcard-tools button span{font-size:12px;line-height:1}
+.healthcard-tool-status{min-width:90px;color:#718272;font-size:9px;text-align:right}
+.healthcard-section{transition:opacity .2s ease,transform .2s ease}
+@media(max-width:540px){.healthcard-tools{justify-content:stretch}.healthcard-tools button{flex:1;padding-inline:7px;font-size:8px}.healthcard-tool-status{flex-basis:100%;min-height:12px;text-align:center}}
+.generated-healthcard{position:relative;overflow:hidden;padding:clamp(17px,3vw,30px);border:1px solid #e1e8dc;border-radius:18px;background:#fbfcf8;box-shadow:0 10px 30px rgba(17,43,25,.1);color:#26372b}
+.generated-healthcard::before{position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#285c3d,#779c63 55%,#c4d6a0);content:""}
+.healthcard-topline{align-items:center;padding:4px 0 18px;border-bottom:1px solid #e5eae2}
+.healthcard-identity{gap:15px}
+.healthcard-identity .step-label{color:#446b4c;font-size:9px;letter-spacing:1.8px}
+.healthcard-date{font-size:11px;color:#7c877d}
+.healthcard-status{max-width:45%;padding:7px 11px;background:#eaf1e7;color:#355c3d;font-size:9px;letter-spacing:.35px;line-height:1.3;text-align:center}
+.generated-healthcard[data-health-status="needs_attention"] .healthcard-status{background:#f9e9e5;color:#994b39}
+.generated-healthcard[data-health-status="retake_photo"] .healthcard-status{background:#f8f0db;color:#82621e}
+.healthcard-section{margin-top:12px;padding:15px 17px;border:1px solid #e8ece5;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(28,49,31,.025)}
+.healthcard-section h3{display:flex;align-items:center;min-height:20px;margin:0 0 9px;color:#294632;font:700 15px/1.3 var(--serif);letter-spacing:0}
+.healthcard-section h4{margin:15px 0 6px;color:#35573b;font-size:10px;font-weight:700;letter-spacing:.25px}
+.healthcard-section p,.healthcard-section li{font-size:11px;line-height:1.7;color:#536256}
+.healthcard-section p{margin:6px 0}
+.healthcard-section ul{display:grid;gap:6px;margin:8px 0;padding-left:18px}
+.healthcard-section li::marker{color:#78986d}
+.healthcard-section:first-of-type{border-color:#dfe8da;background:#f3f7ef;box-shadow:inset 3px 0 #5f8757}
+.healthcard-section:first-of-type>p:first-of-type{color:#47584a;font-size:11px}
+.healthcard-section:first-of-type>p:first-of-type strong{display:inline-block;margin-right:4px;color:#24432d;font:700 17px/1.35 var(--serif)}
+.healthcard-section:nth-of-type(3) li{padding:9px 11px;border:1px solid #efe9df;border-left:2px solid #bd8b45;border-radius:7px;background:#fdfbf7;list-style-position:inside}
+.healthcard-section:nth-of-type(4) h4{margin-top:13px;padding:8px 10px;border:1px solid #e8eee3;border-radius:7px;background:#f5f7f2}
+.healthcard-section:nth-of-type(5){border-left:3px solid #6b9162;background:#f7f9f5}
+.healthcard-table-wrap{border:1px solid #e6ebe3;border-radius:8px}
+.healthcard-table-wrap table{font-size:10px}
+.healthcard-table-wrap th,.healthcard-table-wrap td{padding:9px 10px;border-bottom:1px solid #e8ece5}
+.healthcard-table-wrap th{background:#f3f6f0;color:#536654;font-size:9px;font-weight:700;letter-spacing:.45px;text-transform:uppercase}
+.healthcard-table-wrap td{color:#46564a}
+.healthcard-table-wrap tr:last-child td{border-bottom:0}
+.healthcard-hint{color:#758176!important}
+.healthcard-sources-list{gap:8px!important}
+.healthcard-sources-list li{padding-bottom:9px;border-bottom:1px solid #edf0eb}
+.healthcard-sources-list li:last-child{padding-bottom:0;border-bottom:0}
+.healthcard-sources-list li p{padding:9px 10px;border-radius:7px;background:#f6f7f4;color:#687369}
+.healthcard-sources-list a{color:#315e3d;font-weight:600;text-decoration-thickness:1px;text-underline-offset:2px}
+.healthcard-warning{padding:11px 13px;border:1px solid #ead7b4;border-radius:9px;background:#fcf7ec;color:#705821;font-size:10px;line-height:1.55}
+.healthcard-tools{justify-content:flex-start;margin:12px 0 3px;padding-bottom:2px}
+.healthcard-tools button{min-height:33px;padding:7px 10px;border-color:#dce4d8;background:#fff;color:#46634a;font-size:9px;font-weight:600;box-shadow:none}
+.healthcard-tools button:hover{border-color:#a8bea0;background:#f5f8f2;box-shadow:0 3px 9px rgba(31,74,42,.08)}
+.healthcard-tools button[data-healthcard-action="download"]{border-color:#285c3d;background:#285c3d;color:#fff}
+.healthcard-tools button[data-healthcard-action="download"]:hover{border-color:#1e4a30;background:#1e4a30}
+.healthcard-tools button[data-healthcard-action="download"]:disabled{background:#78927d}
+.healthcard-tool-status{margin-left:auto;color:#6c7b6d;font-size:9px}
+@media(max-width:540px){.generated-healthcard{padding:15px 12px;border-radius:15px}.healthcard-topline{align-items:flex-start;padding-bottom:13px}.healthcard-identity{gap:10px}.healthcard-identity .step-label{font-size:8px;letter-spacing:1.25px}.healthcard-date{font-size:10px}.healthcard-status{max-width:42%;padding:6px 8px;font-size:8px}.healthcard-section{padding:12px;margin-top:9px;border-radius:10px}.healthcard-section h3{font-size:14px}.healthcard-section h4{font-size:9px}.healthcard-section p,.healthcard-section li{font-size:10px}.healthcard-section:first-of-type>p:first-of-type strong{font-size:15px}.healthcard-tools{gap:5px}.healthcard-tools button{min-height:34px;padding:7px 6px;font-size:8px}.healthcard-tool-status{flex-basis:100%;min-height:12px;margin-left:0;text-align:left}}
+.generated-healthcard{background:linear-gradient(150deg,#fbfcf8 0%,#f5f8f1 100%)}
+.generated-healthcard::before{background:linear-gradient(90deg,#285c3d 0%,#4e8c62 34%,#83a9b7 68%,#d3a653 100%)}
+.healthcard-section:first-of-type{border-color:#dce9d8;background:linear-gradient(135deg,#edf5e9,#f9fbf6);box-shadow:inset 3px 0 #4f8757}
+.healthcard-section:nth-of-type(2){border-color:#dce8eb;background:linear-gradient(135deg,#eef6f7,#fbfcfa);box-shadow:inset 3px 0 #6196a3}
+.healthcard-section:nth-of-type(2) h3{color:#315d68}
+.healthcard-section:nth-of-type(3){border-color:#f0e4d8;background:linear-gradient(135deg,#fff8ef,#fffdfa);box-shadow:inset 3px 0 #cc8a50}
+.healthcard-section:nth-of-type(3) h3{color:#86552f}
+.healthcard-section:nth-of-type(4){border-color:#dfe9d9;background:linear-gradient(135deg,#f0f6ec,#fbfcf9);box-shadow:inset 3px 0 #668d59}
+.healthcard-section:nth-of-type(4) h3{color:#36583c}
+.healthcard-section:nth-of-type(5){border-color:#dce7ec;border-left:3px solid #6692a0;background:linear-gradient(135deg,#f0f6f8,#fbfcfa)}
+.healthcard-section:nth-of-type(5) h3{color:#355c68}
+.healthcard-section:nth-of-type(6){border-color:#e5e2ef;background:linear-gradient(135deg,#f6f4fa,#fff)}
+.healthcard-section:nth-of-type(6) h3{color:#5a5276}
+.healthcard-table-wrap th{background:#eaf2f3;color:#3f6870}
+.healthcard-table-wrap td:last-child{font-weight:600;color:#446b4b}
+.healthcard-tools button[data-healthcard-action="download"]{border-color:#285c3d;background:linear-gradient(135deg,#285c3d,#39724a);box-shadow:0 5px 12px rgba(40,92,61,.18)}
+.healthcard-confidence-meter{max-width:330px;margin:10px 0 3px}
+.healthcard-tools button[data-healthcard-action="share"]{border-color:#d8e4e8;color:#3d6872}
+.healthcard-tools button[data-healthcard-action="share"]:hover{background:#f0f6f7;border-color:#a9c5cb}
+.healthcard-tools button[data-healthcard-action="print"]{border-color:#e5dfef;color:#5b5474}
+.healthcard-tools button[data-healthcard-action="print"]:hover{background:#f6f4fa;border-color:#c6bddc}
+.healthcard-tools button[data-healthcard-action="print"] span{font-size:15px}
+@media print{@page{size:A4;margin:13mm}body{background:#fff!important}.app-shell{max-width:none!important;min-height:0!important;padding:0!important;background:#fff!important}body *{visibility:hidden!important}.generated-healthcard,.generated-healthcard *{visibility:visible!important}.generated-healthcard{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;max-width:none!important;margin:0!important;overflow:visible!important;border:0!important;box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.generated-healthcard::before,.healthcard-tools,.healthcard-avatar-ring::before{display:none!important}.healthcard-section{break-inside:avoid;box-shadow:none!important}}
+.healthcard-status{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.healthcard-status-pin{position:relative;display:inline-block;width:10px;height:10px;flex:none;border:1px solid rgba(255,255,255,.9);border-radius:50% 50% 50% 2px;background:#73966c;box-shadow:0 0 0 2px rgba(74,119,70,.13);transform:rotate(-45deg)}
+.healthcard-status-pin::after{position:absolute;inset:2px;border-radius:50%;background:rgba(255,255,255,.88);content:""}
+.generated-healthcard[data-health-status="needs_attention"] .healthcard-status-pin{background:#ca6047;box-shadow:0 0 0 2px rgba(202,96,71,.16)}
+.generated-healthcard[data-health-status="retake_photo"] .healthcard-status-pin{background:#d19a39;box-shadow:0 0 0 2px rgba(209,154,57,.18)}
+.healthcard-sort-button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.healthcard-sort-button span{color:#73979c;font-size:13px;transition:color .15s ease,transform .2s ease}
+.healthcard-sort-button:hover{color:#285c3d}
+.healthcard-sort-button:hover span{color:#285c3d;transform:translateY(-1px)}
+.healthcard-table-wrap th[aria-sort="ascending"] .healthcard-sort-button span{transform:rotate(180deg);color:#285c3d}
+.healthcard-table-wrap th[aria-sort="descending"] .healthcard-sort-button span{color:#285c3d}
+.healthcard-table-wrap tbody tr{transition:background .18s ease,transform .18s ease}
+.healthcard-table-wrap tbody tr:hover{position:relative;background:#eff6f1;transform:translateX(2px)}
+.healthcard-table-wrap tbody tr.healthcard-row-sorted{animation:healthcard-row-in .24s ease both;animation-delay:calc(var(--sort-order,0)*18ms)}
+@keyframes healthcard-row-in{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.journal-view-more{display:block;min-width:150px;margin:0 auto 14px;padding:9px 14px;border:1px solid #d7e3d1;border-radius:8px;background:#f7faf4;color:#3c6845;font-size:10px;font-weight:700;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.journal-view-more:hover{transform:translateY(-1px);background:#eaf2e5;box-shadow:0 5px 13px rgba(34,75,43,.1)}
+.journal-view-more[hidden]{display:none!important}
+.journal-healthcard-button{display:inline-flex;align-items:center;gap:8px;margin-top:11px;padding:8px 10px;border:1px solid #cbdcc4;border-radius:7px;background:#f5f8f2;color:#315b3b;font-size:9px;font-weight:700;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.journal-healthcard-button:hover{transform:translateY(-1px);border-color:#91b184;background:#eaf2e5}
+.journal-healthcard-button span{font-size:12px}
+.healthcard-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:rgba(7,25,15,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:healthcard-modal-in .18s ease both}
+.healthcard-modal[hidden]{display:none!important}
+.healthcard-modal-panel{width:min(900px,100%);max-height:min(92vh,1000px);overflow:auto;padding:16px;border:1px solid rgba(255,255,255,.65);border-radius:17px;background:#f4f7f1;box-shadow:0 24px 90px rgba(0,0,0,.35);animation:healthcard-panel-in .22s cubic-bezier(.2,.75,.25,1) both}
+.healthcard-modal-heading{position:sticky;top:-16px;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:-16px -16px 12px;padding:13px 16px;border-bottom:1px solid #dce5d9;border-radius:17px 17px 0 0;background:rgba(248,250,246,.96);backdrop-filter:blur(12px)}
+.healthcard-modal-heading h2{margin:0;color:#294632;font:700 16px var(--serif)}
+.healthcard-modal-heading button{width:31px;height:31px;border:1px solid #dae3d7;border-radius:50%;background:white;color:#405944;font-size:19px;line-height:1}
+.healthcard-modal-panel .generated-healthcard{margin:0;box-shadow:0 6px 20px rgba(25,55,31,.08)}
+body.healthcard-modal-open{overflow:hidden}
+@keyframes healthcard-modal-in{from{opacity:0}to{opacity:1}}
+@keyframes healthcard-panel-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:540px){.healthcard-modal{padding:7px}.healthcard-modal-panel{max-height:96vh;padding:10px;border-radius:13px}.healthcard-modal-heading{top:-10px;margin:-10px -10px 8px;padding:10px;border-radius:13px 13px 0 0}.healthcard-table-wrap th,.healthcard-table-wrap td{padding:7px 6px}.journal-view-more{width:calc(100% - 24px)}}
+@media(prefers-reduced-motion:reduce){.healthcard-table-wrap tbody tr.healthcard-row-sorted,.healthcard-modal,.healthcard-modal-panel{animation:none}.healthcard-sort-button span,.journal-view-more,.journal-healthcard-button{transition:none}}
+.healthcard-message-loading{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:12px;margin:12px 0;padding:17px;border:1px solid #d5e4d2;border-radius:13px;background:linear-gradient(115deg,#f4f8f1,#fff);box-shadow:0 8px 24px rgba(19,54,29,.1);text-align:left;overflow:hidden}
+.healthcard-loading-spinner{position:relative;width:34px;height:34px;border:3px solid #dce9d8;border-top-color:#39734a;border-right-color:#78a765;border-radius:50%;animation:healthcard-loading-spin .9s linear infinite}
+.healthcard-loading-spinner::after{position:absolute;inset:7px;border-radius:50%;background:#d9e8d1;content:"";animation:healthcard-loading-pulse 1.5s ease-in-out infinite}
+.healthcard-loading-copy{min-width:0;display:grid;gap:4px}
+.healthcard-loading-copy .step-label{color:#63805f;font-size:8px;letter-spacing:1.2px}
+.healthcard-loading-copy strong{color:#294632;font-size:11px}
+.healthcard-loading-copy p{margin:0;color:#6c7b6d;font-size:9px;line-height:1.5}
+.healthcard-loading-skeleton{grid-column:1/-1;display:grid;gap:6px;padding-top:3px}
+.healthcard-loading-skeleton i{height:7px;border-radius:8px;background:linear-gradient(90deg,#e7eee3 20%,#f6f8f3 45%,#e7eee3 70%);background-size:220% 100%;animation:healthcard-skeleton-shimmer 1.45s ease-in-out infinite}
+.healthcard-loading-skeleton i:nth-child(2){width:87%;animation-delay:.12s}
+.healthcard-loading-skeleton i:nth-child(3){width:62%;animation-delay:.24s}
+@keyframes healthcard-loading-spin{to{transform:rotate(360deg)}}
+@keyframes healthcard-loading-pulse{0%,100%{transform:scale(.68);opacity:.55}50%{transform:scale(1);opacity:1}}
+@keyframes healthcard-skeleton-shimmer{to{background-position:-220% 0}}
+.generated-healthcard{border-color:#dce5dc;background:#fbfcfa}
+.healthcard-topline{align-items:center;padding:5px 0 15px;border-bottom:1px solid #d9e4dd}
+.healthcard-identity .step-label{color:#32624a;letter-spacing:1.6px}
+.healthcard-section:first-of-type{background:linear-gradient(115deg,#edf6ee,#f4f8f7);border-color:#d7e7dc;border-left-color:#39734a}
+.healthcard-section:first-of-type>p:first-of-type strong{color:#22563a}
+.healthcard-section:nth-of-type(2){background:#f0f7f8;border-color:#d8e8eb;border-left-color:#5793a3}
+.healthcard-section:nth-of-type(2) h3{color:#315f6d}
+.healthcard-section:nth-of-type(3){background:#fff6f2;border-color:#f1ded8;border-left-color:#d5634d}
+.healthcard-section:nth-of-type(3) h3{color:#804638}
+.healthcard-section:nth-of-type(3) li{border-color:#f0ded6;border-left-color:#ce6b54;background:#fffdfb}
+.healthcard-section:nth-of-type(4){background:#f2f7ef;border-color:#dce8d6;border-left-color:#4c8552}
+.healthcard-section:nth-of-type(4) h3{color:#2f5c3a}
+.healthcard-section:nth-of-type(4) h4{border-color:#dce8d6;background:#eaf2e7;color:#3b6842}
+.healthcard-section:nth-of-type(4) ul{list-style:none;padding-left:0}
+.healthcard-section:nth-of-type(4) li{position:relative;padding:8px 10px 8px 27px;border:1px solid #e4ece0;border-radius:7px;background:rgba(255,255,255,.72)}
+.healthcard-section:nth-of-type(4) li::before{position:absolute;left:10px;top:8px;color:#518456;font-weight:800;content:"✓"}
+.healthcard-section:nth-of-type(5){background:#f0f6f8;border-color:#d9e7eb;border-left-color:#5b91a0}
+.healthcard-section:nth-of-type(6){background:#f7f8f5;border-color:#e4e9e2}
+.healthcard-table-wrap{border-color:#d8e6e8;background:#fff}
+.healthcard-table-wrap th{background:#eaf3f4;color:#376c74}
+.healthcard-table-wrap tbody tr:nth-child(even){background:#f8fbfa}
+.healthcard-table-wrap tbody tr:hover{background:#eaf4f2}
+.healthcard-sort-button:hover{color:#27626a}
+.healthcard-sort-button:hover span,.healthcard-table-wrap th[aria-sort] .healthcard-sort-button span{color:#367b83}
+.healthcard-tools button[data-healthcard-action="download"]{background:linear-gradient(135deg,#285f40,#397b51);border-color:#285f40}
+@media(max-width:540px){.healthcard-message-loading{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:13px}.healthcard-loading-spinner{width:29px;height:29px}.healthcard-loading-spinner::after{inset:6px}.healthcard-loading-copy strong{font-size:10px}.healthcard-loading-copy p{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.healthcard-loading-spinner,.healthcard-loading-spinner::after,.healthcard-loading-skeleton i{animation:none}}
+.generated-healthcard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px 14px;padding:25px;border:1px solid #d7e0e8;border-radius:15px;background:#f8fafc;box-shadow:0 16px 38px rgba(17,48,75,.14)}
+.generated-healthcard::before{display:none}
+.healthcard-topline{order:0;grid-column:1/-1;margin:-25px -25px 0;padding:19px 25px 16px;border:0;border-bottom:3px solid #4ac3d0;border-radius:14px 14px 0 0;background:linear-gradient(112deg,#173d83 0%,#236fae 52%,#20a6bd 100%);color:#fff;overflow:hidden;position:relative}
+.healthcard-topline::after{position:absolute;right:4%;top:-55px;width:42%;height:120px;border-radius:50%;background:rgba(255,255,255,.1);content:"";pointer-events:none}
+.healthcard-identity,.healthcard-status{position:relative;z-index:1}
+.healthcard-identity .step-label{color:#e7f6fc;font-size:9px;letter-spacing:1.7px}
+.healthcard-date{color:rgba(255,255,255,.82);font-size:10px}
+.healthcard-avatar-ring{width:54px;height:54px}
+.healthcard-avatar-ring::before{background:conic-gradient(from 0deg,#fff 0deg,#8de3e4 110deg,#d8f0ff 210deg,#fff 360deg)}
+.healthcard-avatar{width:46px;height:46px;border-color:#eaf6ff}
+.healthcard-status{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.generated-healthcard[data-health-status="needs_attention"] .healthcard-status,.generated-healthcard[data-health-status="retake_photo"] .healthcard-status{background:rgba(255,255,255,.16);color:#fff}
+.healthcard-status-pin{border-color:#fff}
+.generated-healthcard[data-health-status="needs_attention"] .healthcard-status-pin{background:#ef665e}
+.generated-healthcard[data-health-status="retake_photo"] .healthcard-status-pin{background:#ffc650}
+.generated-healthcard[data-health-status="looks_healthy"] .healthcard-status-pin{background:#72d18b}
+.healthcard-section{border-radius:9px;border-color:#dfe7ed;background:#fff}
+.healthcard-section:first-of-type{order:2;grid-column:1/-1;position:relative;padding:17px 20px;background:linear-gradient(115deg,#f1f8fc,#fff);border:1px solid #d7e7ef;border-left:4px solid #2673a8}
+.healthcard-section:first-of-type h3{color:#24577d}
+.healthcard-section:first-of-type>p:first-of-type strong{color:#183f70;font-size:19px}
+.healthcard-section:first-of-type>p:first-of-type{color:#3f5669;font-size:11px}
+.healthcard-confidence-meter{max-width:360px;margin-top:11px}
+.healthcard-section:nth-of-type(3){order:3;grid-column:1/-1;padding:14px 16px;border:1px solid #d9e5ed;background:#f4f8fb;box-shadow:none}
+.healthcard-section:nth-of-type(3) h3{color:#284c70}
+.healthcard-section:nth-of-type(3) ul{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.healthcard-section:nth-of-type(3) li{min-height:64px;padding:10px 11px;border:1px solid #e2eaf1;border-top:3px solid #d45f58;border-radius:7px;background:#fff;color:#4d5c6b;font-size:10px;line-height:1.5;list-style:none}
+.healthcard-section:nth-of-type(3) li strong{display:block;margin-bottom:3px;color:#8d3d3a;font-size:10px}
+.healthcard-section:nth-of-type(2){order:4;grid-column:1;background:#f1f8fa;border-color:#d8e8ed;border-left:3px solid #378fa0}
+.healthcard-section:nth-of-type(2) h3{color:#286675}
+.healthcard-section:nth-of-type(4){order:5;grid-column:2;background:#f4f5fc;border-color:#dfe2f1;border-left:3px solid #647bb5}
+.healthcard-section:nth-of-type(4) h3{color:#3d5288}
+.healthcard-section:nth-of-type(4) h4{margin:11px 0 6px;padding:7px 9px;border:1px solid #e1e5f2;border-radius:6px;background:#eaf0fb;color:#3d5682;font-size:9px}
+.healthcard-section:nth-of-type(4) ul{gap:6px;padding-left:0;list-style:none}
+.healthcard-section:nth-of-type(4) li{padding:7px 9px;border:1px solid #e4e8f3;border-radius:6px;background:#fff;font-size:10px}
+.healthcard-section:nth-of-type(4) li::before{content:"•";left:10px;top:6px;color:#627bb5}
+.healthcard-section:nth-of-type(5){order:6;grid-column:1;background:#f1f8f3;border-color:#dceade;border-left:3px solid #4c9665}
+.healthcard-section:nth-of-type(5) h3{color:#356b4a}
+.healthcard-section:nth-of-type(6){order:7;grid-column:2;background:#f7f8fb;border-color:#e3e7ed}
+.healthcard-section:nth-of-type(6) h3{color:#43566d}
+.healthcard-tools{order:1;grid-column:1/-1;justify-content:flex-end;margin:0;padding:0 0 2px}
+.healthcard-tools button{border-color:#d6e1ea;background:#fff;color:#375777}
+.healthcard-tools button[data-healthcard-action="download"]{border-color:#246c9e;background:linear-gradient(135deg,#245c9c,#1594ae);box-shadow:0 4px 10px rgba(35,99,151,.2)}
+.healthcard-tools button[data-healthcard-action="download"]:hover{background:linear-gradient(135deg,#194c85,#0c819b)}
+.healthcard-tools button[data-healthcard-action="share"]{color:#357080;border-color:#cfe3e7}
+.healthcard-tools button[data-healthcard-action="print"]{color:#59638b;border-color:#dcdff0}
+.healthcard-warning{order:8}
+.healthcard-table-wrap{border-color:#d9e7ec;background:#fff}
+.healthcard-table-wrap th{background:#e8f2f5;color:#356779}
+.healthcard-table-wrap td{color:#435668}
+.healthcard-table-wrap tbody tr:nth-child(even){background:#f7fafb}
+.healthcard-table-wrap tbody tr:hover{background:#e9f4f5}
+.healthcard-sort-button:hover,.healthcard-sort-button:hover span{color:#287589}
+@media(max-width:650px){.generated-healthcard{grid-template-columns:minmax(0,1fr);gap:9px;padding:17px 12px 13px}.healthcard-topline{grid-column:1;margin:-17px -12px 0;padding:15px 13px 13px}.healthcard-topline::after{width:50%;right:-5%}.healthcard-section:first-of-type,.healthcard-section:nth-of-type(2),.healthcard-section:nth-of-type(3),.healthcard-section:nth-of-type(4),.healthcard-section:nth-of-type(5),.healthcard-section:nth-of-type(6),.healthcard-tools,.healthcard-warning{grid-column:1}.healthcard-section:nth-of-type(3) ul{grid-template-columns:1fr}.healthcard-tools{justify-content:stretch}.healthcard-tools button{flex:1}.healthcard-section:nth-of-type(2),.healthcard-section:nth-of-type(4),.healthcard-section:nth-of-type(5),.healthcard-section:nth-of-type(6){padding:12px}}
+.generated-healthcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px 13px;padding:30px 25px 24px;border-radius:16px;background:#fbfcf9;box-shadow:0 12px 34px rgba(2,17,9,.16)}
+.healthcard-topline,.healthcard-tools,.healthcard-warning{grid-column:1/-1}
+.healthcard-topline{padding:2px 0 15px;border-bottom:1px solid #dfe7dd}
+.healthcard-section{margin:0;padding:16px;border:1px solid #e2e9df;border-radius:10px;box-shadow:none}
+.healthcard-section:first-of-type,.healthcard-section:nth-of-type(4),.healthcard-section:nth-of-type(5),.healthcard-section:nth-of-type(6){grid-column:1/-1}
+.healthcard-section:nth-of-type(2),.healthcard-section:nth-of-type(3){align-self:stretch}
+.healthcard-section:first-of-type{padding:18px 20px;background:linear-gradient(110deg,#edf5e9,#f7faf4);border:1px solid #d5e4d1;border-left:4px solid #4e8051}
+.healthcard-section:first-of-type>p:first-of-type{margin:4px 0 9px}
+.healthcard-section:first-of-type>p:first-of-type strong{margin-right:7px}
+.healthcard-section:nth-of-type(2){background:#f1f7f8;border-color:#dce9eb;border-left:3px solid #6596a1}
+.healthcard-section:nth-of-type(3){background:#fff8ef;border-color:#f0e4d7;border-left:3px solid #cb8a50}
+.healthcard-section:nth-of-type(4){background:#f4f8f1;border-color:#e0e9db;border-left:3px solid #6c925f}
+.healthcard-section:nth-of-type(5){background:#f1f6f7;border-color:#dce7ea}
+.healthcard-section:nth-of-type(6){background:#f8f8f5;border-color:#e6e8e1}
+.healthcard-section h3{padding-bottom:8px;border-bottom:1px solid rgba(67,94,70,.12);font:700 14px/1.3 var(--serif)}
+.healthcard-section h4{font-size:10px;letter-spacing:.35px;text-transform:uppercase}
+.healthcard-section p,.healthcard-section li{font-size:10px;line-height:1.65}
+.healthcard-table-wrap th,.healthcard-table-wrap td{padding:8px 9px}
+.healthcard-tools{margin:0;padding:1px 0 3px;align-items:center}
+.healthcard-tool-status{font-variant-numeric:tabular-nums}
+@media(max-width:650px){.generated-healthcard{grid-template-columns:minmax(0,1fr);gap:9px;padding:25px 14px 15px}.healthcard-section:first-of-type,.healthcard-section:nth-of-type(2),.healthcard-section:nth-of-type(3),.healthcard-section:nth-of-type(4),.healthcard-section:nth-of-type(5),.healthcard-section:nth-of-type(6),.healthcard-topline,.healthcard-tools,.healthcard-warning{grid-column:1}.healthcard-section{padding:13px}.healthcard-section:first-of-type{padding:15px}.healthcard-topline{gap:8px}.healthcard-status{max-width:40%}}
+.generated-healthcard{background:#fff!important;border-color:#dbe3e9;box-shadow:0 18px 44px rgba(10,43,72,.17)}
+.healthcard-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;padding:15px 23px;margin:-25px -25px 0;border-radius:14px 14px 0 0}
+.healthcard-identity{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.healthcard-identity>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;min-width:0;min-height:54px}
+.healthcard-identity .step-label{display:block;line-height:1.35}
+.healthcard-date{margin:0;line-height:1.4}
+.healthcard-avatar-ring{width:56px;height:56px;flex:0 0 56px}
+.healthcard-avatar{width:48px;height:48px;display:block;object-fit:cover}
+.healthcard-status{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:34px;max-width:220px;padding:7px 12px;white-space:nowrap;line-height:1.2}
+.healthcard-section{background:#fff}
+.healthcard-section h3{font-size:17px;line-height:1.35}
+.healthcard-section h4{font-size:12px}
+.healthcard-section p,.healthcard-section li{font-size:12px;line-height:1.7}
+.healthcard-section:first-of-type>p:first-of-type{font-size:13px}
+.healthcard-section:first-of-type>p:first-of-type strong{font-size:21px}
+.healthcard-table-wrap table{font-size:11px}
+.healthcard-table-wrap th,.healthcard-table-wrap td{padding:10px 11px}
+.healthcard-table-wrap th{font-size:10px}
+.healthcard-tools button{min-height:37px;font-size:10px}
+.healthcard-visual-summary{order:3;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.healthcard-summary-metric{position:relative;min-width:0;min-height:74px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:11px 13px;border:1px solid #dfe7ed;border-radius:9px;background:#fff;box-shadow:0 4px 12px rgba(22,52,74,.05);overflow:hidden}
+.healthcard-summary-metric::before{position:absolute;inset:0 auto 0 0;width:3px;background:#367da7;content:""}
+.healthcard-summary-score{background:#f0f7fb;border-color:#d7e8f0}.healthcard-summary-score::before{background:#1b88a9}
+.healthcard-summary-concerns{background:#fff5f2;border-color:#f0dfd9}.healthcard-summary-concerns::before{background:#d35f52}
+.healthcard-summary-soil{background:#f1f8f8;border-color:#dbe9e9}.healthcard-summary-soil::before{background:#478f98}
+.healthcard-summary-sources{background:#f5f5fb;border-color:#e3e3ef}.healthcard-summary-sources::before{background:#747eb0}
+.healthcard-summary-metric small{color:#607283;font-size:9px;font-weight:700;letter-spacing:.65px;line-height:1.25}
+.healthcard-summary-metric strong{color:#234a69;font:700 22px/1 var(--serif);font-variant-numeric:tabular-nums}
+.healthcard-section:first-of-type{order:2;grid-column:1/-1}
+.healthcard-section:nth-of-type(3){order:4;grid-column:1/-1}
+.healthcard-section:nth-of-type(2){order:5;grid-column:1}
+.healthcard-section:nth-of-type(4){order:6;grid-column:2}
+.healthcard-section:nth-of-type(5){order:7;grid-column:1}
+.healthcard-section:nth-of-type(6){order:8;grid-column:2}
+.healthcard-tools{order:1;grid-column:1/-1}
+.healthcard-warning{order:9;grid-column:1/-1}
+.site-footer{position:relative;z-index:2;width:min(900px,calc(100% - 36px));display:flex;align-items:center;justify-content:space-between;gap:22px;margin:28px auto 18px;padding:16px 20px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(7,29,18,.78);color:#edf4eb;box-shadow:0 14px 36px rgba(2,17,9,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.site-footer-brand{display:inline-flex;align-items:center;gap:8px;color:#fff;font:700 15px var(--serif)}
+.site-footer-brand .brand-mark-svg{width:25px;height:25px}
+.site-footer-branding p{margin:5px 0 0;color:rgba(237,244,235,.72);font-size:9px}
+.site-footer-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px 15px}
+.site-footer-links a{color:rgba(245,249,242,.88);font-size:10px;transition:color .16s ease}
+.site-footer-links a:hover{color:#d6e8a6}
+.auth-shell:has(.site-footer){display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:14px}
+.auth-shell:has(.site-footer)>.auth-layout{margin:auto}
+.auth-shell .site-footer{width:min(900px,100%);margin:12px auto 0}
+.auth-shell .site-footer-links{display:none}
+@media(max-width:650px){.generated-healthcard{padding:17px 12px 13px}.healthcard-topline{min-height:74px;margin:-17px -12px 0;padding:12px 13px;gap:9px}.healthcard-identity{gap:10px}.healthcard-identity>div{min-height:46px}.healthcard-avatar-ring{width:48px;height:48px;flex-basis:48px}.healthcard-avatar{width:40px;height:40px}.healthcard-status{max-width:150px;padding:7px 9px;font-size:9px}.healthcard-section h3{font-size:15px}.healthcard-section h4{font-size:11px}.healthcard-section p,.healthcard-section li{font-size:11px}.healthcard-section:first-of-type>p:first-of-type strong{font-size:18px}.healthcard-section:nth-of-type(2),.healthcard-section:nth-of-type(4),.healthcard-section:nth-of-type(5),.healthcard-section:nth-of-type(6){grid-column:1}.healthcard-visual-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.healthcard-summary-metric{min-height:64px;padding:9px 11px}.healthcard-summary-metric strong{font-size:20px}.healthcard-tools{flex-wrap:wrap}.healthcard-tools button{min-width:calc(50% - 4px);flex:1}.site-footer{align-items:flex-start;flex-direction:column;gap:13px;margin:20px auto 14px;padding:14px 15px}.site-footer-links{justify-content:flex-start;gap:10px 16px}.auth-shell .site-footer{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.site-footer-links a{transition:none}}
+.app-shell{display:flex;flex-direction:column;padding-bottom:0}
+.app-shell>.page-content{flex:1 0 auto}
+.site-footer{left:50%;width:100vw;max-width:none;min-height:164px;margin:auto 0 0;padding:25px max(24px,calc((100vw - 1000px)/2)) 102px;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;transform:translateX(-50%);background:linear-gradient(115deg,rgba(5,25,16,.96),rgba(13,54,34,.95));box-shadow:0 -12px 36px rgba(2,17,9,.18)}
+.site-footer-branding,.site-footer-links{max-width:1000px}
+.site-footer-branding p{font-size:10px}
+.site-footer-links a{font-size:11px}
+.healthcard-identity .step-label{color:#fff!important;font-size:10px;letter-spacing:1.8px}
+.healthcard-identity{align-items:center}
+.healthcard-identity>div{align-self:center}
+.healthcard-date{color:rgba(255,255,255,.9);font-size:11px}
+.healthcard-avatar-ring{align-self:center}
+.healthcard-status{align-self:center}
+.generated-healthcard{background:#fff!important}
+.healthcard-section:nth-of-type(6){order:8;grid-column:1/-1;align-self:stretch}
+.healthcard-section:nth-of-type(5){order:7;grid-column:1}
+.healthcard-sources-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;padding:0!important;list-style:none}
+.healthcard-sources-list li{min-width:0;height:100%;margin:0!important;padding:11px 12px!important;border:1px solid #dfe7ed!important;border-radius:8px;background:#fff;overflow-wrap:anywhere}
+.healthcard-sources-list li>strong{color:#294e70}
+.healthcard-sources-list li p{margin:8px 0;padding:9px 10px;border-radius:6px;background:#f1f5f8;color:#5b6d7b;font-size:11px;line-height:1.6}
+.healthcard-sources-list li>a:last-child{display:inline-block;margin-top:5px}
+.healthcard-photo-panel{margin:13px 0 2px;overflow:hidden;border:1px solid #d8e4ea;border-radius:10px;background:#f2f6f8}
+.healthcard-photo-panel img{display:block;width:100%;max-height:230px;aspect-ratio:16/6;object-fit:cover;object-position:center 48%}
+.healthcard-photo-panel figcaption{padding:7px 10px;color:#5d7280;font-size:10px;font-weight:600;letter-spacing:.2px}
+.healthcard-summary-metric{background:#fff}
+@media(max-width:650px){.site-footer{min-height:180px;padding:22px 18px 94px}.site-footer-links{gap:10px 18px}.healthcard-sources-list{grid-template-columns:1fr}.healthcard-photo-panel img{max-height:180px;aspect-ratio:16/8}.healthcard-section:nth-of-type(6){grid-column:1}}
+
+/* Keep healthcard bullets and wrapped lines aligned consistently. */
+.healthcard-section ul:not(.healthcard-sources-list),
+.healthcard-warning ul{display:grid;gap:7px;margin:8px 0;padding:0;list-style:none}
+.healthcard-section ul:not(.healthcard-sources-list) li,
+.healthcard-warning ul li{position:relative;min-width:0;margin:0;padding:0 0 0 20px;list-style:none;line-height:1.65}
+.healthcard-section ul:not(.healthcard-sources-list) li::before,
+.healthcard-warning ul li::before{position:absolute;top:.68em;left:5px;width:6px;height:6px;border-radius:50%;background:#6f9865;content:""}
+.healthcard-section:nth-of-type(3) ul li{padding:9px 11px 9px 29px;list-style:none}
+.healthcard-section:nth-of-type(3) ul li::before{top:16px;left:11px;background:#d5a24a}
+.healthcard-warning ul li{padding-left:20px}
+
+.journal-toolbar{display:flex;align-items:center;gap:9px}
+.journal-search{position:relative;display:flex;align-items:center;gap:8px;min-width:150px;flex:1;height:36px;padding:0 10px;border:1px solid rgba(255,255,255,.9);border-radius:9px;background:rgba(250,252,247,.94);box-shadow:0 5px 14px rgba(2,17,9,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.journal-search:focus-within{border-color:#9bb894;box-shadow:0 0 0 3px rgba(134,170,125,.16),0 5px 14px rgba(2,17,9,.12)}
+.journal-search-symbol{color:#557657;font-size:20px;line-height:1}
+.journal-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#344b39;font-size:10px}
+.journal-search input::placeholder{color:#879487}
+.journal-search button{width:22px;height:22px;border:0;border-radius:50%;background:#e9f0e5;color:#456b49;font-size:16px;line-height:1}
+.journal-search button[hidden]{display:none}
+.journal-toolbar-actions{display:flex;align-items:center;gap:7px}
+.journal-sort{position:relative;display:flex;align-items:center;height:34px;padding:0 28px 0 10px;border:1px solid rgba(255,255,255,.88);border-radius:8px;background:rgba(250,252,247,.93);color:#526653;font-size:9px;box-shadow:0 4px 12px rgba(2,17,9,.1)}
+.journal-sort select{position:absolute;inset:0;width:100%;height:100%;appearance:none;border:0;opacity:0;cursor:pointer}
+.journal-sort>.journal-symbol{position:absolute;right:8px;width:13px;height:13px;pointer-events:none}
+.journal-view-more{display:flex;align-items:center;justify-content:center;gap:8px}
+.view-more-arrow{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:view-more-bob 1.15s ease-in-out infinite}
+@keyframes view-more-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:540px){.journal-toolbar{align-items:stretch;flex-direction:column}.journal-search{flex:auto;width:100%}.journal-toolbar-actions{justify-content:space-between}.journal-toolbar-actions .filter-select{flex:1;justify-content:space-between}.journal-sort{flex:0 0 auto}.journal-toolbar-actions .icon-button{width:36px;height:34px}}
+@media(prefers-reduced-motion:reduce){.view-more-arrow{animation:none}}
+
+.journal-activity{margin-top:13px;padding:16px 18px;border-color:rgba(255,255,255,.88);background:rgba(248,251,245,.96);box-shadow:0 14px 38px rgba(2,17,9,.27),inset 0 1px rgba(255,255,255,.98);animation:journal-rise .56s .07s cubic-bezier(.2,.75,.25,1) both}
+.journal-activity-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.journal-activity-heading h2{margin:4px 0 0;color:#294431;font:700 16px var(--serif)}
+.journal-activity-count{color:#637764;font-size:9px;font-weight:600}
+.journal-activity-months,.journal-activity-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(7,11px);grid-auto-flow:column;gap:4px;max-width:100%}
+.journal-activity-months{height:15px;grid-template-rows:1fr;margin-left:31px;color:#7d897c;font-size:8px}
+.journal-activity-months span{white-space:nowrap}
+.journal-activity-body{display:flex;align-items:start;gap:7px}
+.journal-activity-weekdays{width:24px;flex:0 0 24px;display:grid;grid-template-rows:repeat(7,11px);gap:4px;color:#829082;font-size:7px;line-height:11px}
+.journal-activity-weekdays span{text-align:right}
+.journal-activity-grid{flex:1}
+.journal-activity-day{width:100%;height:11px;min-width:0;padding:0;border:1px solid rgba(77,120,75,.12);border-radius:3px;background:#edf1e9;transition:transform .16s ease,box-shadow .16s ease,background-color .2s ease}
+.journal-activity-day:not(:disabled):hover{z-index:1;transform:scale(1.35);box-shadow:0 2px 7px rgba(23,58,33,.22)}
+.journal-activity-day:focus-visible{outline:2px solid #315f3d;outline-offset:2px}
+.journal-activity-day:disabled{border-color:transparent;background:transparent;cursor:default}
+.journal-activity-day.activity-level-1{border-color:#bfd6b7;background:#cfe2c6}
+.journal-activity-day.activity-level-2{border-color:#78a56e;background:#91bd83}
+.journal-activity-day.activity-level-3{border-color:#37734b;background:#397b4d}
+.journal-activity-day.is-selected{outline:2px solid #234d32;outline-offset:2px}
+.journal-activity-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:#778477;font-size:8px}
+.journal-activity-legend{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.journal-activity-legend i{width:10px;height:10px;border:1px solid rgba(77,120,75,.12);border-radius:3px;background:#edf1e9}
+.journal-activity-legend i.activity-level-1{background:#cfe2c6}.journal-activity-legend i.activity-level-2{background:#91bd83}.journal-activity-legend i.activity-level-3{background:#397b4d}
+.journal-activity-clear{padding:4px 7px;border:1px solid #d6e2d1;border-radius:6px;background:#fff;color:#3b6845;font-size:8px;font-weight:600}
+.journal-activity-clear[hidden]{display:none}
+@media(max-width:540px){.journal-activity{padding:14px 12px}.journal-activity-months,.journal-activity-grid{grid-template-rows:repeat(7,9px);gap:3px}.journal-activity-weekdays{grid-template-rows:repeat(7,9px);gap:3px;line-height:9px}.journal-activity-day{height:9px;border-radius:2px}.journal-activity-footer{flex-wrap:wrap}.journal-activity-status{flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){.journal-activity{animation:none}.journal-activity-day{transition:none}}
+
+.journal-activity{position:relative;isolation:isolate;margin-top:16px;padding:19px 21px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:linear-gradient(135deg,rgba(250,253,247,.98),rgba(233,242,227,.96));box-shadow:0 20px 52px rgba(2,17,9,.32),inset 0 1px rgba(255,255,255,.98);overflow:hidden;animation:activity-card-arrive .7s cubic-bezier(.18,.76,.24,1) both}
+.journal-activity::before{position:absolute;z-index:-1;top:-70px;right:-45px;width:210px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(169,202,145,.25),transparent 70%);content:"";pointer-events:none}
+.journal-activity-heading{position:relative;margin-bottom:15px}
+.journal-activity-heading h2{font-size:18px;letter-spacing:-.3px}
+.journal-activity-count{padding:7px 10px;border:1px solid rgba(86,125,78,.16);border-radius:999px;background:rgba(255,255,255,.72);color:#46674a;box-shadow:0 5px 15px rgba(36,77,39,.06)}
+.journal-activity-months,.journal-activity-grid{grid-template-rows:repeat(7,13px);gap:5px}
+.journal-activity-months{height:17px;margin-left:38px;font-size:9px;font-weight:600}
+.journal-activity-body{gap:9px;padding:12px 13px;border:1px solid rgba(206,222,198,.7);border-radius:12px;background:linear-gradient(120deg,rgba(255,255,255,.68),rgba(243,248,239,.9));box-shadow:inset 0 1px 4px rgba(31,62,35,.035)}
+.journal-activity-weekdays{width:29px;flex-basis:29px;grid-template-rows:repeat(7,13px);gap:5px;color:#748775;font-size:8px;line-height:13px}
+.journal-activity-day{height:13px;border:1px solid rgba(52,99,58,.12);border-radius:4px;box-shadow:0 1px 2px rgba(36,70,39,.04);animation:activity-cell-reveal .45s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--day-index,0)*6ms)}
+.journal-activity-day:not(:disabled):hover{transform:translateY(-2px) scale(1.25);box-shadow:0 5px 12px rgba(23,58,33,.24)}
+.journal-activity-day.activity-level-1{border-color:#bdd8b2;background:linear-gradient(145deg,#d9edce,#bfdbb4)}
+.journal-activity-day.activity-level-2{border-color:#79aa70;background:linear-gradient(145deg,#a9d294,#78ae70)}
+.journal-activity-day.activity-level-3{border-color:#36764b;background:linear-gradient(145deg,#5a9d63,#2f7047);box-shadow:inset 0 1px rgba(255,255,255,.22),0 2px 5px rgba(25,76,42,.13)}
+.journal-activity-day.is-selected{outline:2px solid #204d31;outline-offset:2px;transform:scale(1.12);box-shadow:0 0 0 4px rgba(62,122,69,.15)}
+.journal-activity-footer{margin-top:13px;color:#687b69;font-size:9px}
+.journal-activity-legend i{width:12px;height:12px;border-radius:4px;box-shadow:0 1px 3px rgba(26,62,33,.1)}
+.journal-activity-clear{padding:6px 10px;border-color:#cbdcc4;border-radius:999px;background:#fff;box-shadow:0 4px 12px rgba(34,75,43,.09);transition:transform .18s ease,box-shadow .18s ease}
+.journal-activity-clear:hover{transform:translateY(-1px);box-shadow:0 7px 15px rgba(34,75,43,.15)}
+@keyframes activity-card-arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes activity-cell-reveal{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@media(max-width:540px){.journal-activity{padding:15px 12px;border-radius:15px}.journal-activity-heading h2{font-size:16px}.journal-activity-months,.journal-activity-grid{grid-template-rows:repeat(7,10px);gap:3px}.journal-activity-weekdays{grid-template-rows:repeat(7,10px);gap:3px;line-height:10px}.journal-activity-body{gap:6px;padding:10px 8px}.journal-activity-day{height:10px;border-radius:3px;animation-delay:calc(var(--day-index,0)*3ms)}.journal-activity-footer{gap:8px}.journal-activity-legend{gap:3px}}
+@media(prefers-reduced-motion:reduce){.journal-activity{animation:none}.journal-activity-day{animation:none;transition:none}.journal-activity-clear{transition:none}}
+
+@media(hover:hover) and (pointer:fine){
+  #app>.bottom-nav.nav-dock{display:grid!important;grid-template-columns:minmax(0,1fr)!important;place-items:center;width:58px!important;height:58px!important;padding:0!important;border-radius:50%!important;overflow:hidden;transition:width .38s cubic-bezier(.2,.8,.2,1),height .3s ease,border-radius .3s ease,box-shadow .25s ease}
+  #app>.bottom-nav.nav-dock .nav-item{display:none!important;visibility:hidden;opacity:0;transform:translateY(5px);transition:opacity .18s ease,transform .24s ease}
+  #app>.bottom-nav.nav-dock .nav-indicator{display:none!important;opacity:0}
+  #app>.bottom-nav.nav-dock .nav-collapse-toggle{display:grid!important;grid-column:1/-1;place-self:center;width:46px;height:46px;padding:0;border:1px solid rgba(222,244,207,.18);border-radius:50%;background:rgba(225,243,211,.12);color:#e7f4d8;place-items:center;cursor:pointer;transition:background .2s ease,transform .2s ease}
+  #app>.bottom-nav.nav-dock .nav-collapse-toggle:hover{background:rgba(225,243,211,.22);transform:scale(1.05)}
+  #app>.bottom-nav.nav-dock .nav-collapse-toggle svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #app>.bottom-nav.nav-dock:is(:hover,:focus-within,.is-expanded){grid-template-columns:repeat(4,minmax(0,1fr))!important;place-items:stretch;width:min(430px,calc(100vw - 28px))!important;height:68px!important;padding:7px 10px 8px!important;border-radius:23px!important;overflow:visible}
+  #app>.bottom-nav.nav-dock:is(:hover,:focus-within,.is-expanded) .nav-collapse-toggle{display:none!important}
+  #app>.bottom-nav.nav-dock:is(:hover,:focus-within,.is-expanded) .nav-item{display:flex!important;visibility:visible;opacity:1;transform:translateY(0)}
+  #app>.bottom-nav.nav-dock:is(:hover,:focus-within,.is-expanded) .nav-indicator{display:block!important;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){#app>.bottom-nav.nav-dock,#app>.bottom-nav.nav-dock .nav-item,#app>.bottom-nav.nav-dock .nav-collapse-toggle{transition:none!important}}
+@media(min-width:1100px){
+  .page-content:has(.journal-summary)>.journal-summary{grid-column:1;grid-row:2}
+  .page-content:has(.journal-summary)>.insights-section{grid-column:2;grid-row:2;margin:0}
+  .page-content:has(.journal-summary)>.journal-toolbar{grid-column:1;grid-row:3}
+  .page-content:has(.journal-summary)>.journal-list{grid-column:1;grid-row:4}
+  .page-content:has(.journal-summary)>.journal-activity{grid-column:2;grid-row:3;align-self:start;margin-top:0}
+  .page-content:has(.journal-summary)>.journal-assistant-cta{grid-column:1/-1;grid-row:5}
+}
+.journal-activity{border:1px solid rgba(255,255,255,.78);border-top:2px solid rgba(90,151,82,.62);background:linear-gradient(135deg,rgba(250,253,247,.88),rgba(230,242,225,.78));backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 20px 52px rgba(2,17,9,.28),inset 0 1px rgba(255,255,255,.86)}
+.journal-activity::after{position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(103,168,91,.95) 28%,rgba(203,235,172,.95) 52%,rgba(103,168,91,.85) 76%,transparent);box-shadow:0 0 13px rgba(118,183,97,.52);content:"";pointer-events:none}
+.healthcard-topline{border-bottom:3px solid #b9d98b;background:linear-gradient(112deg,#143c29 0%,#24613c 54%,#43834b 100%)}
+.healthcard-avatar-ring::before{background:conic-gradient(from 0deg,#fff 0deg,#bfe8a4 110deg,#e1f2c8 210deg,#fff 360deg)}
+.healthcard-avatar{border-color:#eff8e6}
+.healthcard-topline{border-bottom-color:#8dd3cf;background:linear-gradient(112deg,#174552 0%,#1c7180 55%,#329b9d 100%)}
+.healthcard-avatar-ring::before{background:conic-gradient(from 0deg,#fff 0deg,#a5e1dc 110deg,#d7f2eb 210deg,#fff 360deg)}
+.healthcard-avatar{border-color:#e8f7f4}
+@media(min-width:760px){
+  .page-content:has(.journal-summary){display:block}
+  .journal-main-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start;gap:22px}
+  .journal-record-column,.journal-insight-column{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:13px;min-width:0}
+  .journal-summary.card{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:center;gap:12px;min-height:94px;height:auto;padding:15px 18px;align-self:start}
+  .journal-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+  .journal-search{width:100%;min-width:0}
+  .journal-toolbar-actions{display:flex;justify-content:flex-start;gap:7px}
+  .journal-toolbar-actions .filter-select{flex:1;min-width:0;justify-content:space-between}
+  .journal-list.card{width:100%;min-width:0;min-height:300px;align-self:start}
+  .journal-insights,.journal-activity{width:100%;min-width:0;margin:0}
+  .journal-assistant-cta{margin-top:22px}
+}
+@media(max-width:759px){.journal-main-grid,.journal-record-column,.journal-insight-column{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}.journal-main-grid{margin-top:0}.journal-assistant-cta{margin-top:20px}}

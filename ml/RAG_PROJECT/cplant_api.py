@@ -1,4 +1,4 @@
-"""Private HTTP bridge from C-PLANT's Express API to the healthcard builder."""
+"""Private HTTP bridge from CO-PLANT's Express API to the healthcard builder."""
 from __future__ import annotations
 
 import hmac
@@ -11,10 +11,10 @@ from RAG_PROJECT.healthcard import HealthcardBuilder, HealthcardInput
 from RAG_PROJECT.pipeline import RAGPipeline
 
 app = Flask(__name__)
-print("Loading C-PLANT RAG index and local embedder…")
+print("Loading CO-PLANT RAG index and local embedder…")
 rag = RAGPipeline()
 builder = HealthcardBuilder(rag)
-print("C-PLANT RAG service is ready.")
+print("CO-PLANT RAG service is ready.")
 
 
 @app.get("/health")

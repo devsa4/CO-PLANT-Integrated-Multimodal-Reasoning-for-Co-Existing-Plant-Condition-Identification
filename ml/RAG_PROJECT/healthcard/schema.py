@@ -79,7 +79,7 @@ class Source(ContractModel):
 
 
 class HealthcardOutput(ContractModel):
-    """Stable JSON shape for Express and the C-PLANT client."""
+    """Stable JSON shape for Express and the CO-PLANT client."""
 
     report_id: str
     date: str

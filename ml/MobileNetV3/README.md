@@ -1,4 +1,4 @@
-# C-PLANT Leaf Diagnosis API
+# CO-PLANT Leaf Diagnosis API
 
 Upload one leaf photo to `POST /predict` to get a predicted condition and a confidence score. The FastAPI service loads the trained MobileNetV3-Large model once at startup and can run on a CPU.
 

@@ -1,4 +1,4 @@
-"""Start the C-PLANT HTTP service on the port assigned by the host."""
+"""Start the CO-PLANT HTTP service on the port assigned by the host."""
 import os
 
 import uvicorn

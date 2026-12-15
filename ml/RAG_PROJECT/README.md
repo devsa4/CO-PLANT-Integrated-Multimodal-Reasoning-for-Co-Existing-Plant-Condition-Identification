@@ -3,7 +3,7 @@
 Retrieval Augmented Generation pipeline with metadata citations. Retrieval and vector storage run locally; the default GPT-OSS 120B language model is hosted by Groq and requires a Groq API key.
 
 
-## C-PLANT healthcard: prebuilt embeddings for integration
+## CO-PLANT healthcard: prebuilt embeddings for integration
 
 The Git-ready project includes the persistent Chroma database at
 `RAG_PROJECT/chroma_db/`, collection `plantvillage_healthcards`. **An integrator
@@ -12,7 +12,7 @@ inventory and exact current totals are recorded in
 `RAG_PROJECT/knowledge_base/full_pdf_index.json`.
 
 > **Integration instruction: Do not re-embed the included knowledge base.**
-> During C-PLANT integration, point the RAG service to this committed
+> During CO-PLANT integration, point the RAG service to this committed
 > `chroma_db/` directory and use the existing `plantvillage_healthcards`
 > collection. The source PDF and curated-passage embeddings are already built.
 > Run ingestion again only after adding or changing knowledge-base documents.
@@ -121,7 +121,7 @@ matching knowledge-base guidance.
 array. Each parameter has `name`, numeric `value`, optional `unit` (defaults to
 an empty string), and one of the exact lowercase statuses `low`, `marginal`,
 `adequate`, `high`, `alkaline`, `acidic`, `neutral`, or `unassessed`. The
-C-PLANT integration uses `unassessed` for measurements whose lab method or
+CO-PLANT integration uses `unassessed` for measurements whose lab method or
 interpretive status is not established; the healthcard does not treat these as
 limitations or use them to generate deficiency actions.
 

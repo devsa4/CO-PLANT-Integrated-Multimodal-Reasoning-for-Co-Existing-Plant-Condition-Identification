@@ -58,7 +58,9 @@ class ChromaVectorStore:
                 metadata= {"hnsw:space": self.cfg.distance_metric},
             )
             n = self._collection.count()
-            print(f"  📦 ChromaDB ready — collection '{self.cfg.collection_name}' ({n} chunks)")
+            # ASCII-only console output avoids Windows cp1252 encoding failures
+            # when this property is used during retrieval in the API process.
+            print(f"  [ChromaDB] Ready — collection '{self.cfg.collection_name}' ({n} chunks)")
         return self._collection
 
     # ── Write ─────────────────────────────────────────────────────────────

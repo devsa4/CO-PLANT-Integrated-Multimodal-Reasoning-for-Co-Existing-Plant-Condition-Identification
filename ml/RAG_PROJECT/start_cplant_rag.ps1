@@ -1,4 +1,6 @@
 $ErrorActionPreference = 'Stop'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 $dotenv = Join-Path $repoRoot '.env'
